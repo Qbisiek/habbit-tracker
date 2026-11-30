@@ -484,8 +484,8 @@ BHV-EVAL-R3). Comparison with the target uses exact arithmetic, never floating p
 and never a rounded percentage. A percentage is an exact fraction (1/3 has no finite
 decimal expansion); it is truncated only for display, and the average completion
 percentage is computed from the exact fractions and then truncated. The
-representation (`BigDecimal`, an integer in thousandths or a fraction type) is chosen
-in the plan.
+representation is `BigDecimal` with a fixed scale of 3 (`ExactDecimal` in Domain);
+Persistence stores it as TEXT (T2.7).
 
 ### 5.3 Splitting a Duration entry across days
 

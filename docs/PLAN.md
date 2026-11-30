@@ -67,6 +67,8 @@ entries (add with "+" and typed, edit, delete with Undo), past days, Room storag
 Polish and English texts in resources.
 **Manual test:** Create a habit (e.g. water in litres), log entries today and on past
 days, edit them, delete one and undo; close and reopen the app and the data are kept.
+On the device with Polish language, check the order of habits (Łyżwy after Lody,
+before Zumba).
 
 | ID    | Task | Status | Effort | Depends on | Covers |
 |-------|------|--------|--------|------------|--------|
@@ -76,14 +78,16 @@ days, edit them, delete one and undo; close and reopen the app and the data are 
 | T2.4  | Domain: numeric entries (add with "+" and typed, edit, delete), validation, default moment, value of a day | done | L | T2.2 | REQ-M5, BHV-ENTRY-R1, BHV-ENTRY-R2, BHV-ENTRY-R3, BHV-ENTRY-R4, BHV-ENTRY-R5, BHV-ENTRY-R6, BHV-ENTRY-R6b, BHV-ENTRY-R8, BHV-ENTRY-4, BHV-ENTRY-9a, BHV-ENTRY-9b, BHV-ENTRY-9c, BHV-ENTRY-9d, BHV-ENTRY-10, BHV-ENTRY-11, BHV-ENTRY-12a, BHV-ENTRY-12b, BHV-ENTRY-16, BHV-ENTRY-17, BHV-ENTRY-18, BHV-ENTRY-20, BHV-ENTRY-21a, BHV-ENTRY-21b, BHV-ENTRY-21c, BHV-ENTRY-21d |
 | T2.5  | Domain: undo offer of a deleted entry, its expiry and withdrawal | done | M | T2.4 | BHV-ENTRY-R6a, BHV-ENTRY-22a, BHV-ENTRY-22b |
 | T2.6  | Domain: which habits are shown and their order (`Collator`) | done | S | T2.3 | BHV-HABIT-R4, BHV-HABIT-2, BHV-HABIT-3, BHV-HABIT-16 |
-| T2.7  | Persistence: Room with habits and entries, entries read by date range, instrumented tests (G8 included) | done | L | T2.2 | REQ-C2, REQ-SC1 |
+| T2.7  | Persistence: Room with habits and entries, entries read by date range, instrumented tests (G8 for Numeric entries; the Duration part in T3.2) | done | L | T2.2 | REQ-C2, REQ-SC1 |
 | T2.8  | Platform services: Clock adapter (now, time zone, ticks, day and time zone change) | done | M | T2.2 | - |
 | T2.9  | App: composition root, App shell with the Undo snackbar, bottom navigation bar | done | M | T2.7, T2.8 | - |
 | T2.10 | Habits screen, minimal: list and the form of a new numeric build habit | done | M | T2.3, T2.9 | REQ-M6 |
 | T2.11 | Day screen: header (arrows, calendar picker, date follows today), rows with "+", typed value and the value of the day | done | L | T1.8, T2.4, T2.6, T2.9 | REQ-M5, REQ-M6, BHV-DAY-R1, BHV-DAY-1, BHV-DAY-2, BHV-ENTRY-2 |
 | T2.12 | Entries sheet and the numeric entry form: add, edit, delete with Undo (the snackbar on a second host inside the sheet, Decision 101), validation messages | todo | L | T2.5, T2.11 | REQ-M5 |
+| T2.13 | Habits screen: a "+" step edited back to exactly the unit's default counts as unset (`HabitFormPresenter`) | todo | S | T2.10 | BHV-HABIT-14 |
+| T2.14 | Domain: a check that `domain` uses only APIs available at minSdk 33 (e.g. `FakeClock` uses `LocalDate.ofInstant`, API 34) | todo | S | T2.2 | - |
 
-**T2.5:** `docs/DESIGN.md` section 5.7. **T2.6:** BHV-HABIT-R4; needed by the Day
+**T2.5:** `docs/DESIGN.md` section 5.7; the Undo offer lasts 5 s. **T2.6:** BHV-HABIT-R4; needed by the Day
 screen, so it comes before the rest of habit management (M4).
 **T2.11:** depends on T1.8 because the spike results can change the Day row.
 
@@ -104,7 +108,8 @@ and see a rejected invalid file leave the data unchanged.
 | T3.7 | Tests: round trip, sample files of format version 1 kept as fixtures, a file cut off after its header, a photo | todo | M | T3.4, T3.5 | REQ-SC1, BHV-EXPORT-1, BHV-EXPORT-2 |
 | T3.8 | Test data: a sample backup file for manual tests, extended in later milestones | todo | S | T3.6 | - |
 
-**T3.4:** the goal validity part of BHV-IMPORT-R4 is added in M5 with the goal rules
+**T3.2:** tests the Duration part of G8 (an entry across midnight, `docs/DESIGN.md`
+section 8). **T3.4:** the goal validity part of BHV-IMPORT-R4 is added in M5 with the goal rules
 (user, 2026-11-24). **T3.5:** the notification sync and the one-time message after an
 import (BHV-NOTIF-2, 4) and the check that "Export and replace" fits the time of a
 receiver (`docs/DESIGN.md` section 7) are added in M8 (user, 2026-11-24).
