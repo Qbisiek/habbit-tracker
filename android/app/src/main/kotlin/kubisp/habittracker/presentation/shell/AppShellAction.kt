@@ -6,4 +6,10 @@ sealed interface AppShellAction {
 
     /** The user dismissed the snackbar without its action. */
     data object DismissSnackbar : AppShellAction
+
+    /** The snackbar host inside the entries sheet is shown (Decision 101). */
+    data object EntriesSheetShown : AppShellAction
+
+    /** The snackbar host inside the entries sheet is gone. */
+    data object EntriesSheetHidden : AppShellAction
 }

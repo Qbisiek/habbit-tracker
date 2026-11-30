@@ -20,10 +20,24 @@
     <string name="ui_day_empty_none_button">Utwórz nawyk</string>
     <string name="ui_day_empty_archived">Wszystkie nawyki są zarchiwizowane.</string>
     <string name="ui_day_empty_archived_button">Przejdź do nawyków</string>
+    <string name="ui_day_row_open_entries">Pokaż wpisy</string>
+
+    <string name="ui_entries_add">Dodaj</string>
+    <string name="ui_entries_edit">Edytuj</string>
+    <string name="ui_entries_delete">Usuń wpis %1$s, %2$s</string>
 
     <string name="ui_entryform_numeric_value">Wartość</string>
     <string name="ui_entryform_save">Zapisz</string>
     <string name="ui_entryform_cancel">Anuluj</string>
+    <string name="ui_entryform_date">Data</string>
+    <string name="ui_entryform_date_choose">Wybierz datę</string>
+    <string name="ui_entryform_time">Godzina</string>
+    <string name="ui_entryform_time_choose">Wybierz godzinę</string>
+    <string name="ui_entryform_picker_ok">OK</string>
+    <string name="ui_entryform_picker_cancel">Anuluj</string>
+    <string name="ui_entryform_value_not_above_zero">Wartość musi być większa od 0</string>
+    <string name="ui_entryform_value_below_smallest">Najmniejsza wartość to 0,001</string>
+    <string name="ui_entryform_time_after_now">Godzina nie może być późniejsza niż teraz</string>
 
     <string name="ui_habits_title">Nawyki</string>
     <string name="ui_habits_add">Nowy nawyk</string>

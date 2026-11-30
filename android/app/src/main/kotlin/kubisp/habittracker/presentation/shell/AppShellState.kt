@@ -1,7 +1,10 @@
 package kubisp.habittracker.presentation.shell
 
-/** [snackbar]: the snackbar the App shell shows above the current screen, or null when none is shown. */
-data class AppShellState(val snackbar: ShellSnackbar?)
+/**
+ * [snackbar]: the snackbar the App shell shows, or null when none is shown. [snackbarPlace]: the host it is shown on,
+ * never both (Decision 101).
+ */
+data class AppShellState(val snackbar: ShellSnackbar?, val snackbarPlace: SnackbarPlace = SnackbarPlace.SCREEN)
 
 /** The snackbars of the App shell; the GUI resolves their texts (`docs/UX.md` section 7). */
 sealed interface ShellSnackbar {
@@ -11,3 +14,9 @@ sealed interface ShellSnackbar {
      */
     data class UndoDeletedEntry(val offerNumber: Long) : ShellSnackbar
 }
+
+/**
+ * The snackbar host of the App shell. A `ModalBottomSheet` has its own window above the screen, so while the entries
+ * sheet is open the snackbar is shown on a second host inside it (`docs/DESIGN.md` section 3, Decision 101).
+ */
+enum class SnackbarPlace { SCREEN, ENTRIES_SHEET }

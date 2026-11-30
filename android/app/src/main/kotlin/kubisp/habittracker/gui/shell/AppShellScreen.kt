@@ -27,6 +27,7 @@ import kubisp.habittracker.gui.navigation.openTab
 import kubisp.habittracker.presentation.shell.AppShellAction
 import kubisp.habittracker.presentation.shell.AppShellState
 import kubisp.habittracker.presentation.shell.ShellSnackbar
+import kubisp.habittracker.presentation.shell.SnackbarPlace
 
 @Composable
 fun AppShellScreen(holder: AppShellViewModel, factories: PresenterFactories) {
@@ -38,29 +39,40 @@ fun AppShellScreen(holder: AppShellViewModel, factories: PresenterFactories) {
         onAction = holder.presenter::onAction,
         selectedTab = AppTab.ofDestination(backStackEntry?.destination),
         onTabSelected = navController::openTab
-    ) { contentPadding -> AppNavHost(navController, factories, contentPadding) }
+    ) { contentPadding, sheetSnackbarSlot -> AppNavHost(navController, factories, contentPadding, sheetSnackbarSlot) }
 }
 
-/** The frame of every screen: the navigation bar (UI-NAV-BAR) and the snackbar host of the App shell above it. */
+/**
+ * The frame of every screen: the navigation bar (UI-NAV-BAR) and the snackbar host of the App shell above it. The
+ * screen gets the second host, for the entries sheet (Decision 101); the state says which host shows the snackbar.
+ */
 @Composable
 fun AppShellContent(
     state: AppShellState,
     onAction: (AppShellAction) -> Unit,
     selectedTab: AppTab?,
     onTabSelected: (AppTab) -> Unit,
-    screen: @Composable (PaddingValues) -> Unit
+    screen: @Composable (PaddingValues, SheetSnackbarSlot) -> Unit
 ) {
-    val snackbarHostState = remember { SnackbarHostState() }
-    ShellSnackbarEffect(state.snackbar, snackbarHostState, onAction)
+    val screenHostState = remember { SnackbarHostState() }
+    val sheetHostState = remember { SnackbarHostState() }
+    val currentOnAction by rememberUpdatedState(onAction)
+    val sheetSnackbarSlot = remember(sheetHostState) { SheetSnackbarSlot(sheetHostState) { currentOnAction(it) } }
+    val shownOn = when (state.snackbarPlace) {
+        SnackbarPlace.SCREEN -> screenHostState
+        SnackbarPlace.ENTRIES_SHEET -> sheetHostState
+    }
+    ShellSnackbarEffect(state.snackbar, shownOn, onAction)
     Scaffold(
         bottomBar = { AppNavigationBar(selectedTab, onTabSelected) },
-        snackbarHost = { SnackbarHost(snackbarHostState) }
-    ) { contentPadding -> screen(contentPadding) }
+        snackbarHost = { SnackbarHost(screenHostState) }
+    ) { contentPadding -> screen(contentPadding, sheetSnackbarSlot) }
 }
 
 // The snackbar has no timeout of its own: it is shown while the state holds it and hidden when the state drops it,
-// because cancelling `showSnackbar` removes it (`docs/DESIGN.md` section 5.7). A tap on its action or its dismiss
-// button is passed to the App shell. A new snackbar state (also a new offer with the same text) shows it anew.
+// because cancelling `showSnackbar` removes it (`docs/DESIGN.md` section 5.7). A change of the host hides it on the
+// old host and shows it on the new one (Decision 101). A tap on its action or its dismiss button is passed to the App
+// shell. A new snackbar state (also a new offer with the same text) shows it anew.
 @Composable
 private fun ShellSnackbarEffect(
     snackbar: ShellSnackbar?,
@@ -69,7 +81,7 @@ private fun ShellSnackbarEffect(
 ) {
     val visuals = snackbar?.let { snackbarVisuals(it) }
     val currentOnAction by rememberUpdatedState(onAction)
-    LaunchedEffect(snackbar) {
+    LaunchedEffect(snackbar, hostState) {
         if (visuals == null) return@LaunchedEffect
         when (hostState.showSnackbar(visuals)) {
             SnackbarResult.ActionPerformed -> currentOnAction(AppShellAction.Undo)
@@ -101,6 +113,6 @@ private fun AppShellContentPreview() {
             onAction = {},
             selectedTab = AppTab.DAY,
             onTabSelected = {}
-        ) {}
+        ) { _, _ -> }
     }
 }

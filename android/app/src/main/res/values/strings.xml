@@ -20,10 +20,24 @@
     <string name="ui_day_empty_none_button">Create a habit</string>
     <string name="ui_day_empty_archived">All habits are archived.</string>
     <string name="ui_day_empty_archived_button">Go to Habits</string>
+    <string name="ui_day_row_open_entries">Show entries</string>
+
+    <string name="ui_entries_add">Add</string>
+    <string name="ui_entries_edit">Edit</string>
+    <string name="ui_entries_delete">Delete the entry %1$s, %2$s</string>
 
     <string name="ui_entryform_numeric_value">Value</string>
     <string name="ui_entryform_save">Save</string>
     <string name="ui_entryform_cancel">Cancel</string>
+    <string name="ui_entryform_date">Date</string>
+    <string name="ui_entryform_date_choose">Choose a date</string>
+    <string name="ui_entryform_time">Time</string>
+    <string name="ui_entryform_time_choose">Choose a time</string>
+    <string name="ui_entryform_picker_ok">OK</string>
+    <string name="ui_entryform_picker_cancel">Cancel</string>
+    <string name="ui_entryform_value_not_above_zero">Value must be above 0</string>
+    <string name="ui_entryform_value_below_smallest">The smallest value is 0.001</string>
+    <string name="ui_entryform_time_after_now">Time cannot be after now</string>
 
     <string name="ui_habits_title">Habits</string>
     <string name="ui_habits_add">New habit</string>

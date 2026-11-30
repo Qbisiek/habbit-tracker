@@ -20,6 +20,7 @@ import kubisp.habittracker.gui.habitform.HabitFormScreen
 import kubisp.habittracker.gui.habitform.HabitFormViewModel
 import kubisp.habittracker.gui.habits.HabitsScreen
 import kubisp.habittracker.gui.habits.HabitsViewModel
+import kubisp.habittracker.gui.shell.SheetSnackbarSlot
 
 private const val HABIT_LIST_ROUTE = "habits/list"
 private const val NEW_HABIT_ROUTE = "habits/new"
@@ -29,7 +30,12 @@ private const val NEW_HABIT_ROUTE = "habits/new"
  * while the form is open.
  */
 @Composable
-fun AppNavHost(navController: NavHostController, factories: PresenterFactories, contentPadding: PaddingValues) {
+fun AppNavHost(
+    navController: NavHostController,
+    factories: PresenterFactories,
+    contentPadding: PaddingValues,
+    sheetSnackbarSlot: SheetSnackbarSlot
+) {
     NavHost(
         navController = navController,
         startDestination = AppTab.DAY.route,
@@ -39,6 +45,7 @@ fun AppNavHost(navController: NavHostController, factories: PresenterFactories, 
         composable(AppTab.DAY.route) {
             DayDestination(
                 factories,
+                sheetSnackbarSlot,
                 onCreateHabit = {
                     navController.openTab(AppTab.HABITS)
                     navController.navigate(NEW_HABIT_ROUTE) { launchSingleTop = true }
@@ -58,10 +65,15 @@ fun AppNavHost(navController: NavHostController, factories: PresenterFactories, 
 }
 
 @Composable
-private fun DayDestination(factories: PresenterFactories, onCreateHabit: () -> Unit, onGoToHabits: () -> Unit) {
+private fun DayDestination(
+    factories: PresenterFactories,
+    sheetSnackbarSlot: SheetSnackbarSlot,
+    onCreateHabit: () -> Unit,
+    onGoToHabits: () -> Unit
+) {
     val languageTag = LocalConfiguration.current.locales[0].toLanguageTag()
     val holder = viewModel { DayViewModel(factories, languageTag) }
-    DayScreen(holder, onCreateHabit, onGoToHabits)
+    DayScreen(holder, sheetSnackbarSlot, onCreateHabit, onGoToHabits)
 }
 
 @Composable

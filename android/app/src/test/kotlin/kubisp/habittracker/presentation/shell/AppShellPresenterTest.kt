@@ -125,6 +125,64 @@ class AppShellPresenterTest {
         assertNull(shell.undo.offer.value)
     }
 
+    @Test
+    fun `Decision 101 the snackbar is shown on the host of the screen while no entries sheet is open`() = runTest {
+        val shell = givenShell()
+
+        runCurrent()
+
+        assertEquals(SnackbarPlace.SCREEN, shell.presenter.state.value.snackbarPlace)
+    }
+
+    @Test
+    fun `Decision 101 while the entries sheet is shown the snackbar is shown on its host`() = runTest {
+        val shell = givenShell()
+        shell.entries.deleteEntry(storedEntry())
+
+        shell.presenter.onAction(AppShellAction.EntriesSheetShown)
+        runCurrent()
+
+        assertEquals(SnackbarPlace.ENTRIES_SHEET, shell.presenter.state.value.snackbarPlace)
+    }
+
+    @Test
+    fun `Decision 101 the snackbar moves to the screen when the sheet is closed and stays the same offer`() = runTest {
+        val shell = givenShell()
+        shell.presenter.onAction(AppShellAction.EntriesSheetShown)
+        shell.entries.deleteEntry(storedEntry())
+        runCurrent()
+        val inSheet = shell.presenter.state.value.snackbar
+
+        shell.presenter.onAction(AppShellAction.EntriesSheetHidden)
+        runCurrent()
+
+        assertEquals(SnackbarPlace.SCREEN, shell.presenter.state.value.snackbarPlace)
+        assertEquals(inSheet, shell.presenter.state.value.snackbar)
+    }
+
+    @Test
+    fun `a sheet host shown again before the old one is hidden, as on a recreation, keeps the sheet host`() = runTest {
+        val shell = givenShell()
+        shell.presenter.onAction(AppShellAction.EntriesSheetShown)
+
+        shell.presenter.onAction(AppShellAction.EntriesSheetShown)
+        shell.presenter.onAction(AppShellAction.EntriesSheetHidden)
+        runCurrent()
+
+        assertEquals(SnackbarPlace.ENTRIES_SHEET, shell.presenter.state.value.snackbarPlace)
+    }
+
+    @Test
+    fun `a sheet host hidden without being shown does not hide the next shown sheet host`() = runTest {
+        val shell = givenShell()
+        shell.presenter.onAction(AppShellAction.EntriesSheetHidden)
+
+        shell.presenter.onAction(AppShellAction.EntriesSheetShown)
+        runCurrent()
+
+        assertEquals(SnackbarPlace.ENTRIES_SHEET, shell.presenter.state.value.snackbarPlace)
+    }
+
     private suspend fun TestScope.givenShell(): Shell {
         storage.saveHabit(water)
         return Shell(backgroundScope)

@@ -30,13 +30,14 @@ import kubisp.habittracker.domain.habit.habitsOnDayScreen
 import kubisp.habittracker.domain.port.Clock
 import kubisp.habittracker.domain.port.Entries
 import kubisp.habittracker.domain.port.Habits
+import kubisp.habittracker.presentation.entries.EntriesSheetPresenter
 import kubisp.habittracker.presentation.entryform.NumericEntryFormPresenter
 import kubisp.habittracker.presentation.unit.toUnitLabel
 
 /**
  * The Day screen (`docs/UX.md` section 3): the selected date and a row per habit with the value of that day. The
  * selected date follows today until the user picks a date (BHV-DAY-R1, `docs/DESIGN.md` section 5.4). The rows open
- * [numericEntryForm]. A change of the language tag while the screen lives comes with T4.7.
+ * [numericEntryForm] and [entriesSheet]. A change of the language tag while the screen lives comes with T4.7.
  * [scope] is the scope of its holder.
  */
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -46,6 +47,7 @@ class DayPresenter(
     private val entryOperations: EntryOperations,
     private val clock: Clock,
     val numericEntryForm: NumericEntryFormPresenter,
+    val entriesSheet: EntriesSheetPresenter,
     private val languageTag: String,
     private val scope: CoroutineScope
 ) {
@@ -66,6 +68,7 @@ class DayPresenter(
             is DayAction.PickDate -> select(action.date)
             is DayAction.AddPlusStep -> addPlusStep(HabitId(action.habitId))
             is DayAction.TypeValue -> openNumericEntryForm(action.habitId)
+            is DayAction.OpenEntries -> openEntriesSheet(action.habitId)
         }
     }
 
@@ -83,10 +86,21 @@ class DayPresenter(
     }
 
     private fun openNumericEntryForm(habitId: UUID) {
-        val shown = state.value as? DayState.Shown ?: return
-        val rows = shown.habits as? DayHabits.Rows ?: return
-        val row = rows.rows.find { it.habitId == habitId } ?: return
-        numericEntryForm.openNew(HabitId(habitId), row.name, row.unit, shown.date)
+        val (row, date) = shownRow(habitId) ?: return
+        numericEntryForm.openNew(HabitId(habitId), row.name, row.unit, date)
+    }
+
+    private fun openEntriesSheet(habitId: UUID) {
+        val (row, date) = shownRow(habitId) ?: return
+        entriesSheet.open(HabitId(habitId), row.name, row.unit, date)
+    }
+
+    // The row as the user sees it, with the date it is shown for.
+    private fun shownRow(habitId: UUID): Pair<DayRow, LocalDate>? {
+        val shown = state.value as? DayState.Shown ?: return null
+        val rows = shown.habits as? DayHabits.Rows ?: return null
+        val row = rows.rows.find { it.habitId == habitId } ?: return null
+        return row to shown.date
     }
 
     private fun selectedDate(): LocalDate = selection.value.dateOn(today())

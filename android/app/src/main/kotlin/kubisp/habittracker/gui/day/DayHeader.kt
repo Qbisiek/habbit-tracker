@@ -28,11 +28,11 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import java.time.Instant
 import java.time.LocalDate
-import java.time.ZoneOffset
 import kubisp.habittracker.R
 import kubisp.habittracker.gui.format.dateWithWeekdayText
+import kubisp.habittracker.gui.format.toPickerDate
+import kubisp.habittracker.gui.format.toPickerMillis
 import kubisp.habittracker.presentation.day.DayAction
 
 /** UI-DAY-HEADER: the selected date between the previous and next arrows; the date opens UI-DAY-PICKER. */
@@ -91,8 +91,3 @@ private fun DayPicker(date: LocalDate, onPicked: (LocalDate) -> Unit, onDismiss:
         DatePicker(state = pickerState)
     }
 }
-
-// The Material3 date picker works with the start of the day in UTC, whatever the device time zone.
-private fun LocalDate.toPickerMillis(): Long = atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli()
-
-private fun Long.toPickerDate(): LocalDate = Instant.ofEpochMilli(this).atOffset(ZoneOffset.UTC).toLocalDate()

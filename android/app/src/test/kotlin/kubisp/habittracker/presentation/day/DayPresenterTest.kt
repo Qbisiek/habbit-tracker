@@ -27,6 +27,7 @@ import kubisp.habittracker.domain.habit.Habit
 import kubisp.habittracker.domain.habit.NumericUnit
 import kubisp.habittracker.domain.operation.DomainLock
 import kubisp.habittracker.domain.undo.CurrentUndoOffer
+import kubisp.habittracker.presentation.entries.EntriesSheetPresenter
 import kubisp.habittracker.presentation.entryform.NumericEntryFormPresenter
 import kubisp.habittracker.presentation.unit.UnitLabel
 import org.junit.Assert.assertEquals
@@ -346,11 +347,30 @@ class DayPresenterTest {
         assertEquals(UnitLabel.Custom("cups"), form?.unit)
     }
 
+    @Test
+    fun `REQ-M5 tapping a row opens the entries sheet of the habit on the selected date`() = runTest {
+        val tea = givenHabit(aHabit(name = "Tea", measurement = aNumericMeasurement(NumericUnit.Custom("cups"))))
+        val presenter = givenPresenter()
+        collect(presenter)
+        presenter.onAction(DayAction.ShowPreviousDay)
+        backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { presenter.entriesSheet.state.collect {} }
+        runCurrent()
+
+        presenter.onAction(DayAction.OpenEntries(tea.id.value))
+        runCurrent()
+
+        val sheet = presenter.entriesSheet.state.value
+        assertEquals("Tea", sheet?.habitName)
+        assertEquals(UnitLabel.Custom("cups"), sheet?.unit)
+        assertEquals(today.minusDays(1), sheet?.date)
+    }
+
     private fun TestScope.givenPresenter(languageTag: String = "en"): DayPresenter {
         val lock = DomainLock()
         val operations = EntryOperations(lock, storage, storage, clock, CurrentUndoOffer(lock, clock, backgroundScope))
         val form = NumericEntryFormPresenter(operations, clock, backgroundScope)
-        return DayPresenter(storage, storage, operations, clock, form, languageTag, backgroundScope)
+        val sheet = EntriesSheetPresenter(storage, operations, clock, form, backgroundScope)
+        return DayPresenter(storage, storage, operations, clock, form, sheet, languageTag, backgroundScope)
     }
 
     private fun TestScope.collect(presenter: DayPresenter): Job {

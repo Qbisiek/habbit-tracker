@@ -1,6 +1,7 @@
 package kubisp.habittracker.gui.day
 
 import androidx.annotation.StringRes
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
@@ -30,7 +31,9 @@ import java.math.BigDecimal
 import java.time.LocalDate
 import java.util.UUID
 import kubisp.habittracker.R
+import kubisp.habittracker.gui.entries.EntriesSheet
 import kubisp.habittracker.gui.entryform.NumericEntryFormDialog
+import kubisp.habittracker.gui.shell.SheetSnackbarSlot
 import kubisp.habittracker.gui.unit.valueWithUnitText
 import kubisp.habittracker.presentation.day.DayAction
 import kubisp.habittracker.presentation.day.DayHabits
@@ -39,8 +42,14 @@ import kubisp.habittracker.presentation.day.DayState
 import kubisp.habittracker.presentation.unit.UnitLabel
 
 @Composable
-fun DayScreen(holder: DayViewModel, onCreateHabit: () -> Unit, onGoToHabits: () -> Unit) {
+fun DayScreen(
+    holder: DayViewModel,
+    sheetSnackbarSlot: SheetSnackbarSlot,
+    onCreateHabit: () -> Unit,
+    onGoToHabits: () -> Unit
+) {
     val state by holder.presenter.state.collectAsStateWithLifecycle()
+    val entriesSheet by holder.presenter.entriesSheet.state.collectAsStateWithLifecycle()
     val numericEntryForm by holder.presenter.numericEntryForm.state.collectAsStateWithLifecycle()
     DayContent(
         state = state,
@@ -48,6 +57,8 @@ fun DayScreen(holder: DayViewModel, onCreateHabit: () -> Unit, onGoToHabits: () 
         onCreateHabit = onCreateHabit,
         onGoToHabits = onGoToHabits
     )
+    // The form comes after the sheet, so its window opens above the sheet when it is opened from there.
+    entriesSheet?.let { EntriesSheet(it, holder.presenter.entriesSheet::onAction, sheetSnackbarSlot) }
     numericEntryForm?.let { NumericEntryFormDialog(it, holder.presenter.numericEntryForm::onAction) }
 }
 
@@ -91,11 +102,19 @@ private fun DayHabitsContent(
 
 /**
  * UI-DAY-ROW (Decision 99): the name in the first line; the action controls and the value in the second, which wraps
- * when it does not fit. The progress indicator beside the name comes with the goals (T5.9).
+ * when it does not fit. A tap outside the action controls opens UI-ENTRIES-SHEET, also on a date after today. The
+ * progress indicator beside the name comes with the goals (T5.9).
  */
 @Composable
 private fun HabitRow(row: DayRow, onAction: (DayAction) -> Unit) {
-    Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClickLabel = stringResource(R.string.ui_day_row_open_entries)) {
+                onAction(DayAction.OpenEntries(row.habitId))
+            }
+            .padding(horizontal = 16.dp, vertical = 8.dp)
+    ) {
         Text(text = row.name, style = MaterialTheme.typography.titleMedium)
         FlowRow(
             horizontalArrangement = Arrangement.spacedBy(8.dp),

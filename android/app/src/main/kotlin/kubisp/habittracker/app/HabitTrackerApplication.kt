@@ -4,6 +4,7 @@ import android.app.Application
 import kotlinx.coroutines.CoroutineScope
 import kubisp.habittracker.gui.PresenterFactories
 import kubisp.habittracker.presentation.day.DayPresenter
+import kubisp.habittracker.presentation.entries.EntriesSheetPresenter
 import kubisp.habittracker.presentation.entryform.NumericEntryFormPresenter
 import kubisp.habittracker.presentation.habitform.HabitFormPresenter
 import kubisp.habittracker.presentation.habits.HabitsPresenter
@@ -24,13 +25,23 @@ class HabitTrackerApplication :
     override fun habitFormPresenter(scope: CoroutineScope): HabitFormPresenter =
         HabitFormPresenter(dependencies.habitOperations, scope)
 
-    override fun dayPresenter(scope: CoroutineScope, languageTag: String): DayPresenter = DayPresenter(
-        habits = dependencies.habits,
-        entries = dependencies.entries,
-        entryOperations = dependencies.entryOperations,
-        clock = dependencies.clock,
-        numericEntryForm = NumericEntryFormPresenter(dependencies.entryOperations, dependencies.clock, scope),
-        languageTag = languageTag,
-        scope = scope
-    )
+    override fun dayPresenter(scope: CoroutineScope, languageTag: String): DayPresenter {
+        val numericEntryForm = NumericEntryFormPresenter(dependencies.entryOperations, dependencies.clock, scope)
+        return DayPresenter(
+            habits = dependencies.habits,
+            entries = dependencies.entries,
+            entryOperations = dependencies.entryOperations,
+            clock = dependencies.clock,
+            numericEntryForm = numericEntryForm,
+            entriesSheet = EntriesSheetPresenter(
+                dependencies.entries,
+                dependencies.entryOperations,
+                dependencies.clock,
+                numericEntryForm,
+                scope
+            ),
+            languageTag = languageTag,
+            scope = scope
+        )
+    }
 }

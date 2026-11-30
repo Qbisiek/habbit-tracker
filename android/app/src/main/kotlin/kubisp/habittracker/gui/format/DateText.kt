@@ -10,3 +10,9 @@ fun dateWithWeekdayText(date: LocalDate, locale: Locale): String {
     val pattern = DateFormat.getBestDateTimePattern(locale, "yMMMEd")
     return DateTimeFormatter.ofPattern(pattern, locale).format(date)
 }
+
+/** [date] with its year in the short form of [locale], without the weekday, e.g. "Nov 11, 2026", "11 lis 2026". */
+fun dateText(date: LocalDate, locale: Locale): String {
+    val pattern = DateFormat.getBestDateTimePattern(locale, "yMMMd")
+    return DateTimeFormatter.ofPattern(pattern, locale).format(date)
+}
