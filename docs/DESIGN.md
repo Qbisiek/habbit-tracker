@@ -101,6 +101,11 @@ Decided:
 - Build and test tools (user decision 2026-11-26, `android/CODING-GUIDELINES.md`):
   ktlint through its Gradle plugin; JUnit 4; `kotlinx-coroutines-test` and Turbine
   for coroutines and `Flow`; androidx.test for the instrumented tests of Persistence.
+- API level check of Domain (user decision 2026-12-01, T2.14): the animal-sniffer
+  Gradle plugin with the gummy-bears signature of API 33 (minSdk) checks `domain`
+  main and test fixtures in the build, because Android Lint does not check API levels
+  in a pure Kotlin/JVM module. The app is meant for Google Play, so Domain must run on
+  API 33 devices.
 
 Exact versions: the version catalog `android/gradle/libs.versions.toml` (checked in
 the official docs in T1.1, 2026-11-26) is the only place that names them.

@@ -55,7 +55,7 @@ class FakeClock(start: Instant = Instant.parse("2026-11-10T09:00:00Z"), timeZone
         emit(tickEvents, now())
     }
 
-    private fun today(): LocalDate = LocalDate.ofInstant(now(), currentTimeZone)
+    private fun today(): LocalDate = now().atZone(currentTimeZone).toLocalDate()
 
     private fun <T> emit(events: MutableSharedFlow<T>, event: T) {
         check(events.tryEmit(event)) { "A subscriber of the fake clock does not collect its events" }
