@@ -16,6 +16,7 @@ import kubisp.habittracker.domain.habit.HabitDraftProblem
 import kubisp.habittracker.domain.habit.HabitOperations
 import kubisp.habittracker.domain.habit.MeasurementDraft
 import kubisp.habittracker.domain.habit.NumericUnit
+import kubisp.habittracker.domain.habit.isDefaultStep
 import kubisp.habittracker.domain.habit.validateHabitDraft
 
 /**
@@ -32,7 +33,7 @@ class HabitFormPresenter(private val habitOperations: HabitOperations, private v
     fun onAction(action: HabitFormAction) {
         when (action) {
             is HabitFormAction.NameChanged -> changeName(action.name)
-            is HabitFormAction.UnitChosen -> edit { copy(unit = action.unit) }
+            is HabitFormAction.UnitChosen -> chooseUnit(action.unit)
             is HabitFormAction.CustomUnitChanged -> changeCustomUnit(action.label)
             is HabitFormAction.PlusStepChanged -> changePlusStep(action.text)
             HabitFormAction.Save -> save()
@@ -41,6 +42,10 @@ class HabitFormPresenter(private val habitOperations: HabitOperations, private v
 
     private fun changeName(name: String) {
         edit { copy(name = name).touching(FormField.NAME, name) }
+    }
+
+    private fun chooseUnit(unit: UnitChoice) {
+        edit { copy(plusStep = plusStepSetByUser(), unit = unit) }
     }
 
     private fun changeCustomUnit(label: String) {
@@ -73,7 +78,10 @@ private enum class FormField { NAME, CUSTOM_UNIT, PLUS_STEP }
 
 private enum class SaveProgress { EDITING, SAVING, SAVED }
 
-/** [plusStep] is null while the user has not set a step. */
+/**
+ * [plusStep] is null while the user has not set a step. A typed step equal to the default of the unit stays in the
+ * field while the user edits it, but counts as not set: [plusStepSetByUser].
+ */
 private data class FormInput(
     val name: String = "",
     val unit: UnitChoice = UnitChoice.BuiltIn(BuiltInUnit.COUNT.id),
@@ -109,10 +117,13 @@ private fun stateOf(input: FormInput): HabitFormState {
     )
 }
 
+// User decision 2026-11-27: a step edited back to exactly the default of the unit keeps following the unit.
+private fun FormInput.plusStepSetByUser(): String? = plusStep?.takeUnless { isDefaultStep(it, numericUnitOf(this)) }
+
 private fun draftOf(input: FormInput): HabitDraft = HabitDraft(
     name = input.name,
     direction = Direction.BUILD,
-    measurement = MeasurementDraft.Numeric(unit = numericUnitOf(input), plusStep = input.plusStep)
+    measurement = MeasurementDraft.Numeric(unit = numericUnitOf(input), plusStep = input.plusStepSetByUser())
 )
 
 private fun numericUnitOf(input: FormInput): NumericUnit = when (val unit = input.unit) {

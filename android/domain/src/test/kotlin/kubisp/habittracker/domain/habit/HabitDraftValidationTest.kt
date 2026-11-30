@@ -126,6 +126,36 @@ class HabitDraftValidationTest {
         assertEquals(expected, problems)
     }
 
+    @Test
+    fun `BHV-HABIT-R1 a typed step equal to the default of the unit as an exact decimal is the default step`() {
+        val litres = NumericUnit.BuiltIn(BuiltInUnit.LITRES)
+        val typedSteps = listOf("0.25", "0,25", "0,250", ".25", "00.25", "0.2504")
+
+        val results = typedSteps.associateWith { isDefaultStep(it, litres) }
+
+        assertEquals(typedSteps.associateWith { true }, results)
+    }
+
+    @Test
+    fun `BHV-HABIT-R1 a typed step that differs from the default of the unit is not the default step`() {
+        val litres = NumericUnit.BuiltIn(BuiltInUnit.LITRES)
+        val typedSteps = listOf("0.251", "0,2505", "25", "", ",", "0")
+
+        val results = typedSteps.associateWith { isDefaultStep(it, litres) }
+
+        assertEquals(typedSteps.associateWith { false }, results)
+    }
+
+    @Test
+    fun `BHV-HABIT-R1 the default step of a custom unit is 1`() {
+        val cups = NumericUnit.Custom("cups")
+        val typedSteps = listOf("1", "1,000", "0.25")
+
+        val results = typedSteps.associateWith { isDefaultStep(it, cups) }
+
+        assertEquals(mapOf("1" to true, "1,000" to true, "0.25" to false), results)
+    }
+
     private fun aDraft(
         name: String = "Water",
         unit: NumericUnit = NumericUnit.BuiltIn(BuiltInUnit.LITRES),

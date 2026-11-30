@@ -41,6 +41,13 @@ private fun measurementOf(measurement: MeasurementDraft): Measurement = when (me
     is MeasurementDraft.Numeric -> Measurement.Numeric(measurement.unit, measurement.plusStep?.let(::plusStepOf))
 }
 
+/**
+ * Whether the typed "+" step [plusStep] is exactly the default step of [unit], compared as exact decimals after the
+ * rounding to 3 decimal places, so "0,250" is the default 0.25 of litres. The new habit form treats such a step as not
+ * set by the user, so it keeps following the unit (BHV-HABIT-R1, user decision 2026-11-27).
+ */
+fun isDefaultStep(plusStep: String, unit: NumericUnit): Boolean = plusStepOf(plusStep) == unit.defaultStep
+
 // BHV-HABIT-R1: the step must be above 0 with the precision of 3 decimal places (input rounded by BHV-EVAL-R3).
 private fun plusStepOf(text: String): ExactDecimal? {
     val typed = parseDecimalInput(text) ?: return null

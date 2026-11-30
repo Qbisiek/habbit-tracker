@@ -29,7 +29,10 @@ sealed interface PlusStepField {
     /** The user has not set a step, so the field shows the default step of the unit (BHV-HABIT-R1). */
     data class FollowsUnit(val defaultStep: BigDecimal) : PlusStepField
 
-    /** The text the user typed; it stays when the unit changes (BHV-HABIT-R1). */
+    /**
+     * The text the user typed; it stays when the unit changes (BHV-HABIT-R1), unless it is exactly the default of the
+     * unit, which counts as not set (user decision 2026-11-27).
+     */
     data class Typed(val text: String) : PlusStepField
 }
 

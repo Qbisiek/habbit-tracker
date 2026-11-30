@@ -113,6 +113,45 @@ class HabitFormPresenterTest {
     }
 
     @Test
+    fun `BHV-HABIT-R1 a step edited back to exactly the default of the unit follows the next unit`() = runTest {
+        val form = givenForm()
+        form.onAction(UnitChosen(litres))
+        form.onAction(PlusStepChanged("0,5"))
+        form.onAction(PlusStepChanged("0,250"))
+
+        form.onAction(UnitChosen(UnitChoice.BuiltIn("ml")))
+
+        assertEquals(PlusStepField.FollowsUnit(decimal("250").toBigDecimal()), form.state.value.plusStep)
+    }
+
+    @Test
+    fun `a step typed as the default of the unit keeps the typed text while the unit stays`() = runTest {
+        val form = givenForm()
+        form.onAction(UnitChosen(litres))
+
+        form.onAction(PlusStepChanged("0,250"))
+
+        assertEquals(PlusStepField.Typed("0,250"), form.state.value.plusStep)
+    }
+
+    @Test
+    fun `BHV-HABIT-14 Save with a step edited back to the default of a custom unit stores no step`() = runTest {
+        val form = givenForm()
+        form.onAction(NameChanged("Tea"))
+        form.onAction(UnitChosen(UnitChoice.Custom))
+        form.onAction(CustomUnitChanged("cups"))
+        form.onAction(PlusStepChanged("2"))
+        form.onAction(PlusStepChanged("1,0"))
+
+        form.onAction(Save)
+        runCurrent()
+
+        val measurement = storage.habits().first().single().measurement as Measurement.Numeric
+        assertNull(measurement.plusStepSetByUser)
+        assertEquals(decimal("1"), measurement.plusStep)
+    }
+
+    @Test
     fun `BHV-HABIT-12 a step of 0 shows its message and Save is disabled`() = runTest {
         val form = givenForm()
         form.onAction(NameChanged("Water"))
