@@ -85,7 +85,7 @@ before Zumba).
 | T2.11 | Day screen: header (arrows, calendar picker, date follows today), rows with "+", typed value and the value of the day | done | L | T1.8, T2.4, T2.6, T2.9 | REQ-M5, REQ-M6, BHV-DAY-R1, BHV-DAY-1, BHV-DAY-2, BHV-ENTRY-2 |
 | T2.12 | Entries sheet and the numeric entry form: add, edit, delete with Undo (the snackbar on a second host inside the sheet, Decision 101), validation messages | done | L | T2.5, T2.11 | REQ-M5 |
 | T2.13 | Habits screen: a "+" step edited back to exactly the unit's default counts as unset (`HabitFormPresenter`) | done | S | T2.10 | BHV-HABIT-14 |
-| T2.14 | Domain: a check that `domain` uses only APIs available at minSdk 33 (e.g. `FakeClock` uses `LocalDate.ofInstant`, API 34) | blocked | S | T2.2 | - |
+| T2.14 | Domain: a check that `domain` uses only APIs available at minSdk 33 (e.g. `FakeClock` uses `LocalDate.ofInstant`, API 34) | in progress | S | T2.2 | - |
 
 **T2.5:** `docs/DESIGN.md` section 5.7; the Undo offer lasts 5 s. **T2.6:** BHV-HABIT-R4; needed by the Day
 screen, so it comes before the rest of habit management (M4).
