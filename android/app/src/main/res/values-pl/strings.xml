@@ -14,8 +14,9 @@
     <string name="ui_day_picker_open">Wybierz datę</string>
     <string name="ui_day_picker_ok">OK</string>
     <string name="ui_day_picker_cancel">Anuluj</string>
-    <string name="ui_day_action_plus">Dodaj krok: %1$s</string>
-    <string name="ui_day_action_type">Wpisz wartość: %1$s</string>
+    <string name="ui_day_action_step">+ %1$s</string>
+    <string name="ui_day_action_step_description">Dodaj %1$s do nawyku %2$s</string>
+    <string name="ui_day_action_add_entry">Dodaj wpis do nawyku %1$s</string>
     <string name="ui_day_empty_none">Nie masz jeszcze nawyków.</string>
     <string name="ui_day_empty_none_button">Utwórz nawyk</string>
     <string name="ui_day_empty_archived">Wszystkie nawyki są zarchiwizowane.</string>

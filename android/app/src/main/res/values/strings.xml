@@ -14,8 +14,9 @@
     <string name="ui_day_picker_open">Choose a date</string>
     <string name="ui_day_picker_ok">OK</string>
     <string name="ui_day_picker_cancel">Cancel</string>
-    <string name="ui_day_action_plus">Add one step to %1$s</string>
-    <string name="ui_day_action_type">Type a value of %1$s</string>
+    <string name="ui_day_action_step">+ %1$s</string>
+    <string name="ui_day_action_step_description">Add %1$s to %2$s</string>
+    <string name="ui_day_action_add_entry">Add an entry to %1$s</string>
     <string name="ui_day_empty_none">No habits yet.</string>
     <string name="ui_day_empty_none_button">Create a habit</string>
     <string name="ui_day_empty_archived">All habits are archived.</string>

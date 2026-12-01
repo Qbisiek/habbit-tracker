@@ -11,7 +11,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
-import androidx.compose.material3.FilledTonalIconButton
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -24,6 +24,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -126,19 +132,33 @@ private fun HabitRow(row: DayRow, onAction: (DayAction) -> Unit) {
     }
 }
 
-/** UI-DAY-ACTION of a numeric habit: "+" adds one step, the keyboard button opens UI-ENTRYFORM-NUMERIC. */
+/**
+ * UI-DAY-ACTION of a numeric habit (Decision 104): the step button "+ <step> <unit>" adds one step, the "+" icon opens
+ * UI-ENTRYFORM-NUMERIC. The step button keeps one line; its content description has the text an ellipsis cuts.
+ */
 @Composable
 private fun NumericActions(row: DayRow, onAction: (DayAction) -> Unit) {
-    FilledTonalIconButton(onClick = { onAction(DayAction.AddPlusStep(row.habitId)) }) {
-        Icon(
-            painter = painterResource(R.drawable.ic_add),
-            contentDescription = stringResource(R.string.ui_day_action_plus, row.name)
-        )
+    val step = valueWithUnitText(row.plusStep, row.unit)
+    val stepDescription = stringResource(R.string.ui_day_action_step_description, step, row.name)
+    val addStep = { onAction(DayAction.AddPlusStep(row.habitId)) }
+    // The description replaces the semantics of the button and its text, so a screen reader reads it once.
+    FilledTonalButton(
+        onClick = addStep,
+        modifier = Modifier.clearAndSetSemantics {
+            contentDescription = stepDescription
+            role = Role.Button
+            onClick {
+                addStep()
+                true
+            }
+        }
+    ) {
+        Text(text = stringResource(R.string.ui_day_action_step, step), maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
     IconButton(onClick = { onAction(DayAction.TypeValue(row.habitId)) }) {
         Icon(
-            painter = painterResource(R.drawable.ic_keyboard),
-            contentDescription = stringResource(R.string.ui_day_action_type, row.name)
+            painter = painterResource(R.drawable.ic_add),
+            contentDescription = stringResource(R.string.ui_day_action_add_entry, row.name)
         )
     }
 }
@@ -159,8 +179,9 @@ private fun EmptyState(@StringRes text: Int, @StringRes button: Int, onClick: ()
 @Composable
 private fun DayContentPreview() {
     val rows = listOf(
-        DayRow(UUID.randomUUID(), "Reading", BigDecimal("12"), UnitLabel.BuiltIn("pages"), canAddEntries = true),
-        DayRow(UUID.randomUUID(), "Water", BigDecimal("1.25"), UnitLabel.BuiltIn("l"), canAddEntries = true)
+        previewRow("Reading", value = "12", UnitLabel.BuiltIn("pages"), plusStep = "1"),
+        previewRow("Water", value = "1.25", UnitLabel.BuiltIn("l"), plusStep = "0.25"),
+        previewRow("Sets", value = "0", UnitLabel.Custom("powtórzenia"), plusStep = "12.345")
     )
     MaterialTheme {
         DayContent(
@@ -184,3 +205,12 @@ private fun DayContentEmptyPreview() {
         )
     }
 }
+
+private fun previewRow(name: String, value: String, unit: UnitLabel, plusStep: String) = DayRow(
+    habitId = UUID.randomUUID(),
+    name = name,
+    value = BigDecimal(value),
+    unit = unit,
+    plusStep = BigDecimal(plusStep),
+    canAddEntries = true
+)

@@ -106,9 +106,36 @@ class DayPresenterTest {
 
             collect(presenter)
 
-            val expected = DayRow(water.id.value, "Water", value("0.75"), UnitLabel.BuiltIn("l"), canAddEntries = true)
+            val expected = DayRow(
+                habitId = water.id.value,
+                name = "Water",
+                value = value("0.75"),
+                unit = UnitLabel.BuiltIn("l"),
+                plusStep = value("0.25"),
+                canAddEntries = true
+            )
             assertEquals(listOf(expected), rows(presenter))
         }
+
+    @Test
+    fun `BHV-ENTRY-R8 the step button of a row adds the step the user set for the habit`() = runTest {
+        givenHabit(aHabit(measurement = aNumericMeasurement(plusStepSetByUser = decimal("0.3"))))
+        val presenter = givenPresenter()
+
+        collect(presenter)
+
+        assertEquals(value("0.3"), rows(presenter).single().plusStep)
+    }
+
+    @Test
+    fun `BHV-ENTRY-R8 the step button of a habit without its own step adds the default step of its unit`() = runTest {
+        givenHabit(aHabit(measurement = aNumericMeasurement(NumericUnit.BuiltIn(BuiltInUnit.STEPS))))
+        val presenter = givenPresenter()
+
+        collect(presenter)
+
+        assertEquals(value("1000"), rows(presenter).single().plusStep)
+    }
 
     @Test
     fun `BHV-ENTRY-R4 a habit without entries on the selected day has the value 0`() = runTest {

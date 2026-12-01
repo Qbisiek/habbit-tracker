@@ -147,12 +147,13 @@ private data class DayQuery(val habits: List<Habit>, val date: LocalDate, val da
 private fun emptyHabitsOf(habits: List<Habit>): DayHabits =
     if (habits.isEmpty()) DayHabits.NoHabits else DayHabits.AllArchived
 
-private fun Habit.toRow(entries: List<Entry>, query: DayQuery): DayRow = DayRow(
-    habitId = id.value,
-    name = name,
-    value = numericValueOfDay(entries, query.date).toBigDecimal(),
-    unit = when (val measurement = measurement) {
-        is Measurement.Numeric -> measurement.unit.toUnitLabel()
-    },
-    canAddEntries = canAddEntriesOn(query.date, query.day.today)
-)
+private fun Habit.toRow(entries: List<Entry>, query: DayQuery): DayRow = when (val measurement = measurement) {
+    is Measurement.Numeric -> DayRow(
+        habitId = id.value,
+        name = name,
+        value = numericValueOfDay(entries, query.date).toBigDecimal(),
+        unit = measurement.unit.toUnitLabel(),
+        plusStep = measurement.plusStep.toBigDecimal(),
+        canAddEntries = canAddEntriesOn(query.date, query.day.today)
+    )
+}
