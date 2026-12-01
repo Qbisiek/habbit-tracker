@@ -121,7 +121,8 @@ ignored by the script.
 | T1.1 | <short imperative text> | todo   | M      | -          | -                       |
 | T1.2 | <...>                   | todo   | S      | T1.1       | BHV-ENTRY-1, BHV-DAY-2  |
 
-<optional notes per task: "**T1.2:** ...">
+<optional notes per task: "**T1.2:** ..."; a blocked task has "**T1.2 blocked:** <reason>"
+(written by the implementation loop, deleted when the task resumes)>
 
 ## M2 - ...
 

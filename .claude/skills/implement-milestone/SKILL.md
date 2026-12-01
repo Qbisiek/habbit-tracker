@@ -61,8 +61,9 @@ Screenshots: `adb exec-out screencap -p > <reports>/<task id>/<name>.png`.
 
 ## Taking a task (repeat while a slot is free and a task is ready)
 Take the ready tasks in plan order; skip a device task while the device is taken.
-1. On `<ms>` in `<root>`: status `in progress` in `docs/PLAN.md`, commit
-   `chore: <id> - start` (only that file), regenerate the dashboard
+1. On `<ms>` in `<root>`: status `in progress` in `docs/PLAN.md` (for a resumed blocked
+   task also delete its `**<id> blocked:**` line), commit `chore: <id> - start` (only
+   that file), regenerate the dashboard
    (`python .claude/scripts/plan_dashboard.py`).
 2. `git worktree add <wt> -b task/<id>-<short-slug> <ms>` (or the existing branch on
    resume), then copy `<root>/android/local.properties` to `<wt>/android/` (not in
@@ -103,8 +104,11 @@ Take the ready tasks in plan order; skip a device task while the device is taken
 ## Blocking a task
 1. The coder commits what is done on the task branch; the worktree and the branch are
    kept for the resume.
-2. On `<ms>`: status `blocked`, commit `chore: <id> - blocked`, regenerate the
-   dashboard. Release the slot and the device.
+2. On `<ms>`: status `blocked` and, in the task notes under the milestone's table, a
+   line `**<id> blocked:** <the reason and the question for the user, in one or two
+   sentences>.` (the dashboard shows it in the task's details and requires it for a
+   blocked task); commit `chore: <id> - blocked`, regenerate the dashboard. Release
+   the slot and the device.
 3. Log the reason. Tasks that depend on it stay waiting; the others go on. Do not ask
    the user now.
 
@@ -133,5 +137,5 @@ The loop ends when no task is running and none is ready.
   and stop; statuses stay `in progress`, worktrees are kept; stop the emulator; update
   `docs/STATUS.md` with the tasks, branches, rounds reached and the next step.
 - Never: merge into `main`, push a task branch, force push, change a document in
-  `docs/` other than the statuses in `docs/PLAN.md`, start a task of another
+  `docs/` other than the statuses and the `**<id> blocked:**` lines in `docs/PLAN.md`, start a task of another
   milestone.

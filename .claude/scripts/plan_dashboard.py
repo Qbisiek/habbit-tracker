@@ -41,6 +41,9 @@ _MILESTONE = re.compile(r"^## M(\d+)\s*[-–—]\s*(.+)$")
 _H2 = re.compile(r"^## ")
 _TASK_ROW = re.compile(r"^\|\s*(T\d+\.\d+)\s*\|")
 _FIELD = re.compile(r"^\*\*(Goal|Manual test):\*\*\s*(.*)")
+# A task note: "**T2.5:** ..."; the reason of a blocked task: "**T2.14 blocked:** ...".
+# Several notes can share a paragraph, and a note can continue on the next lines.
+_NOTE_MARK = re.compile(r"\*\*(T\d+\.\d+)( blocked)?:\*\*")
 _ID = re.compile(r"\b(?:BHV|REQ)-[A-Z]+(?:-R?\d+[a-z]?|\d+[a-z]?)\b")
 
 
@@ -55,6 +58,7 @@ class Task:
     milestone: int
     line: int
     note: str = ""
+    blocked_reason: str = ""
 
 
 @dataclass
@@ -87,6 +91,19 @@ def _plain(text: str) -> str:
     return re.sub(r"\*\*|`", "", text).strip()
 
 
+def _apply_notes(plan: Plan, ms: Milestone, text: str, line: int) -> None:
+    parts = _NOTE_MARK.split(text)  # [before, id, " blocked" or None, body, id, ...]
+    for i in range(1, len(parts), 3):
+        tid, blocked, body = parts[i], parts[i + 1], _plain(parts[i + 2])
+        task = next((t for t in ms.tasks if t.id == tid), None)
+        if task is None:
+            plan.problems.append(f"line {line}: note for {tid}, not a task of M{ms.num}")
+        elif blocked:
+            task.blocked_reason = f"{task.blocked_reason} {body}".strip()
+        else:
+            task.note = f"{task.note} {body}".strip()
+
+
 def parse_plan(path: Path) -> Plan:
     plan = Plan()
     lines = path.read_text(encoding="utf-8").splitlines()
@@ -94,8 +111,18 @@ def parse_plan(path: Path) -> Plan:
     section = ""
     summary: list[str] = []
     last_field = None
+    notes: list[str] = []  # the note paragraph being read
+    notes_line = 0
     for n, raw in enumerate(lines, 1):
         line = raw.rstrip()
+        if current is not None:
+            if _NOTE_MARK.match(line) or (notes and line.strip() and not line.startswith(("|", "**", "#"))):
+                notes_line = notes_line or n
+                notes.append(line.strip())
+                continue
+            if notes:
+                _apply_notes(plan, current, " ".join(notes), notes_line)
+                notes, notes_line = [], 0
         if line.startswith("# Plan:"):
             plan.title = line[2:].strip()
             continue
@@ -137,10 +164,8 @@ def parse_plan(path: Path) -> Plan:
                 tid, title, status, effort, deps, covers = cells
                 current.tasks.append(Task(tid, _plain(title), status.lower(), effort.upper(),
                                           _split_list(deps), _split_list(covers), current.num, n))
-            elif (m := re.match(r"^\*\*(T\d+\.\d+):\*\*\s*(.*)", line)):
-                for t in current.tasks:
-                    if t.id == m.group(1):
-                        t.note = _plain(m.group(2))
+    if current is not None and notes:
+        _apply_notes(plan, current, " ".join(notes), notes_line)
     plan.summary = " ".join(summary)
     return plan
 
@@ -157,6 +182,10 @@ def validate(plan: Plan, req_ids: dict) -> None:
                 plan.problems.append(f"{where}: ID does not match milestone M{ms.num}")
             if t.status not in STATUSES:
                 plan.problems.append(f"{where}: unknown status '{t.status}'")
+            if t.status == "blocked" and not t.blocked_reason:
+                plan.problems.append(f"{where}: blocked, but no \"**{t.id} blocked:**\" line gives the reason")
+            if t.blocked_reason and t.status != "blocked":
+                plan.problems.append(f"{where}: has a \"blocked:\" reason, but its status is '{t.status}'")
             if t.effort not in POINTS:
                 plan.problems.append(f"{where}: unknown effort '{t.effort}'")
             for c in t.covers:
@@ -230,7 +259,8 @@ def build_data(plan: Plan, reqs: list) -> dict:
         ],
         "tasks": {
             t.id: {"title": t.title, "status": t.status, "effort": t.effort, "deps": t.deps,
-                   "covers": t.covers, "milestone": t.milestone, "note": t.note}
+                   "covers": t.covers, "milestone": t.milestone, "note": t.note,
+                   "blocked_reason": t.blocked_reason}
             for t in tasks
         },
         "reqs": [

@@ -75,6 +75,8 @@ tr.task.dropped td { opacity: .55; text-decoration: line-through; }
 .weight b { color: var(--text); font-weight: 600; }
 tr.detail td { background: var(--bg); padding: 12px; }
 .detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.detail-grid .blocked-reason { grid-column: 1 / -1; border-left: 3px solid var(--missing); padding-left: 8px; }
+.detail-grid .blocked-reason h4 { color: var(--missing); }
 .detail-grid h4 { margin: 0 0 4px; font-size: 12px; color: var(--muted); font-weight: 500; }
 .detail-grid ul { margin: 0; padding-left: 16px; }
 .detail-grid a, .row a { color: var(--accent); cursor: pointer; text-decoration: none; }
@@ -265,7 +267,7 @@ function taskRow(id) {
   const ready_ = ready(id);
   const w = live(id) ? `<b>${openCount(ancestors(id))}</b> · <b>${openCount(descendants(id))}</b>` : "";
   return `<tr class="task ${t.status === "dropped" ? "dropped" : ""}" data-task="${id}">
-    <td class="id">${id}</td><td>${esc(t.title)}</td>
+    <td class="id">${id}</td><td${t.blocked_reason ? ` title="Blocked: ${esc(t.blocked_reason)}"` : ""}>${esc(t.title)}</td>
     <td>${chip(ready_ ? "ready" : t.status)}</td><td>${t.effort}</td>
     <td class="weight hide-sm">${w}</td></tr>`;
 }
@@ -312,6 +314,7 @@ function openTask(id) {
   const d = document.createElement("tr");
   d.className = "detail";
   d.innerHTML = `<td colspan="5"><div class="detail-grid">
+    ${t.blocked_reason ? `<div class="blocked-reason"><h4>Blocked because</h4>${esc(t.blocked_reason)}</div>` : ""}
     <div><h4>Waits on (${openCount(anc)} open tasks in the chain)</h4>${chainList(anc, t.deps)}</div>
     <div><h4>Blocks (${openCount(desc)} open tasks in the chain)</h4>${chainList(desc, rdeps[id] || [])}</div>
     <div><h4>Covers</h4>

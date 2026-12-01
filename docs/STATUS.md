@@ -4,23 +4,39 @@ Overwritten at the end of every session and when a session is interrupted (see
 CLAUDE.md). It holds only the current state. History is in git. Read it at the start
 of a session.
 
-Last updated: 2026-11-27.
+Last updated: 2026-12-01.
 
 ## Where we are
 
-- Phase: implementation. Milestone M1 is finished: all tasks T1.1-T1.8 done, the
-  manual test accepted (the user's acceptances of the spikes T1.4-T1.7 at gate 2 count
-  as the manual test, user decision 2026-11-26), merged by the user into `main` with
-  `--no-ff` (`573fdbc`) and tagged `m1`. M2 has not started; its milestone branch does
-  not exist yet.
+- Phase: implementation. M1 finished, merged into `main` and tagged `m1` by the user.
+- M2 finished on `milestone/m2-first-habit` (pushed to `origin`, last commit `3ab1e83`):
+  T2.1-T2.14 `done`, each a squash commit reviewed by `code-reviewer` (T2.12 `1bda51d`,
+  T2.13 `75b8d40`, T2.14 `3ab1e83`). No worktrees, no task branches; emulator stopped.
+- Debug APK of the finished M2: `android/app/build/outputs/apk/debug/app-debug.apk`
+  (built 2026-12-01).
 - Gates: REQUIREMENTS, UX, DESIGN approved 2026-11-24; PLAN approved 2026-11-25;
   `android/CODING-GUIDELINES.md` approved 2026-11-26.
-- Spike results are recorded in the documents (T1.8): Decisions 99-103, `docs/UX.md`
-  sections 3, 4, 8, `docs/DESIGN.md` sections 3, 5.5, 5.6, 6, 10, `BHV-GOALVAL-R1`,
-  new scenarios BHV-GOALVAL-3c/3d, BHV-DAY-12c/13a-c/14, BHV-LANG-8/9, plan rows T2.12,
-  T5.9, T7.4, T7.7, T8.3, T8.4. The `docs-reviewer` findings on T1.8 are all closed
-  (m8 left as history by the user); no review report is kept.
-- Uncommitted: this file only (the AI does not commit on `main`).
+- Loop reports (not in git): `docs/reviews/code/M2/` - `loop.md`, `<task>-coder.md`,
+  `<task>-review-r<N>.md`, screenshots. Deleted when the user has seen them and nothing
+  in them is open.
+- Uncommitted on `milestone/m2-first-habit` (for the user to review and commit):
+  this file and the dashboard change (see "Implementation tooling").
+
+## M2 decisions of the user
+
+Q1-Q10 answered and done. Q9 (2026-12-01): a "+" step equal to the new unit's default
+after a unit change counts as unset (kept as is). Q10 (2026-12-01): animal-sniffer
+checks `domain` against API 33, because the app is meant for Google Play (T2.14).
+Notes for later tasks: T4.1 shares the trimming of create/edit and decides
+`createHabit` vs `saveHabit`; T7.1 creates the undo offer only when the stored entry
+existed and reuses `CurrentUndoOffer.withdrawIfConflictingWith`; T7.8 decides whether
+the Numeric date and time fields become hand-editable like Duration (T2.12 R1-3); M4:
+"+" on a habit deleted while its row is shown crashes (BHV-HABIT-R3); T3.2 is the
+first schema change and must increase the Room `version`. Left open: T2.12 R1-1 the
+entry form re-checks "not after now" only on actions (Domain checks again on Save);
+T2.14 R1-2 animal-sniffer 2.0.1 uses Gradle APIs removed in Gradle 10/11 (a Gradle 10
+upgrade needs a newer plugin or a replacement). Suggested by the AI, not decided: a
+manual pass on an API 33 emulator before the Play release (M9).
 
 ## Implementation tooling (decided by the user, 2026-11-26)
 
@@ -35,22 +51,36 @@ Last updated: 2026-11-27.
 - Statuses in `docs/PLAN.md` change only on the milestone branch; the dashboard is
   regenerated after every change (roadmap at the top; the "Waits on · blocks" column
   counts open tasks of the whole chain, user request 2026-11-26).
-- From M2 on: the implementation loop `/implement-milestone <M>` (written 2026-11-27,
-  not committed and not tried yet; the user reviews the diff and commits). Files:
-  `.claude/skills/implement-milestone/SKILL.md`, `.claude/agents/coder.md`,
-  `.claude/agents/code-reviewer.md`, `.claude/scripts/plan_ready.py`; new status
-  `blocked` in `docs/PLAN.md` (dashboard, `plan-interview`, `/implement-task`). User
-  decisions 2026-11-27: the loop runs through the whole milestone without gates; at
-  most 3 review rounds, Blocking findings after round 3 make the task `blocked` for
-  the user, Non-blocking findings are handled by the coder's judgment; the
-  orchestrator (main session) rebases the task branch onto the milestone branch and
-  squash-merges it (task branches stay local); at most 2 tasks in parallel, each in
-  its own worktree, only ready tasks; at most 1 running task uses the device.
+- From M2 on: the implementation loop `/implement-milestone <M>` (committed by the user
+  2026-11-27, first run on M2). Settings: no gates inside a milestone; at most 3 review
+  rounds (Blocking after round 3 -> `blocked`); Non-blocking findings by the coder's
+  judgment, one last pass without a new review; the orchestrator rebases and
+  squash-merges; at most 2 tasks in parallel in worktrees
+  (`../habbit-tracker-worktrees/<id>`); at most 1 task uses the device.
+- Lessons of the first run, not yet in the skill (to add, user to approve):
+  `clean build --no-build-cache` (a plain clean build reused cached compile results and
+  hid warnings); `git worktree remove` fails with "Filename too long" on build outputs -
+  delete the folder with PowerShell `Remove-Item -LiteralPath '\\?\<path>'`, then
+  `git worktree prune`; rebase before the review when a conflict is expected (T2.8);
+  one merge build failed while another worktree was building (cause not captured,
+  rerun green) - consider serializing the final builds; the 5-hour usage limit stopped
+  a coder mid-task and `SendMessage` resumed it with nothing lost; the emulator refuses
+  a time zone change from adb (a real day change is a manual check).
 - Emulator without Android Studio (tested 2026-11-27): `emulator -avd
   Medium_Phone_API_37.0 -no-window -no-snapshot-save -no-audio` in the background
   boots in about 30 s; `wm dismiss-keyguard`, `screencap` and `uiautomator dump`
   work headless; `adb emu kill` stops it. A new worktree needs
   `android/local.properties` copied (not in git).
+- Blocked reasons in the plan (user request 2026-12-01, uncommitted): a blocked task
+  gets a line `**<id> blocked:** <reason>` in the notes under its milestone's table;
+  the dashboard shows it in the task's details ("Blocked because") and as a tooltip,
+  and reports a blocked task without it. Changed: `plan_dashboard.py` (also fixed:
+  notes in the middle of a line and notes over several lines were lost),
+  `plan_dashboard.html`, `/implement-milestone` (writes and deletes the line),
+  `plan-interview` (format).
+- Worktree removal: `git worktree remove` fails with "Filename too long"; the
+  PowerShell tool deletes the folder only with a literal `\?\<path>` (a variable in the
+  path is refused), then `git worktree prune`.
 
 ## Environment (2026-11-26)
 
@@ -74,10 +104,6 @@ Last updated: 2026-11-27.
   word `main` (also read-only ones such as `git tag --list` while on `main`, or a Python
   script that edits a file and mentions `main`); `git log --decorate` works. Possibly
   narrow the hook to writing git commands (user to decide).
-- Check in the first task with Room (M2): whether `room-ktx` is still a separate
-  artifact in Room 2.8 (it is in the version catalog, not used yet).
-- Smoke tests `BuildSmokeTest` in `domain` and `app`: removed by the first task that
-  adds a real test in that module.
 
 ## Deferred (consciously, by the user)
 
@@ -95,8 +121,13 @@ Tooling, optional, later: a convergence rule for `/design-loop`; links for IDs
 
 ## Next steps (the user gates every step)
 
-1. The user reviews and commits the loop tooling on `main` (see "Implementation
-   tooling").
-2. M2: `/implement-milestone M2` creates `milestone/m2-...` from `main` (name by
-   `android/CODING-GUIDELINES.md` section 9) and starts with T2.1, the only ready task.
-   First run of the loop: watch it and adjust the skill after the milestone.
+1. Review and commit the dashboard / skill change and this file.
+2. M2 manual test on the APK: the checklist of PLAN M2 (incl. the Polish order of
+   habits), plus the manual checks in the squash commits of T2.10-T2.14 (day change
+   across midnight, units in Polish, 24-hour clock, large font, TalkBack, landscape
+   with the keyboard, edit of an entry after today).
+3. The user merges `milestone/m2-first-habit` into `main` and tags `m2`; then the
+   reports in `docs/reviews/code/M2/` can be deleted.
+4. Optionally: add the lessons of the loop runs to `/implement-milestone`
+   ("Implementation tooling").
+5. Then M3 (the user starts it).
