@@ -1,11 +1,16 @@
 """Progress dashboard generated from docs/PLAN.md.
 
-docs/PLAN.md is the only source of truth; this script only renders a view of it.
-Writes docs/dashboard/index.html (not in git) and, on the first run, downloads the
-pinned Mermaid library to docs/dashboard/vendor/ (not in git) for dependency graphs.
+docs/PLAN.md is the only source of truth for the plan; this script only renders a view
+of it. Writes docs/dashboard/index.html (not in git) and, on the first run, downloads
+the pinned Mermaid library to docs/dashboard/vendor/ (not in git) for dependency graphs.
+
+Manual test results live in docs/manual_tests/M<N>.md (in git). The page embeds them as
+they are at generation time; after the user connects that folder in the page (File
+System Access API, Edge / Chrome), the page writes each change to the file and reads
+it back, so the file stays the source.
 
 Usage:
-    python .claude/scripts/plan_dashboard.py [--plan PATH] [--out DIR] [--offline]
+    python .claude/scripts/plan_dashboard.py [--plan PATH] [--out DIR] [--tests DIR] [--offline]
 
 The format of PLAN.md is defined in .claude/skills/plan-interview/SKILL.md.
 Exit code 1 if the plan has problems (they are also shown on the page).
@@ -29,6 +34,7 @@ from req_index import REPO, parse_requirements  # noqa: E402
 
 PLAN = REPO / "docs" / "PLAN.md"
 OUT = REPO / "docs" / "dashboard"
+MANUAL_TESTS = REPO / "docs" / "manual_tests"
 
 MERMAID_VERSION = "12.3.0"
 MERMAID_URL = f"https://cdn.jsdelivr.net/npm/mermaid@{MERMAID_VERSION}/dist/mermaid.min.js"
@@ -45,6 +51,10 @@ _FIELD = re.compile(r"^\*\*(Goal|Manual test):\*\*\s*(.*)")
 # Several notes can share a paragraph, and a note can continue on the next lines.
 _NOTE_MARK = re.compile(r"\*\*(T\d+\.\d+)( blocked)?:\*\*")
 _ID = re.compile(r"\b(?:BHV|REQ)-[A-Z]+(?:-R?\d+[a-z]?|\d+[a-z]?)\b")
+# A task created from a failed manual test: its title starts with "Bugfix:".
+_BUGFIX = re.compile(r"^Bugfix:\s*", re.IGNORECASE)
+# "Manual test" of a milestone is split into sentences, the items M<N>-MT<n>.
+_SENTENCE = re.compile(r"(?<=[.!?])\s+(?=[A-ZĄĆĘŁŃÓŚŹŻ])")
 
 
 @dataclass
@@ -242,7 +252,17 @@ def ensure_mermaid(out: Path, offline: bool) -> str | None:
     return None
 
 
-def build_data(plan: Plan, reqs: list) -> dict:
+def manual_items(ms: Milestone) -> list[dict]:
+    parts = [s.strip() for s in _SENTENCE.split(ms.manual_test) if s.strip()]
+    return [{"id": f"M{ms.num}-MT{i}", "text": s} for i, s in enumerate(parts, 1)]
+
+
+def test_file(tests: Path, ms: Milestone) -> str:
+    path = tests / f"M{ms.num}.md"
+    return path.read_text(encoding="utf-8") if path.exists() else ""
+
+
+def build_data(plan: Plan, reqs: list, tests: Path = MANUAL_TESTS) -> dict:
     req_ids = {r.id: r for r in reqs}
     tasks = [t for ms in plan.milestones for t in ms.tasks]
     return {
@@ -254,18 +274,21 @@ def build_data(plan: Plan, reqs: list) -> dict:
         "problems": plan.problems,
         "milestones": [
             {"num": ms.num, "name": ms.name, "goal": ms.goal, "manualTest": ms.manual_test,
-             "tasks": [t.id for t in ms.tasks]}
+             "tasks": [t.id for t in ms.tasks], "manualItems": manual_items(ms),
+             "testFile": test_file(tests, ms)}
             for ms in plan.milestones
         ],
         "tasks": {
-            t.id: {"title": t.title, "status": t.status, "effort": t.effort, "deps": t.deps,
+            t.id: {"title": _BUGFIX.sub("", t.title), "bugfix": bool(_BUGFIX.match(t.title)),
+                   "status": t.status, "effort": t.effort, "deps": t.deps,
                    "covers": t.covers, "milestone": t.milestone, "note": t.note,
                    "blocked_reason": t.blocked_reason}
             for t in tasks
         },
         "reqs": [
             {"id": r.id, "priority": r.priority, "section": r.section, "title": r.title,
-             "kind": r.kind}
+             "kind": r.kind, "related": r.related, "text": r.text,
+             "given": r.given, "when": r.when, "then": r.then}
             for r in reqs if r.needs_coverage or any(r.id in t.covers for t in tasks)
         ],
         "deferred": [d for d in plan.deferred if d in req_ids],
@@ -304,6 +327,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--plan", type=Path, default=PLAN)
     ap.add_argument("--out", type=Path, default=OUT)
+    ap.add_argument("--tests", type=Path, default=MANUAL_TESTS, help="folder of the manual test results")
     ap.add_argument("--offline", action="store_true", help="do not download Mermaid")
     args = ap.parse_args()
     if not args.plan.exists():
@@ -314,7 +338,7 @@ def main() -> int:
     validate(plan, {r.id: r for r in reqs})
     args.out.mkdir(parents=True, exist_ok=True)
     warning = ensure_mermaid(args.out, args.offline)
-    data = build_data(plan, reqs)
+    data = build_data(plan, reqs, args.tests)
     (args.out / "index.html").write_text(render(data, warning is None), encoding="utf-8")
     for line in terminal_summary(data):
         print(line)

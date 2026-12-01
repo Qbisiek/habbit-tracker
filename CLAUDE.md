@@ -49,6 +49,10 @@ project: the goal is to practice a structured AI-assisted workflow.
     Workflow, "Session state")
   - docs/DESIGN-DECISIONS.md - decisions log of the design (cited as "Decision N")
   - docs/diagrams/ - architecture diagrams (components.drawio)
+  - docs/manual_tests/M<N>.md - results of the user's manual test of a milestone
+    (pass / fail / skip per ID, notes, other findings); written by the dashboard
+    once the user connects the folder in it, can be edited by hand; in git. Failures
+    become `Bugfix: ` tasks after the user approves them
   - docs/reviews/ - the current report from docs-reviewer, not in git
     (.gitignore). Open findings of the latest report must be resolved or
     consciously deferred by the user before the plan phase starts. When all
@@ -63,7 +67,9 @@ project: the goal is to practice a structured AI-assisted workflow.
     title) from docs/REQUIREMENTS.md; read it instead of the whole file
   - .claude/scripts/plan_dashboard.py - generates the progress dashboard
     docs/dashboard/index.html from docs/PLAN.md (not in git; PLAN.md is the
-    only source of truth). Template: plan_dashboard.html
+    only source of truth). Template: plan_dashboard.html. In a milestone it shows
+    the covered requirements as a tree and records manual test results
+    (docs/manual_tests/)
   - .claude/scripts/plan_ready.py - tasks of one milestone by state (ready,
     in progress, blocked, waiting, done); used by /implement-milestone
   - .claude/scripts/guard_main.py - PreToolUse hook (.claude/settings.json)

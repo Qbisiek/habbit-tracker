@@ -115,8 +115,10 @@ Take the ready tasks in plan order; skip a device task while the device is taken
 ## End
 The loop ends when no task is running and none is ready.
 1. Stop the emulator if the loop started it.
-2. If every task of the milestone is `done`: `gradlew.bat assembleDebug` on `<ms>`,
-   give the user the APK path and the checklist from "Manual test" of the milestone.
+2. If every task of the milestone is `done`: raise the app version on `<ms>`
+   (`android/CODING-GUIDELINES.md` section 9, commit `build: M<N> - version 0.<N>.0`),
+   then `gradlew.bat assembleDebug` on `<ms>`, give the user the APK path, the version
+   name of the build and the checklist from "Manual test" of the milestone.
 3. Report to the user in Polish:
    - **Result:** tasks done (with their squash commits), blocked, not started (why).
    - **Blocked tasks:** per task the question, the options and the coder's

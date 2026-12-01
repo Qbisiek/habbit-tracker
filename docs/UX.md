@@ -134,10 +134,15 @@ performs the action.
     the chip is shown pressed, in a neutral colour, without a check. Text instead of
     a symbol, so it cannot be mistaken for the green check of a build habit's
     indicator.
-- Numeric: a "+" button adds one step as a separate entry (BHV-ENTRY-R8; at now on
-  today's date, at 12:00:00 on a past date, like the default of the numeric form), plus a way to
-  type a value, which opens UI-ENTRYFORM-NUMERIC and adds an entry too (nobody taps
-  "+" 200 times).
+- Numeric (Decision 104): a text button "+ <step> <unit>" (e.g. "+ 0,25 l", the
+  number formatted like the value of the day) adds one step as a separate entry
+  (BHV-ENTRY-R8; at now on today's date, at 12:00:00 on a past date, like the default
+  of the numeric form). Next to it a "+" icon button opens UI-ENTRYFORM-NUMERIC to type
+  a value, which adds an entry too (nobody taps "+" 200 times); the same "+" icon adds
+  an entry in the entries sheet. The step button keeps one line: a custom unit that
+  does not fit is cut with an ellipsis, and its content description has the full text
+  ("Add 0.25 l"). When the second line of the row does not fit, it wraps as described
+  under UI-DAY-ROW.
 - Duration: start / stop of the timer as icon buttons without text (a triangle to
   start, a square to stop, each with a content description), plus manual entry of a
   time (an icon button), which opens UI-ENTRYFORM-DURATION. While a timer

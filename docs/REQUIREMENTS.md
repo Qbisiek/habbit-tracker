@@ -934,3 +934,9 @@ Rules:
   v1: not possible, see BHV-ENTRY-R3).
 - Quick-increment buttons of the manual duration entry configurable per habit (v1:
   fixed 5 min, 15 min, 30 min, 1 h; `docs/UX.md` section 4).
+- App version shown in the app (e.g. an "About" screen or a line in the settings),
+  useful for bug reports; to consider before the release to friends or Google Play
+  (v1: the version is visible only in the system's App info).
+- History of a day across all habits: one list of all entries of the selected day,
+  from every habit, in time order (v1: the entries are shown per habit, in the
+  entries sheet opened from its row; idea from the manual test of M2, 2026-12-01).
