@@ -87,7 +87,7 @@ before Zumba).
 | T2.13 | Habits screen: a "+" step edited back to exactly the unit's default counts as unset (`HabitFormPresenter`) | done | S | T2.10 | BHV-HABIT-14 |
 | T2.14 | Domain: a check that `domain` uses only APIs available at minSdk 33 (e.g. `FakeClock` uses `LocalDate.ofInstant`, API 34) | done | S | T2.2 | - |
 | T2.15 | Bugfix: Day row of a numeric habit: the step button shows "+ <step> <unit>", a "+" icon replaces the keyboard icon of the entry form (Decision 104) | done | S | T2.11 | REQ-M6, BHV-ENTRY-R8 |
-| T2.16 | Bugfix: Day row of a numeric habit in three lines (name; value of the day; controls), the "+" icon of the entry form in a filled circle and before the step button (Decision 105) | in progress | S | T2.15 | REQ-M6, BHV-ENTRY-R8 |
+| T2.16 | Bugfix: Day row of a numeric habit in three lines (name; value of the day; controls), the "+" icon of the entry form in a filled circle and before the step button (Decision 105) | done | S | T2.15 | REQ-M6, BHV-ENTRY-R8 |
 
 **T2.5:** `docs/DESIGN.md` section 5.7; the Undo offer lasts 5 s. **T2.6:** BHV-HABIT-R4; needed by the Day
 screen, so it comes before the rest of habit management (M4).

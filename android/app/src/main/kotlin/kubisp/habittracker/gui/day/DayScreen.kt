@@ -12,9 +12,9 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -107,9 +107,10 @@ private fun DayHabitsContent(
 }
 
 /**
- * UI-DAY-ROW (Decision 99): the name in the first line; the action controls and the value in the second, which wraps
- * when it does not fit. A tap outside the action controls opens UI-ENTRIES-SHEET, also on a date after today. The
- * progress indicator beside the name comes with the goals (T5.9).
+ * UI-DAY-ROW (Decision 105): the name, the value of the day and the action controls in three lines; the line of the
+ * controls wraps when it does not fit and is left out on a date without them (a date after today). A tap outside the
+ * action controls opens UI-ENTRIES-SHEET, also on a date after today. The progress indicator beside the value comes
+ * with the goals (T5.9).
  */
 @Composable
 private fun HabitRow(row: DayRow, onAction: (DayAction) -> Unit) {
@@ -122,44 +123,49 @@ private fun HabitRow(row: DayRow, onAction: (DayAction) -> Unit) {
             .padding(horizontal = 16.dp, vertical = 8.dp)
     ) {
         Text(text = row.name, style = MaterialTheme.typography.titleMedium)
-        FlowRow(
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            itemVerticalAlignment = Alignment.CenterVertically
-        ) {
-            if (row.canAddEntries) NumericActions(row, onAction)
-            Text(text = valueWithUnitText(row.value, row.unit), style = MaterialTheme.typography.bodyLarge)
-        }
+        Text(text = valueWithUnitText(row.value, row.unit), style = MaterialTheme.typography.bodyLarge)
+        if (row.canAddEntries) NumericActions(row, onAction)
     }
 }
 
 /**
- * UI-DAY-ACTION of a numeric habit (Decision 104): the step button "+ <step> <unit>" adds one step, the "+" icon opens
- * UI-ENTRYFORM-NUMERIC. The step button keeps one line; its content description has the text an ellipsis cuts.
+ * UI-DAY-ACTION of a numeric habit (Decisions 104, 105): from the left, the "+" icon in a filled circle opens
+ * UI-ENTRYFORM-NUMERIC, the step button "+ <step> <unit>" adds one step. The step button keeps one line; its content
+ * description has the text an ellipsis cuts.
  */
 @Composable
 private fun NumericActions(row: DayRow, onAction: (DayAction) -> Unit) {
     val step = valueWithUnitText(row.plusStep, row.unit)
     val stepDescription = stringResource(R.string.ui_day_action_step_description, step, row.name)
     val addStep = { onAction(DayAction.AddPlusStep(row.habitId)) }
-    // The description replaces the semantics of the button and its text, so a screen reader reads it once.
-    FilledTonalButton(
-        onClick = addStep,
-        modifier = Modifier.clearAndSetSemantics {
-            contentDescription = stepDescription
-            role = Role.Button
-            onClick {
-                addStep()
-                true
-            }
-        }
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        itemVerticalAlignment = Alignment.CenterVertically
     ) {
-        Text(text = stringResource(R.string.ui_day_action_step, step), maxLines = 1, overflow = TextOverflow.Ellipsis)
-    }
-    IconButton(onClick = { onAction(DayAction.TypeValue(row.habitId)) }) {
-        Icon(
-            painter = painterResource(R.drawable.ic_add),
-            contentDescription = stringResource(R.string.ui_day_action_add_entry, row.name)
-        )
+        FilledTonalIconButton(onClick = { onAction(DayAction.TypeValue(row.habitId)) }) {
+            Icon(
+                painter = painterResource(R.drawable.ic_add),
+                contentDescription = stringResource(R.string.ui_day_action_add_entry, row.name)
+            )
+        }
+        // The description replaces the semantics of the button and its text, so a screen reader reads it once.
+        FilledTonalButton(
+            onClick = addStep,
+            modifier = Modifier.clearAndSetSemantics {
+                contentDescription = stepDescription
+                role = Role.Button
+                onClick {
+                    addStep()
+                    true
+                }
+            }
+        ) {
+            Text(
+                text = stringResource(R.string.ui_day_action_step, step),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
     }
 }
 
