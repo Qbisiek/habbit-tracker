@@ -117,12 +117,15 @@ R2 and BHV-EVAL-R3; this section describes the layout only.
 *Header (UI-DAY-HEADER).* The selected date, previous / next arrows and the calendar
 picker (UI-DAY-PICKER, BHV-DAY-R1).
 
-*Row (UI-DAY-ROW, Decision 99).* Each row has the habit name, an action control that
-depends on the type, the value of the selected day and a small progress indicator, in
-two lines: the first has the name and the indicator, the second the action control and
-the value. When the second line does not fit (large font), it wraps; when the indicator
-text does not fit beside the name, the indicator takes its own line under the name and
-the action control and the value move to the line after it. Tapping the row (outside the action control) opens the bottom sheet of the
+*Row (UI-DAY-ROW, Decisions 99, 105).* Each row has the habit name, the value of the
+selected day, a small progress indicator and an action control that depends on the
+type, in three lines: the first has only the name, the second the value and the
+indicator, the third the action controls. Binary is the exception: its check is its
+value (UI-DAY-VALUE), so the checkbox or the chip stands in the second line before the
+indicator and the row has two lines. On a date without action controls (BHV-ENTRY-R3)
+the third line is left out. A line that does not fit (large font, long text) wraps:
+the indicator takes its own line under the value, and the action controls continue on
+the next line. Tapping the row (outside the action control) opens the bottom sheet of the
 habit's entries (Decision 27); the action control is a separate touch area that
 performs the action.
 
@@ -134,15 +137,16 @@ performs the action.
     the chip is shown pressed, in a neutral colour, without a check. Text instead of
     a symbol, so it cannot be mistaken for the green check of a build habit's
     indicator.
-- Numeric (Decision 104): a text button "+ <step> <unit>" (e.g. "+ 0,25 l", the
+- Numeric (Decisions 104, 105): from the left, a "+" icon button in a filled circle
+  (filled tonal, so it reads as a button) opens UI-ENTRYFORM-NUMERIC to type a value,
+  which adds an entry (nobody taps "+" 200 times); the same "+" icon adds an entry in
+  the entries sheet. After it a text button "+ <step> <unit>" (e.g. "+ 0,25 l", the
   number formatted like the value of the day) adds one step as a separate entry
   (BHV-ENTRY-R8; at now on today's date, at 12:00:00 on a past date, like the default
-  of the numeric form). Next to it a "+" icon button opens UI-ENTRYFORM-NUMERIC to type
-  a value, which adds an entry too (nobody taps "+" 200 times); the same "+" icon adds
-  an entry in the entries sheet. The step button keeps one line: a custom unit that
-  does not fit is cut with an ellipsis, and its content description has the full text
-  ("Add 0.25 l"). When the second line of the row does not fit, it wraps as described
-  under UI-DAY-ROW.
+  of the numeric form). The step button keeps one line: a custom unit that does not
+  fit is cut with an ellipsis, and its content description has the full text
+  ("Add 0.25 l to Water"). When the line does not fit, it wraps as described under
+  UI-DAY-ROW.
 - Duration: start / stop of the timer as icon buttons without text (a triangle to
   start, a square to stop, each with a content description), plus manual entry of a
   time (an icon button), which opens UI-ENTRYFORM-DURATION. While a timer
@@ -157,12 +161,12 @@ largest from the first unit that is not 0, cut down; a second unit that is 0 is 
 out ("1 h 20 min", "23 h 59 min", "45 min 20 s", "3 h").
 
 *Progress indicator (UI-DAY-INDICATOR, Decisions 82, 99).* A compact horizontal bar with
-the text inside, in the first line of the row beside the name; not tappable and
+the text inside, in the second line of the row beside the value (Decision 105); not tappable and
 without a button frame, so it is not mistaken for the checkbox or the chip of the
 action controls. The bar has a minimum width, the same in every row (the width of the
 text "23h59m/23h59m" at the current font size), so the rows stay aligned; a longer
 text (a weekly limit such as "99h45m/100h30m", a large number) widens the bar of its
-row, and if the bar then does not fit beside the name it takes its own line (Row). Its
+row, and if the bar then does not fit beside the value it takes its own line (Row). Its
 height grows with the font. The fill uses light tones, so the dark text stays readable over the
 filled and the empty part. What it shows is defined by BHV-DAY-R2.
 - Build: the bar fills in a light green with the completion percentage and shows it as text ("75%"); at
