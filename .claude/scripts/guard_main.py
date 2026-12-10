@@ -3,22 +3,35 @@
 Reads the hook JSON from stdin. Exit code 2 blocks the tool call and shows the
 reason to the model. The user's own git commands are not affected.
 
-A command is split into steps (`&&`, `||`, `;`, `|`, new lines); a checkout or
-switch in one step changes the branch the next steps run on.
+Only real git invocations are checked. The command is split into simple
+commands outside quotes (`&&`, `||`, `;`, `|`, `&`, new lines); heredoc bodies
+and PowerShell here-strings are dropped; a simple command counts only when its
+first word (after `VAR=value` assignments) is `git`. Text that only mentions
+git or `main` (quoted strings, echo, grep, script arguments) is ignored.
+A checkout or switch changes the branch the next commands run on.
+If the command cannot be parsed (unbalanced quotes), each step is checked as
+plain whitespace-separated words, which errs on the side of blocking.
+This guards against mistakes, not against deliberate bypasses (`bash -c`, ...).
 """
 
 import json
+import os
 import re
+import shlex
 import subprocess
 import sys
 
 PROTECTED = "main"
-GIT = r"\bgit(?:\s+-C\s+\S+)?\s+"
-CHANGING = re.compile(GIT + r"(commit|merge|rebase|cherry-pick|reset|revert|pull|am|tag)\b")
-SWITCH = re.compile(GIT + r"(?:checkout|switch)\s+(?:-[bBcC]\s+)?(?:--\S+\s+)*([^\s-]\S*)")
-PUSH = re.compile(GIT + r"push\b(.*)")
-FORCE = re.compile(r"(\s--force(-with-lease|-if-includes)?\b|\s-[a-zA-Z]*f[a-zA-Z]*\b|\s\+\S)")
-TARGETS_MAIN = re.compile(r"(^|[\s:/])" + PROTECTED + r"(\s|$)")
+# Subcommands that change the current branch or create history on it.
+CHANGING = {"commit", "merge", "rebase", "cherry-pick", "reset", "revert", "pull", "am"}
+# `git tag` options that make it a listing (read-only).
+TAG_LISTING = ("-l", "--list", "-n", "--contains", "--no-contains", "--merged",
+               "--no-merged", "--points-at", "--sort", "--format", "--column")
+# git global options that take a value as the next word.
+GLOBAL_WITH_VALUE = {"-C", "-c", "--git-dir", "--work-tree", "--namespace", "--exec-path"}
+HEREDOC = re.compile(r"<<-?\s*(['\"]?)([A-Za-z_][\w-]*)\1")
+SEPARATOR = re.compile(r"^[;&|]+$")
+FALLBACK_SPLIT = re.compile(r"&&|\|\||[;|&\n]")
 
 
 def current_branch(cwd):
@@ -32,40 +45,138 @@ def current_branch(cwd):
         return ""
 
 
-def steps(command):
-    return [s.strip() for s in re.split(r"&&|\|\||[;|\n]", command) if s.strip()]
+def drop_heredocs(command):
+    """Removes the bodies of bash heredocs (`<<EOF ... EOF`) and PowerShell
+    here-strings (`@' ... '@`); they are data, not commands."""
+    out, end = [], None
+    for line in command.split("\n"):
+        if end is not None:
+            if (end in ("'@", '"@') and line.startswith(end)) or line.strip() == end:
+                end = None
+            continue
+        out.append(line)
+        stripped = line.rstrip()
+        if stripped.endswith(("@'", '@"')):
+            end = stripped[-1] + "@"
+        else:
+            match = HEREDOC.search(line)
+            if match:
+                end = match.group(2)
+    return "\n".join(out)
 
 
-def has_refspec(push_args):
-    """`git push <remote> <refspec>`: a refspec is the second non-option argument.
-    `HEAD` means the current branch, so it does not count as an explicit one."""
-    args = [a for a in push_args.split() if not a.startswith("-")]
-    refspecs = args[1:]
-    return bool(refspecs) and "HEAD" not in refspecs
+def simple_commands(command):
+    """Lists of words, one list per simple command."""
+    text = drop_heredocs(command)
+    try:
+        lexer = shlex.shlex(text.replace("\n", " ; "), posix=True, punctuation_chars=";&|")
+        lexer.whitespace_split = True
+        tokens = list(lexer)
+    except ValueError:
+        return [step.split() for step in FALLBACK_SPLIT.split(text) if step.strip()]
+    commands, current = [], []
+    for token in tokens:
+        if SEPARATOR.match(token):
+            if current:
+                commands.append(current)
+            current = []
+        else:
+            current.append(token)
+    if current:
+        commands.append(current)
+    return commands
 
 
-def step_reason(step, branch):
-    push = PUSH.search(step)
-    if push and FORCE.search(push.group(1)):
+def parse_git(words):
+    """(directory from -C or None, subcommand, its arguments), or None if the
+    simple command is not a git call."""
+    while words and re.match(r"^[A-Za-z_]\w*=", words[0]):
+        words = words[1:]
+    if not words or os.path.basename(words[0]).lower() not in ("git", "git.exe"):
+        return None
+    directory, i = None, 1
+    while i < len(words) and words[i].startswith("-"):
+        if words[i] in GLOBAL_WITH_VALUE:
+            if words[i] == "-C" and i + 1 < len(words):
+                directory = words[i + 1]
+            i += 2
+        else:
+            i += 1
+    if i >= len(words):
+        return None
+    return directory, words[i], words[i + 1:]
+
+
+def is_force(args):
+    for arg in args:
+        if arg.startswith(("--force", "+")):
+            return True
+        if re.match(r"^-[A-Za-z]*f[A-Za-z]*$", arg):
+            return True
+    return False
+
+
+def targets_main(refspec):
+    destination = refspec.lstrip("+").split(":")[-1]
+    return destination in (PROTECTED, "refs/heads/" + PROTECTED)
+
+
+def push_reason(args, branch):
+    if is_force(args):
         return "Force push is not allowed."
-    if push and (TARGETS_MAIN.search(push.group(1)) or (branch == PROTECTED and not has_refspec(push.group(1)))):
+    positional = [a for a in args if not a.startswith("-")]
+    refspecs = positional[1:]
+    if any(targets_main(r) for r in refspecs):
         return f"Pushing to '{PROTECTED}' is done by the user only."
-    if CHANGING.search(step) and branch == PROTECTED:
-        return f"'{PROTECTED}' is changed by the user only (merge of a milestone, tag)."
+    explicit = bool(refspecs) and "HEAD" not in refspecs
+    if branch == PROTECTED and not explicit:
+        return f"Pushing to '{PROTECTED}' is done by the user only."
+    return None
+
+
+def tag_changes(args):
+    if any(a.split("=")[0] in TAG_LISTING for a in args):
+        return False
+    return any(not a.startswith("-") for a in args) or "-d" in args or "--delete" in args
+
+
+def switch_target(args):
+    """The branch a checkout/switch moves to, or None (e.g. `checkout -- file`)."""
+    for i, arg in enumerate(args):
+        if arg == "--":
+            return None
+        if arg in ("-b", "-B", "-c", "-C") and i + 1 < len(args):
+            return args[i + 1]
+        if not arg.startswith("-"):
+            return arg
     return None
 
 
 def block_reason(command, cwd):
     if "git" not in command:
         return None
-    branch = current_branch(cwd)
-    for step in steps(command):
-        reason = step_reason(step, branch)
-        if reason:
-            return reason
-        switch = SWITCH.search(step)
-        if switch:
-            branch = switch.group(1)
+    branch = None
+    for words in simple_commands(command):
+        parsed = parse_git(words)
+        if not parsed:
+            continue
+        directory, sub, args = parsed
+        if directory:
+            here = current_branch(os.path.join(cwd or ".", directory))
+        else:
+            if branch is None:
+                branch = current_branch(cwd)
+            here = branch
+        if sub == "push":
+            reason = push_reason(args, here)
+            if reason:
+                return reason
+        elif here == PROTECTED and (sub in CHANGING or (sub == "tag" and tag_changes(args))):
+            return f"'{PROTECTED}' is changed by the user only (merge of a milestone, tag)."
+        elif sub in ("checkout", "switch") and not directory:
+            target = switch_target(args)
+            if target:
+                branch = target
     return None
 
 

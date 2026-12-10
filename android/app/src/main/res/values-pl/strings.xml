@@ -2,4 +2,88 @@
 <resources>
     <!-- Working title until question 12 is decided (T9.3). -->
     <string name="app_name">Habit Tracker</string>
+
+    <string name="ui_nav_bar_day">Dzień</string>
+    <string name="ui_nav_bar_habits">Nawyki</string>
+
+    <string name="ui_msg_undo_entry">Wpis usunięty</string>
+    <string name="ui_msg_undo_action">Cofnij</string>
+
+    <string name="ui_day_header_previous">Poprzedni dzień</string>
+    <string name="ui_day_header_next">Następny dzień</string>
+    <string name="ui_day_picker_open">Wybierz datę</string>
+    <string name="ui_day_picker_ok">OK</string>
+    <string name="ui_day_picker_cancel">Anuluj</string>
+    <string name="ui_day_action_step">+ %1$s</string>
+    <string name="ui_day_action_step_description">Dodaj %1$s do nawyku %2$s</string>
+    <string name="ui_day_action_add_entry">Dodaj wpis do nawyku %1$s</string>
+    <string name="ui_day_empty_none">Nie masz jeszcze nawyków.</string>
+    <string name="ui_day_empty_none_button">Utwórz nawyk</string>
+    <string name="ui_day_empty_archived">Wszystkie nawyki są zarchiwizowane.</string>
+    <string name="ui_day_empty_archived_button">Przejdź do nawyków</string>
+    <string name="ui_day_row_open_entries">Pokaż wpisy</string>
+
+    <string name="ui_entries_add">Dodaj</string>
+    <string name="ui_entries_edit">Edytuj</string>
+    <string name="ui_entries_delete">Usuń wpis %1$s, %2$s</string>
+
+    <string name="ui_entryform_numeric_value">Wartość</string>
+    <string name="ui_entryform_save">Zapisz</string>
+    <string name="ui_entryform_cancel">Anuluj</string>
+    <string name="ui_entryform_date">Data</string>
+    <string name="ui_entryform_date_choose">Wybierz datę</string>
+    <string name="ui_entryform_time">Godzina</string>
+    <string name="ui_entryform_time_choose">Wybierz godzinę</string>
+    <string name="ui_entryform_picker_ok">OK</string>
+    <string name="ui_entryform_picker_cancel">Anuluj</string>
+    <string name="ui_entryform_value_not_above_zero">Wartość musi być większa od 0</string>
+    <string name="ui_entryform_value_below_smallest">Najmniejsza wartość to 0,001</string>
+    <string name="ui_entryform_time_after_now">Godzina nie może być późniejsza niż teraz</string>
+
+    <string name="ui_habits_title">Nawyki</string>
+    <string name="ui_habits_add">Nowy nawyk</string>
+    <string name="ui_habits_empty">Nie masz jeszcze nawyków.</string>
+
+    <string name="ui_habitform_title_new">Nowy nawyk</string>
+    <string name="ui_habitform_back">Wstecz</string>
+    <string name="ui_habitform_name">Nazwa</string>
+    <string name="ui_habitform_name_empty">Wpisz nazwę</string>
+    <string name="ui_habitform_unit">Jednostka</string>
+    <string name="ui_habitform_unit_custom">Własna jednostka</string>
+    <string name="ui_habitform_custom_unit">Nazwa jednostki</string>
+    <string name="ui_habitform_custom_unit_empty">Wpisz jednostkę</string>
+    <string name="ui_habitform_plus_step">Krok „+”</string>
+    <string name="ui_habitform_plus_step_not_above_zero">Krok musi być większy od 0</string>
+    <string name="ui_habitform_save">Zapisz</string>
+
+    <!-- Built-in units (REQ-M7, Decision 37), named by the identifiers of Domain. -->
+    <string name="unit_ml">ml</string>
+    <string name="unit_l">l</string>
+    <string name="unit_glasses">szklanki</string>
+    <string name="unit_g">g</string>
+    <string name="unit_kg">kg</string>
+    <string name="unit_km">km</string>
+    <string name="unit_steps">kroki</string>
+    <string name="unit_kcal">kcal</string>
+    <string name="unit_pages">strony</string>
+    <string name="unit_repetitions">powtórzenia</string>
+    <string name="unit_count">razy</string>
+
+    <!--
+        A value with its unit (UI-DAY-VALUE), as ICU MessageFormat patterns: {0} is the value, {1} the label of a
+        custom unit. The plural form is chosen for the decimal value as it is shown ("0,5 szklanki"), which Android
+        plurals cannot do, since they choose by an integer.
+    -->
+    <string name="unit_value_ml">{0,number} ml</string>
+    <string name="unit_value_l">{0,number} l</string>
+    <string name="unit_value_glasses">{0,plural, one{# szklanka} few{# szklanki} many{# szklanek} other{# szklanki}}</string>
+    <string name="unit_value_g">{0,number} g</string>
+    <string name="unit_value_kg">{0,number} kg</string>
+    <string name="unit_value_km">{0,number} km</string>
+    <string name="unit_value_steps">{0,plural, one{# krok} few{# kroki} many{# kroków} other{# kroku}}</string>
+    <string name="unit_value_kcal">{0,number} kcal</string>
+    <string name="unit_value_pages">{0,plural, one{# strona} few{# strony} many{# stron} other{# strony}}</string>
+    <string name="unit_value_repetitions">{0,plural, one{# powtórzenie} few{# powtórzenia} many{# powtórzeń} other{# powtórzenia}}</string>
+    <string name="unit_value_count">{0,plural, one{# raz} few{# razy} many{# razy} other{# raza}}</string>
+    <string name="unit_value_custom">{0,number} {1}</string>
 </resources>

@@ -48,6 +48,10 @@ class Req:
     title: str
     kind: str  # req, rule, scenario
     related: list[str] = field(default_factory=list)  # REQ IDs of a BHV section
+    text: str = ""  # full text of a REQ or a rule; nested bullets on their own lines ("- ...")
+    given: str = ""  # scenario columns
+    when: str = ""
+    then: str = ""
 
     @property
     def needs_coverage(self) -> bool:
@@ -65,6 +69,27 @@ def _short(text: str) -> str:
     if len(text) > TITLE_MAX:
         text = text[: TITLE_MAX - 3].rstrip() + "..."
     return text
+
+
+def _clean(text: str) -> str:
+    return re.sub(r"[ \t]+", " ", text.replace("**", "").replace("`", "").replace("<br>", "\n")).strip()
+
+
+def _block(lines: list[str], i: int, first: str) -> str:
+    """Text of a bullet that starts at line i: `first` plus the more indented lines
+    under it; nested bullets keep their own line, indented two spaces per level."""
+    indent = len(lines[i]) - len(lines[i].lstrip())
+    out = [_clean(first)]
+    for nxt in lines[i + 1:]:
+        if not nxt.strip() or len(nxt) - len(nxt.lstrip()) <= indent:
+            break
+        stripped = nxt.strip()
+        if stripped.startswith("- "):
+            level = (len(nxt) - len(nxt.lstrip()) - indent) // 2
+            out.append("  " * max(level - 1, 0) + "- " + _clean(stripped[2:]))
+        else:
+            out[-1] += " " + _clean(stripped)
+    return "\n".join(out).strip()
 
 
 def _priority(h2_num: str, h3: str) -> str | None:
@@ -126,15 +151,16 @@ def parse_requirements(path: Path = REQUIREMENTS) -> list[Req]:
                     break
                 text += " " + nxt.strip()
                 j += 1
-            reqs.append(Req(m.group(1), prio, section, _short(text), "req"))
+            reqs.append(Req(m.group(1), prio, section, _short(text), "req", text=_clean(text)))
         elif m := _REQ_ROW.match(line):
-            reqs.append(Req(m.group(1), prio, section, _short(m.group(2)), "req"))
+            reqs.append(Req(m.group(1), prio, section, _short(m.group(2)), "req", text=_clean(m.group(2))))
         elif m := _BHV_RULE.match(line):
-            reqs.append(Req(m.group(1), prio, section, _short(m.group(2)), "rule", related))
+            reqs.append(Req(m.group(1), prio, section, _short(m.group(2)), "rule", related,
+                            text=_block(lines, i, line[m.end():])))
         elif m := _BHV_ROW.match(line):
-            cells = [c.strip() for c in line.strip().strip("|").split("|")]
-            when = cells[2] if len(cells) > 2 else ""
-            reqs.append(Req(m.group(1), prio, section, _short(when), "scenario", related))
+            cells = [c.strip() for c in line.strip().strip("|").split("|")] + ["", "", ""]
+            reqs.append(Req(m.group(1), prio, section, _short(cells[2]), "scenario", related,
+                            given=_clean(cells[1]), when=_clean(cells[2]), then=_clean(cells[3])))
         i += 1
     return reqs
 

@@ -101,6 +101,11 @@ Decided:
 - Build and test tools (user decision 2026-11-26, `android/CODING-GUIDELINES.md`):
   ktlint through its Gradle plugin; JUnit 4; `kotlinx-coroutines-test` and Turbine
   for coroutines and `Flow`; androidx.test for the instrumented tests of Persistence.
+- API level check of Domain (user decision 2026-12-01, T2.14): the animal-sniffer
+  Gradle plugin with the gummy-bears signature of API 33 (minSdk) checks `domain`
+  main and test fixtures in the build, because Android Lint does not check API levels
+  in a pure Kotlin/JVM module. The app is meant for Google Play, so Domain must run on
+  API 33 devices.
 
 Exact versions: the version catalog `android/gradle/libs.versions.toml` (checked in
 the official docs in T1.1, 2026-11-26) is the only place that names them.
@@ -484,8 +489,8 @@ BHV-EVAL-R3). Comparison with the target uses exact arithmetic, never floating p
 and never a rounded percentage. A percentage is an exact fraction (1/3 has no finite
 decimal expansion); it is truncated only for display, and the average completion
 percentage is computed from the exact fractions and then truncated. The
-representation (`BigDecimal`, an integer in thousandths or a fraction type) is chosen
-in the plan.
+representation is `BigDecimal` with a fixed scale of 3 (`ExactDecimal` in Domain);
+Persistence stores it as TEXT (T2.7).
 
 ### 5.3 Splitting a Duration entry across days
 

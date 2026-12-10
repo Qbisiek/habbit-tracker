@@ -51,6 +51,7 @@ h2 { font-size: 15px; margin: 28px 0 10px; color: var(--muted); text-transform: 
 .s-todo, .s-planned { color: var(--todo); } .s-dropped { color: var(--todo); opacity: .6; }
 .s-missing { color: var(--missing); } .s-deferred { color: var(--deferred); }
 .s-ready { color: var(--accent); }
+.s-partial { color: var(--accent); }
 details.ms { background: var(--card); border: 1px solid var(--line); border-radius: 10px;
   margin-bottom: 10px; }
 details.ms > summary { list-style: none; cursor: pointer; padding: 12px 14px; display: grid;
@@ -75,6 +76,8 @@ tr.task.dropped td { opacity: .55; text-decoration: line-through; }
 .weight b { color: var(--text); font-weight: 600; }
 tr.detail td { background: var(--bg); padding: 12px; }
 .detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.detail-grid .blocked-reason { grid-column: 1 / -1; border-left: 3px solid var(--missing); padding-left: 8px; }
+.detail-grid .blocked-reason h4 { color: var(--missing); }
 .detail-grid h4 { margin: 0 0 4px; font-size: 12px; color: var(--muted); font-weight: 500; }
 .detail-grid ul { margin: 0; padding-left: 16px; }
 .detail-grid a, .row a { color: var(--accent); cursor: pointer; text-decoration: none; }
@@ -108,7 +111,65 @@ details.reqs > summary { cursor: pointer; font-weight: 600; padding: 4px 0; }
 .rm-label.up { bottom: 14px; } .rm-label.down { top: 14px; }
 .rm-label b { display: block; }
 .rm-label span { color: var(--muted); font-size: 11px; }
+/* Requirements a milestone covers: a tree of groups, items and their full text. */
+details.cov { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 8px; }
+details.cov summary { cursor: pointer; list-style: none; }
+details.cov summary::-webkit-details-marker { display: none; }
+details.cov summary::before { content: "\25B8"; display: inline-block; width: 14px; color: var(--muted);
+  transition: transform .15s; }
+details.cov[open] > summary::before, details.grp[open] > summary::before,
+details.ri[open] > summary::before { transform: rotate(90deg); }
+details.cov > summary { font-weight: 600; padding: 4px 0; }
+.cov-tools { display: flex; gap: 8px; margin: 6px 0 8px; }
+.cov-tools button { font: inherit; font-size: 12px; background: var(--card); color: var(--text);
+  border: 1px solid var(--line); border-radius: 14px; padding: 2px 10px; cursor: pointer; }
+details.grp > summary { padding: 6px 0; font-weight: 500; }
+.grp-body { padding-left: 18px; }
+.sub2 { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted);
+  margin: 8px 0 2px; }
+details.ri > summary { display: grid; grid-template-columns: 14px 150px 90px 1fr auto auto; gap: 8px;
+  align-items: baseline; padding: 3px 0; }
+details.ri > summary:hover { background: var(--hover); }
+details.ri > summary .chip { justify-self: start; }
+.ri .t { color: var(--muted); font-size: 12.5px; }
+.cov a { color: var(--accent); cursor: pointer; text-decoration: none; }
+.rbody { margin: 4px 0 8px 22px; padding: 8px 12px; background: var(--bg); border-radius: 6px;
+  font-size: 13px; }
+.rbody .txt { white-space: pre-line; }
+dl.gwt { display: grid; grid-template-columns: max-content 1fr; gap: 3px 10px; margin: 0; }
+dl.gwt dt { color: var(--muted); } dl.gwt dd { margin: 0; }
+/* Manual test results: docs/manual_tests/M<N>.md, written through the connected folder. */
+.fsbar { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; margin: 12px 0 0;
+  padding: 8px 12px; background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+  font-size: 13px; }
+.fsbar button, .rb { font: inherit; background: var(--card); color: var(--text); cursor: pointer;
+  border: 1px solid var(--line); }
+.fsbar button { font-size: 12.5px; border-color: var(--accent); border-radius: 14px; padding: 2px 12px; }
+.res { display: inline-flex; gap: 3px; }
+.rb { width: 26px; height: 22px; padding: 0; border-radius: 5px; font-size: 13px; line-height: 1;
+  color: var(--muted); }
+.rb:hover { border-color: var(--muted); }
+.rb.pass.on { background: var(--done); border-color: var(--done); color: #fff; }
+.rb.fail.on { background: var(--missing); border-color: var(--missing); color: #fff; }
+.rb.skip.on { background: var(--todo); border-color: var(--todo); color: #fff; }
+.note { margin: 2px 0 8px 22px; }
+.note textarea, textarea.other { width: 100%; min-height: 44px; font: inherit; font-size: 13px;
+  background: var(--card); color: var(--text); border: 1px solid var(--line); border-radius: 6px;
+  padding: 5px 8px; resize: vertical; }
+.note textarea { border-left: 3px solid var(--missing); }
+.note.skip textarea { border-left-color: var(--todo); }
+textarea.other { min-height: 70px; }
+textarea[readonly] { opacity: .75; }
+.tcount b { font-weight: 600; } .tcount .f { color: var(--missing); } .tcount .p { color: var(--done); }
+.s-bugfix { color: var(--deferred); }
+#toast { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); max-width: 90vw;
+  background: var(--text); color: var(--bg); padding: 8px 14px; border-radius: 8px; font-size: 13px;
+  opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 5; }
+#toast.show { opacity: 1; } #toast.bad { background: var(--missing); color: #fff; }
 @media (max-width: 640px) {
+  details.ri > summary { grid-template-columns: 14px 1fr auto; }
+  .ri .t, .ri .tasks { grid-column: 2 / -1; }
+  .ri .res { grid-column: 2 / -1; }
   details.ms > summary { grid-template-columns: 1fr auto; }
   details.ms > summary .bar { display: none; }
   .hide-sm { display: none; }
@@ -122,6 +183,7 @@ details.reqs > summary { cursor: pointer; font-weight: 600; padding: 4px 0; }
 <main id="app"><p>This is the template of the dashboard. Run
 <code>python .claude/scripts/plan_dashboard.py</code> and open
 <code>docs/dashboard/index.html</code>.</p></main>
+<div id="toast"></div>
 <script>
 const DATA = /*DATA*/null/*END*/;
 if (!DATA) throw new Error("Template opened directly; see the text on the page.");
@@ -184,10 +246,11 @@ function render() {
   for (const r of REQS) counts[r.state] = (counts[r.state] || 0) + 1;
   const inProg = Object.keys(T).filter(x => T[x].status === "in progress");
   const next = [...inProg, ...Object.keys(T).filter(ready)].slice(0, 6);
+  const bugs = Object.keys(T).filter(x => live(x) && T[x].bugfix);
 
   let h = `<h1>${esc(DATA.title)}</h1>
     <div class="sub">${esc(DATA.status)}${DATA.status ? " · " : ""}generated ${esc(DATA.generated)}
-    from docs/PLAN.md</div>`;
+    from docs/PLAN.md</div>` + fsBar();
   if (DATA.problems.length) h += `<div class="problems"><b>Problems in the plan (${DATA.problems.length})</b>
     <ul>${DATA.problems.map(p => `<li>${esc(p)}</li>`).join("")}</ul></div>`;
   if (DATA.milestones.length) h += `<h2>Roadmap</h2>` + roadmap(stats);
@@ -195,7 +258,9 @@ function render() {
     <div class="card"><div class="k">Progress (effort)</div>
       <div class="v">${pct(all.done, all.total)}% <small>${all.done} / ${all.total} pts</small></div>${bar(all)}</div>
     <div class="card"><div class="k">Tasks done</div>
-      <div class="v">${all.nDone} <small>of ${all.n}, ${inProg.length} in progress</small></div></div>
+      <div class="v">${all.nDone} <small>of ${all.n}, ${inProg.length} in progress</small></div>
+      ${bugs.length ? `<div class="sub"><span class="s-bugfix">${bugs.length} bugfix</span>
+        (${bugs.filter(x => T[x].status === "done").length} done)</div>` : ""}</div>
     <div class="card"><div class="k">Current milestone</div>
       ${cur ? `<div class="v">M${cur.num} <small>${pct(stats[curIdx].done, stats[curIdx].total)}% · ${esc(cur.name)}</small></div>${bar(stats[curIdx])}`
             : `<div class="v">${DATA.milestones.length ? "All done" : "-"}</div>`}</div>
@@ -215,15 +280,18 @@ function render() {
   h += `<h2>Milestones</h2>`;
   DATA.milestones.forEach((ms, i) => {
     const s = stats[i];
+    const nBug = ms.tasks.filter(x => live(x) && T[x].bugfix).length;
+    const tc = testCounts(ms);
     h += `<details class="ms" id="ms${ms.num}" ${i === curIdx ? "open" : ""}>
       <summary><span class="name">M${ms.num} - ${esc(ms.name)}</span>${bar(s)}
-        <span class="sub">${s.nDone}/${s.n} tasks · ${s.done}/${s.total} pts</span></summary>
+        <span class="sub">${s.nDone}/${s.n} tasks${nBug ? ` (<span class="s-bugfix">${nBug} bugfix</span>)` : ""}
+        · ${s.done}/${s.total} pts${tc.tested ? ` · test ${testCountText(tc)}` : ""}</span></summary>
       <div class="ms-body"><dl class="ms-meta">
         ${ms.goal ? `<dt>Goal</dt><dd>${esc(ms.goal)}</dd>` : ""}
         ${ms.manualTest ? `<dt>Manual test</dt><dd>${esc(ms.manualTest)}</dd>` : ""}</dl>
       <table><thead><tr><th>ID</th><th>Task</th><th>Status</th><th>Effort</th>
         <th class="hide-sm" title="Number of open tasks it waits on / that wait on it (the whole chain)">Waits on · blocks</th></tr></thead>
-      <tbody>${ms.tasks.map(id => taskRow(id)).join("")}</tbody></table></div></details>`;
+      <tbody>${ms.tasks.map(id => taskRow(id)).join("")}</tbody></table>${covTree(ms)}</div></details>`;
   });
   if (!DATA.milestones.length) h += `<div class="list"><div class="empty">No milestones yet.</div></div>`;
 
@@ -265,10 +333,257 @@ function taskRow(id) {
   const ready_ = ready(id);
   const w = live(id) ? `<b>${openCount(ancestors(id))}</b> · <b>${openCount(descendants(id))}</b>` : "";
   return `<tr class="task ${t.status === "dropped" ? "dropped" : ""}" data-task="${id}">
-    <td class="id">${id}</td><td>${esc(t.title)}</td>
+    <td class="id">${id}</td><td${t.blocked_reason ? ` title="Blocked: ${esc(t.blocked_reason)}"` : ""}>${
+      t.bugfix ? `<span class="chip s-bugfix">bugfix</span> ` : ""}${esc(t.title)}</td>
     <td>${chip(ready_ ? "ready" : t.status)}</td><td>${t.effort}</td>
     <td class="weight hide-sm">${w}</td></tr>`;
 }
+
+// Requirements a milestone covers (the Covers column of its tasks), in document order: the REQ-*
+// first, then one group per behavior section 7.x with its rules and scenarios. The state of an
+// item comes from the tasks of this milestone; "partial" when they are done but open tasks of
+// other milestones cover the ID too. Every item opens to its full text.
+function covList(ms) {
+  const ids = new Set(ms.tasks.filter(live).flatMap(x => T[x].covers));
+  return REQS.filter(r => ids.has(r.id));
+}
+function covTree(ms) {
+  const mine = new Set(ms.tasks.filter(live));
+  const list = covList(ms);
+  if (!list.length && !ms.manualItems.length) return "";
+  const n = ms.num;
+  const tasksOf = r => (coveredBy[r.id] || []).filter(x => mine.has(x));
+  // Milestones whose open tasks also cover the ID: then this milestone delivers only a part of it.
+  const restIn = r => [...new Set((coveredBy[r.id] || []).filter(x => !mine.has(x) && T[x].status !== "done")
+    .map(x => T[x].milestone))].sort((a, b) => a - b);
+  const state = r => {
+    const ts = tasksOf(r);
+    if (ts.every(x => T[x].status === "done")) return restIn(r).length ? "partial" : "done";
+    return ts.some(x => T[x].status !== "todo") ? "in progress" : "planned";
+  };
+  const nDone = rs => {
+    const d = rs.filter(r => state(r) === "done").length, p = rs.filter(r => state(r) === "partial").length;
+    return `${d}${p ? ` (+${p} partial)` : ""}`;
+  };
+  const rest = r => { const ms = restIn(r); return ms.length ? ` <span class="sub" title="Also covered by open tasks of these milestones">rest in ${ms.map(m => "M" + m).join(", ")}</span>` : ""; };
+  const item = (r, body) => `<details class="ri" id="r${n}-${r.id}"><summary><span class="id">${r.id}</span>${chip(state(r))}
+    <span class="t">${esc(r.title)}</span><span class="tasks">${tasksOf(r).map(link).join(" ")}${rest(r)}</span>${resCtl(n, r.id)}</summary>
+    <div class="rbody">${body}</div></details>${noteCtl(n, r.id)}`;
+  const text = r => `<div class="txt">${esc(r.text || r.title)}</div>`;
+  const gwt = r => `<dl class="gwt"><dt>Given</dt><dd>${esc(r.given)}</dd><dt>When</dt><dd>${esc(r.when)}</dd>
+    <dt>Then</dt><dd>${esc(r.then)}</dd></dl>`;
+  const group = (key, title, info, inner) => `<details class="grp" id="g${n}-${key}"><summary>${esc(title)}
+    <span class="sub">${info}</span></summary><div class="grp-body">${inner}</div></details>`;
+  const reqInfo = (rs, note) => `${rs.length} · ${nDone(rs)} done · ${testCountText(testCounts(ms, rs.map(r => r.id)))}${note ? " · " + esc(note) : ""}`;
+  const part = (label, rs, body) => rs.length ? `<div class="sub2">${label}</div>` + rs.map(r => item(r, body(r))).join("") : "";
+
+  let h = "";
+  if (ms.manualItems.length) {
+    const mt = ms.manualItems.map(x => ({id: x.id, title: x.text.length > 110 ? x.text.slice(0, 107) + "..." : x.text, text: x.text}));
+    h += group("mt", "Manual test (docs/PLAN.md)", testCountText(testCounts(ms, mt.map(x => x.id))),
+      mt.map(x => `<details class="ri" id="r${n}-${x.id}"><summary><span class="id">${x.id}</span><span></span>
+        <span class="t">${esc(x.title)}</span><span></span>${resCtl(n, x.id)}</summary>
+        <div class="rbody"><div class="txt">${esc(x.text)}</div></div></details>${noteCtl(n, x.id)}`).join(""));
+  }
+  const reqs = list.filter(r => r.kind === "req");
+  const sections = {};
+  for (const r of list) if (r.kind !== "req") (sections[r.section] ||= []).push(r);
+  if (reqs.length) h += group("req", "Features and constraints", reqInfo(reqs), part("REQ", reqs, text));
+  for (const [sec, rs] of Object.entries(sections)) {
+    const rel = rs[0].related.length ? "related: " + rs[0].related.join(", ") : "";
+    h += group(sec.split(" ")[0], sec, reqInfo(rs, rel), part("Rules", rs.filter(r => r.kind === "rule"), text) +
+      part("Scenarios", rs.filter(r => r.kind === "scenario"), gwt));
+  }
+  const t = TESTS[n];
+  h += `<div class="sub2">Other findings (anything not tied to an ID above)</div>
+    <textarea class="other" data-other data-num="${n}" ${writable() ? "" : "readonly"}
+      placeholder="${writable() ? "One finding per line" : "Connect the folder of manual tests to write"}">${esc(t.other)}</textarea>`;
+  return `<details class="cov" id="cov${n}"><summary>Requirements covered and manual test
+    <span class="sub">${list.length} IDs (${reqs.length} REQ, ${list.length - reqs.length} BHV) · ${nDone(list)} done
+    · test ${testCountText(testCounts(ms))}</span></summary>
+    <div class="cov-tools"><button data-expand="${n}">Expand all</button>
+    <button data-collapse="${n}">Collapse all</button></div>${h}</details>`;
+}
+
+// ---- Manual tests --------------------------------------------------------------------------
+// Source: docs/manual_tests/M<N>.md. The page shows the files as embedded at generation; once the
+// user connects that folder (File System Access API, remembered in IndexedDB), every change is
+// written to the file and read back. A file changed on disk since it was read is never overwritten.
+const RESULTS = ["pass", "fail", "skip"];
+const RESULT_ICON = {pass: "✓", fail: "✗", skip: "–"};
+const TESTS = {};  // num -> {rows: Map(id -> {result, note, date}), other, stamp (lastModified; null = no file)}
+const FS = {supported: "showDirectoryPicker" in window, dir: null, perm: "none"};
+const writable = () => FS.perm === "granted";
+const today = () => new Date().toLocaleDateString("sv");  // YYYY-MM-DD
+
+function parseTestFile(text) {
+  const rows = new Map();
+  const lines = (text || "").split(/\r?\n/);
+  const oi = lines.findIndex(l => /^##\s+Other findings\s*$/i.test(l));
+  for (const l of oi < 0 ? lines : lines.slice(0, oi)) {
+    if (!l.trim().startsWith("|")) continue;
+    const cells = l.trim().replace(/^\|/, "").replace(/(?<!\\)\|$/, "").split(/(?<!\\)\|/)
+      .map(c => c.trim().replace(/\\\|/g, "|").replace(/<br>/g, "\n"));
+    const [id, result = "", note = "", date = ""] = cells;
+    if (!id || id === "ID" || /^:?-+:?$/.test(id)) continue;
+    rows.set(id, {result, note, date});
+  }
+  return {rows, other: oi < 0 ? "" : lines.slice(oi + 1).join("\n").trim()};
+}
+
+const testIds = ms => [...ms.manualItems.map(x => x.id), ...covList(ms).map(r => r.id)];
+function testFileText(ms) {
+  const t = TESTS[ms.num], order = testIds(ms);
+  const cell = s => String(s ?? "").replace(/\|/g, "\\|").replace(/\r?\n/g, "<br>").trim();
+  const ids = [...order.filter(id => t.rows.has(id)), ...[...t.rows.keys()].filter(id => !order.includes(id))];
+  return [`# Manual test: M${ms.num} - ${ms.name}`, "",
+    "Written by the progress dashboard (docs/dashboard/index.html); can also be edited by hand.",
+    "Result: pass, fail or skip; an ID without a row is not tested yet. M<N>-MT<n> are the",
+    "sentences of \"Manual test\" of the milestone in docs/PLAN.md.", "",
+    "| ID | Result | Note | Date |", "|---|---|---|---|",
+    ...ids.map(id => { const r = t.rows.get(id); return `| ${id} | ${cell(r.result)} | ${cell(r.note)} | ${cell(r.date)} |`; }),
+    "", "## Other findings", "", t.other.trim(), ""].join("\n");
+}
+
+function testCounts(ms, ids = testIds(ms)) {
+  const rows = TESTS[ms.num].rows, c = {pass: 0, fail: 0, skip: 0, tested: 0, total: ids.length};
+  for (const id of ids) { const r = rows.get(id); if (r && RESULTS.includes(r.result)) { c[r.result]++; c.tested++; } }
+  return c;
+}
+const testCountText = c => `<span class="tcount"><b class="p">${c.pass}</b> pass · <b class="${c.fail ? "f" : ""}">${c.fail}</b> fail` +
+  `${c.skip ? ` · ${c.skip} skip` : ""} · ${c.total - c.tested} untested</span>`;
+
+function resCtl(n, id) {
+  const cur = TESTS[n].rows.get(id)?.result;
+  return `<span class="res">${RESULTS.map(x => `<button class="rb ${x}${cur === x ? " on" : ""}" data-res="${x}"
+    data-num="${n}" data-id="${esc(id)}" title="${x}${cur === x ? " (click again to clear)" : ""}">${RESULT_ICON[x]}</button>`).join("")}</span>`;
+}
+function noteCtl(n, id) {
+  const r = TESTS[n].rows.get(id);
+  if (!r || (r.result === "pass" && !r.note)) return "";
+  const ph = r.result === "fail" ? "What went wrong? (steps, what you expected, what you saw)" : "Note";
+  return `<div class="note ${esc(r.result)}"><textarea data-note data-num="${n}" data-id="${esc(id)}"
+    ${writable() ? "" : "readonly"} placeholder="${ph}">${esc(r.note)}</textarea></div>`;
+}
+
+function fsBar() {
+  const done = DATA.milestones.map(ms => testCounts(ms)).some(c => c.tested);
+  if (!FS.supported) return `<div class="fsbar">Manual tests: read only (this browser cannot write files; use Edge or Chrome).</div>`;
+  if (writable()) return `<div class="fsbar"><span class="s-done">●</span> Manual tests: connected to folder
+    <b>${esc(FS.dir.name)}</b>; each change is saved to M&lt;N&gt;.md there.
+    <button data-fs="connect">Change folder</button></div>`;
+  const why = FS.dir ? `<button data-fs="allow">Allow access to ${esc(FS.dir.name)}</button>`
+                     : `<button data-fs="connect">Connect folder docs/manual_tests</button> <span class="sub">once; the browser remembers it</span>`;
+  return `<div class="fsbar">Manual tests: read only${done ? " (results as of the generation of this page)" : ""}. ${why}</div>`;
+}
+
+let toastTimer;
+function toast(msg, bad = false) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.className = "show" + (bad ? " bad" : "");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.className = "", bad ? 7000 : 2000);
+}
+
+// IndexedDB keeps the directory handle between visits.
+function idb(mode, fn) {
+  return new Promise((res, rej) => {
+    const open = indexedDB.open("plan-dashboard", 1);
+    open.onupgradeneeded = () => open.result.createObjectStore("handles");
+    open.onerror = () => rej(open.error);
+    open.onsuccess = () => {
+      const tx = open.result.transaction("handles", mode), req = fn(tx.objectStore("handles"));
+      tx.oncomplete = () => res(req.result);
+      tx.onerror = () => rej(tx.error);
+    };
+  });
+}
+
+async function readTestFile(num) {
+  try {
+    const f = await (await FS.dir.getFileHandle(`M${num}.md`)).getFile();
+    return {text: await f.text(), stamp: f.lastModified};
+  } catch (e) {
+    if (e.name === "NotFoundError") return {text: "", stamp: null};
+    throw e;
+  }
+}
+async function loadTests(num) {
+  const {text, stamp} = await readTestFile(num);
+  TESTS[num] = {...parseTestFile(text), stamp};
+}
+async function loadAllTests() {
+  for (const ms of DATA.milestones) await loadTests(ms.num);
+}
+
+async function fsInit() {
+  if (!FS.supported) return;
+  try {
+    FS.dir = await idb("readonly", s => s.get("tests")) || null;
+    if (!FS.dir) return;
+    FS.perm = await FS.dir.queryPermission({mode: "readwrite"});
+    if (writable()) await loadAllTests();
+  } catch (e) {
+    toast("Manual tests: " + e.message, true);
+  }
+  rerender();
+}
+async function fsAction(kind) {
+  try {
+    if (kind === "connect") {
+      FS.dir = await showDirectoryPicker({id: "manual-tests", mode: "readwrite"});
+      await idb("readwrite", s => s.put(FS.dir, "tests"));
+      if (FS.dir.name !== "manual_tests") toast(`Folder "${FS.dir.name}" connected; expected docs/manual_tests.`, true);
+    }
+    FS.perm = await FS.dir.requestPermission({mode: "readwrite"});
+    if (writable()) await loadAllTests();
+  } catch (e) {
+    if (e.name !== "AbortError") toast("Manual tests: " + e.message, true);
+  }
+  rerender();
+}
+
+// Changes are queued, so two quick clicks never write at the same time.
+let saving = Promise.resolve();
+function changeTests(num, fn) {
+  if (!writable()) { toast("Connect the folder of manual tests first (button at the top).", true); return; }
+  saving = saving.then(() => saveTests(num, fn)).catch(e => { toast(`Saving M${num}.md failed: ${e.message}`, true); rerender(); });
+}
+async function saveTests(num, fn) {
+  const disk = await readTestFile(num);
+  if (disk.stamp !== TESTS[num].stamp) {
+    TESTS[num] = {...parseTestFile(disk.text), stamp: disk.stamp};
+    rerender();
+    toast(`M${num}.md changed on disk; the new version is loaded. Repeat your last change.`, true);
+    return;
+  }
+  fn(TESTS[num]);
+  const ms = DATA.milestones.find(m => m.num === num);
+  const w = await (await FS.dir.getFileHandle(`M${num}.md`, {create: true})).createWritable();
+  await w.write(testFileText(ms));
+  await w.close();
+  await loadTests(num);
+  rerender();
+  toast(`Saved M${num}.md`);
+}
+
+// A new render keeps what was open, the selected task and the scroll position.
+function rerender() {
+  const state = [...document.querySelectorAll("details[id]")].map(d => [d.id, d.open]);
+  const y = scrollY, sel = selected;
+  render();
+  for (const [id, open] of state) { const d = document.getElementById(id); if (d) d.open = open; }
+  if (sel) { selected = null; openTask(sel); }
+  scrollTo(0, y);
+  if (focusNote) {
+    const [num, id] = focusNote;
+    focusNote = null;
+    document.querySelector(`textarea[data-note][data-num="${num}"][data-id="${CSS.escape(id)}"]`)?.focus({preventScroll: true});
+  }
+}
+
+for (const ms of DATA.milestones) TESTS[ms.num] = {...parseTestFile(ms.testFile), stamp: undefined};
 
 let reqFilter = "missing";
 function renderReqs() {
@@ -312,6 +627,7 @@ function openTask(id) {
   const d = document.createElement("tr");
   d.className = "detail";
   d.innerHTML = `<td colspan="5"><div class="detail-grid">
+    ${t.blocked_reason ? `<div class="blocked-reason"><h4>Blocked because</h4>${esc(t.blocked_reason)}</div>` : ""}
     <div><h4>Waits on (${openCount(anc)} open tasks in the chain)</h4>${chainList(anc, t.deps)}</div>
     <div><h4>Blocks (${openCount(desc)} open tasks in the chain)</h4>${chainList(desc, rdeps[id] || [])}</div>
     <div><h4>Covers</h4>
@@ -364,7 +680,22 @@ function go(id, force = false) {
   openTask(id);
 }
 
+let focusNote = null;  // [num, id] of a note to focus after the next render
 document.addEventListener("click", e => {
+  const rb = e.target.closest("[data-res]");
+  if (rb) {
+    e.preventDefault();  // the button sits in a <summary>; do not toggle it
+    const num = +rb.dataset.num, id = rb.dataset.id, res = rb.dataset.res;
+    if (res !== "pass" && TESTS[num].rows.get(id)?.result !== res) focusNote = [num, id];
+    changeTests(num, t => {
+      const r = t.rows.get(id);
+      if (r && r.result === res) t.rows.delete(id);
+      else t.rows.set(id, {result: res, note: r?.note || "", date: today()});
+    });
+    return;
+  }
+  const fs = e.target.closest("[data-fs]");
+  if (fs) { fsAction(fs.dataset.fs); return; }
   const g = e.target.closest("[data-go]");
   if (g) { e.preventDefault(); go(g.dataset.go); return; }
   const m = e.target.closest("[data-ms]");
@@ -375,11 +706,30 @@ document.addEventListener("click", e => {
     document.querySelectorAll("[data-filter]").forEach(b => b.classList.toggle("on", b === f));
     renderReqs(); return;
   }
+  const x = e.target.closest("[data-expand], [data-collapse]");
+  if (x) {
+    const open = "expand" in x.dataset;
+    document.querySelectorAll(`#cov${x.dataset.expand || x.dataset.collapse} details`).forEach(d => d.open = open);
+    return;
+  }
   const tr = e.target.closest("tr.task");
   if (tr) openTask(tr.dataset.task);
 });
 
+// Notes and other findings are saved when the field loses focus.
+document.addEventListener("change", e => {
+  const el = e.target;
+  if (!("note" in el.dataset) && !("other" in el.dataset)) return;
+  const num = +el.dataset.num, id = el.dataset.id, value = el.value;
+  changeTests(num, t => {
+    if ("other" in el.dataset) { t.other = value; return; }
+    const r = t.rows.get(id);
+    if (r) { r.note = value; r.date = today(); }
+  });
+});
+
 render();
+fsInit();
 // Deep link: index.html#T1.3 opens that task.
 const openHash = () => { const id = decodeURIComponent(location.hash.slice(1)); if (T[id]) go(id, true); };
 addEventListener("hashchange", openHash);

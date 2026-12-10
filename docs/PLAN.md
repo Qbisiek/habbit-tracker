@@ -67,25 +67,40 @@ entries (add with "+" and typed, edit, delete with Undo), past days, Room storag
 Polish and English texts in resources.
 **Manual test:** Create a habit (e.g. water in litres), log entries today and on past
 days, edit them, delete one and undo; close and reopen the app and the data are kept.
+On the device with Polish language, check the order of habits (Łyżwy after Lody,
+before Zumba).
 
 | ID    | Task | Status | Effort | Depends on | Covers |
 |-------|------|--------|--------|------------|--------|
-| T2.1  | Domain: numeric habit and entry model, exact decimals, built-in units with default steps, custom unit | todo | M | T1.2 | REQ-M7, REQ-S2, BHV-HABIT-14 |
-| T2.2  | Domain: ports (Habits, Entries, Data operations, Clock), Domain operations skeleton with the lock, hand-written fakes for tests | todo | M | T2.1 | - |
-| T2.3  | Domain: create a habit and its validation (name, unit, "+" step) | todo | S | T2.2 | REQ-M6, BHV-HABIT-R1, BHV-HABIT-1, BHV-HABIT-11, BHV-HABIT-12 |
-| T2.4  | Domain: numeric entries (add with "+" and typed, edit, delete), validation, default moment, value of a day | todo | L | T2.2 | REQ-M5, BHV-ENTRY-R1, BHV-ENTRY-R2, BHV-ENTRY-R3, BHV-ENTRY-R4, BHV-ENTRY-R5, BHV-ENTRY-R6, BHV-ENTRY-R6b, BHV-ENTRY-R8, BHV-ENTRY-4, BHV-ENTRY-9a, BHV-ENTRY-9b, BHV-ENTRY-9c, BHV-ENTRY-9d, BHV-ENTRY-10, BHV-ENTRY-11, BHV-ENTRY-12a, BHV-ENTRY-12b, BHV-ENTRY-16, BHV-ENTRY-17, BHV-ENTRY-18, BHV-ENTRY-20, BHV-ENTRY-21a, BHV-ENTRY-21b, BHV-ENTRY-21c, BHV-ENTRY-21d |
-| T2.5  | Domain: undo offer of a deleted entry, its expiry and withdrawal | todo | M | T2.4 | BHV-ENTRY-R6a, BHV-ENTRY-22a, BHV-ENTRY-22b |
-| T2.6  | Domain: which habits are shown and their order (`Collator`) | todo | S | T2.3 | BHV-HABIT-R4, BHV-HABIT-2, BHV-HABIT-3, BHV-HABIT-16 |
-| T2.7  | Persistence: Room with habits and entries, entries read by date range, instrumented tests (G8 included) | todo | L | T2.2 | REQ-C2, REQ-SC1 |
-| T2.8  | Platform services: Clock adapter (now, time zone, ticks, day and time zone change) | todo | M | T2.2 | - |
-| T2.9  | App: composition root, App shell with the Undo snackbar, bottom navigation bar | todo | M | T2.7, T2.8 | - |
-| T2.10 | Habits screen, minimal: list and the form of a new numeric build habit | todo | M | T2.3, T2.9 | REQ-M6 |
-| T2.11 | Day screen: header (arrows, calendar picker, date follows today), rows with "+", typed value and the value of the day | todo | L | T1.8, T2.4, T2.6, T2.9 | REQ-M5, REQ-M6, BHV-DAY-R1, BHV-DAY-1, BHV-DAY-2, BHV-ENTRY-2 |
-| T2.12 | Entries sheet and the numeric entry form: add, edit, delete with Undo (the snackbar on a second host inside the sheet, Decision 101), validation messages | todo | L | T2.5, T2.11 | REQ-M5 |
+| T2.1  | Domain: numeric habit and entry model, exact decimals, built-in units with default steps, custom unit | done | M | T1.2 | REQ-M7, REQ-S2, BHV-HABIT-14 |
+| T2.2  | Domain: ports (Habits, Entries, Data operations, Clock), Domain operations skeleton with the lock, hand-written fakes for tests | done | M | T2.1 | - |
+| T2.3  | Domain: create a habit and its validation (name, unit, "+" step) | done | S | T2.2 | REQ-M6, BHV-HABIT-R1, BHV-HABIT-1, BHV-HABIT-11, BHV-HABIT-12 |
+| T2.4  | Domain: numeric entries (add with "+" and typed, edit, delete), validation, default moment, value of a day | done | L | T2.2 | REQ-M5, BHV-ENTRY-R1, BHV-ENTRY-R2, BHV-ENTRY-R3, BHV-ENTRY-R4, BHV-ENTRY-R5, BHV-ENTRY-R6, BHV-ENTRY-R6b, BHV-ENTRY-R8, BHV-ENTRY-4, BHV-ENTRY-9a, BHV-ENTRY-9b, BHV-ENTRY-9c, BHV-ENTRY-9d, BHV-ENTRY-10, BHV-ENTRY-11, BHV-ENTRY-12a, BHV-ENTRY-12b, BHV-ENTRY-16, BHV-ENTRY-17, BHV-ENTRY-18, BHV-ENTRY-20, BHV-ENTRY-21a, BHV-ENTRY-21b, BHV-ENTRY-21c, BHV-ENTRY-21d |
+| T2.5  | Domain: undo offer of a deleted entry, its expiry and withdrawal | done | M | T2.4 | BHV-ENTRY-R6a, BHV-ENTRY-22a, BHV-ENTRY-22b |
+| T2.6  | Domain: which habits are shown and their order (`Collator`) | done | S | T2.3 | BHV-HABIT-R4, BHV-HABIT-2, BHV-HABIT-3, BHV-HABIT-16 |
+| T2.7  | Persistence: Room with habits and entries, entries read by date range, instrumented tests (G8 for Numeric entries; the Duration part in T3.2) | done | L | T2.2 | REQ-C2, REQ-SC1 |
+| T2.8  | Platform services: Clock adapter (now, time zone, ticks, day and time zone change) | done | M | T2.2 | - |
+| T2.9  | App: composition root, App shell with the Undo snackbar, bottom navigation bar | done | M | T2.7, T2.8 | - |
+| T2.10 | Habits screen, minimal: list and the form of a new numeric build habit | done | M | T2.3, T2.9 | REQ-M6 |
+| T2.11 | Day screen: header (arrows, calendar picker, date follows today), rows with "+", typed value and the value of the day | done | L | T1.8, T2.4, T2.6, T2.9 | REQ-M5, REQ-M6, BHV-DAY-R1, BHV-DAY-1, BHV-DAY-2, BHV-ENTRY-2 |
+| T2.12 | Entries sheet and the numeric entry form: add, edit, delete with Undo (the snackbar on a second host inside the sheet, Decision 101), validation messages | done | L | T2.5, T2.11 | REQ-M5 |
+| T2.13 | Habits screen: a "+" step edited back to exactly the unit's default counts as unset (`HabitFormPresenter`) | done | S | T2.10 | BHV-HABIT-14 |
+| T2.14 | Domain: a check that `domain` uses only APIs available at minSdk 33 (e.g. `FakeClock` uses `LocalDate.ofInstant`, API 34) | done | S | T2.2 | - |
+| T2.15 | Bugfix: Day row of a numeric habit: the step button shows "+ <step> <unit>", a "+" icon replaces the keyboard icon of the entry form (Decision 104) | done | S | T2.11 | REQ-M6, BHV-ENTRY-R8 |
+| T2.16 | Bugfix: Day row of a numeric habit in three lines (name; value of the day; controls), the "+" icon of the entry form in a filled circle and before the step button (Decision 105) | done | S | T2.15 | REQ-M6, BHV-ENTRY-R8 |
 
-**T2.5:** `docs/DESIGN.md` section 5.7. **T2.6:** BHV-HABIT-R4; needed by the Day
+**T2.5:** `docs/DESIGN.md` section 5.7; the Undo offer lasts 5 s. **T2.6:** BHV-HABIT-R4; needed by the Day
 screen, so it comes before the rest of habit management (M4).
 **T2.11:** depends on T1.8 because the spike results can change the Day row.
+**T2.15:** From the manual test of M2 (`docs/manual_tests/M2.md`, "Other findings").
+Layout in `docs/UX.md` section 3 (UI-DAY-ACTION); check the widths on a 360 dp phone
+at font scale 1.0 and 2.0 with a long step and a long custom unit (e.g. "+ 12,345
+powtórzenia").
+**T2.16:** From the test of T2.15 (2026-12-03). Layout in `docs/UX.md` section 3
+(UI-DAY-ROW, UI-DAY-ACTION Numeric); only the numeric row exists in M2, Binary and
+Duration rows follow the same section in their milestones. On a future date the third
+line is left out. Check the widths as in T2.15; TalkBack reads the step button once and
+activates it.
 
 ## M3 - Export and import
 **Goal:** The full data model (all measurement types, goals, running timers) in Domain
@@ -104,7 +119,8 @@ and see a rejected invalid file leave the data unchanged.
 | T3.7 | Tests: round trip, sample files of format version 1 kept as fixtures, a file cut off after its header, a photo | todo | M | T3.4, T3.5 | REQ-SC1, BHV-EXPORT-1, BHV-EXPORT-2 |
 | T3.8 | Test data: a sample backup file for manual tests, extended in later milestones | todo | S | T3.6 | - |
 
-**T3.4:** the goal validity part of BHV-IMPORT-R4 is added in M5 with the goal rules
+**T3.2:** tests the Duration part of G8 (an entry across midnight, `docs/DESIGN.md`
+section 8). **T3.4:** the goal validity part of BHV-IMPORT-R4 is added in M5 with the goal rules
 (user, 2026-11-24). **T3.5:** the notification sync and the one-time message after an
 import (BHV-NOTIF-2, 4) and the check that "Export and replace" fits the time of a
 receiver (`docs/DESIGN.md` section 7) are added in M8 (user, 2026-11-24).
@@ -150,7 +166,7 @@ colours and the statistics against a manual calculation.
 | T5.5  | Domain: goal validity in the import (the part of BHV-IMPORT-R4 moved from M3) | todo | S | T3.4, T5.2 | REQ-S1, BHV-IMPORT-6, BHV-IMPORT-8, BHV-IMPORT-17 |
 | T5.6  | Domain: the progress indicator of the Day screen (BHV-DAY-R2) | todo | M | T5.3 | REQ-M6, BHV-DAY-R2, BHV-DAY-4, BHV-DAY-5, BHV-DAY-9a, BHV-DAY-9b, BHV-DAY-9c, BHV-DAY-9d |
 | T5.7  | Domain: goal blocks of the statistics (BHV-STATS-R4 to R7) | todo | L | T4.5, T5.3 | REQ-M8c, REQ-SC2, BHV-STATS-R4, BHV-STATS-R5, BHV-STATS-R6, BHV-STATS-R7, BHV-STATS-1, BHV-STATS-2, BHV-STATS-3, BHV-STATS-4, BHV-STATS-5, BHV-STATS-6, BHV-STATS-7, BHV-STATS-13, BHV-STATS-21, BHV-STATS-22 |
-| T5.8  | UI: habit form with the direction Build / Quit and the goal section (switch, target, period, Start with its calendar period, goal length, "Last day", validation messages) | todo | L | T4.3, T5.4 | REQ-M2, REQ-M3 |
+| T5.8  | UI: habit form with the direction Build / Quit and the goal section (switch, target, period, Start with its calendar period, goal length, "Last day", validation messages) | todo | L | T4.3, T5.4 | REQ-M2, REQ-M3, BHV-HABIT-R1 |
 | T5.9  | Presentation and UI: the progress bar on the Day screen (UI-DAY-INDICATOR, Decision 99), the Numeric rounding of its text | todo | M | T2.11, T5.6 | REQ-M6, BHV-DAY-13a, BHV-DAY-13b, BHV-DAY-13c, BHV-DAY-14 |
 | T5.10 | UI: goal blocks on the Statistics cards (UI-STATS-GOAL, UI-STATS-PROVISIONAL) | todo | M | T4.6, T5.7 | REQ-M8c |
 | T5.11 | Test data: goals and quit habits in the sample file | todo | S | T4.8, T5.5, T5.8 | - |
@@ -196,7 +212,7 @@ Statistics screens.
 | T7.3  | Domain: times of Duration entries (`docs/DESIGN.md` section 5.8): kept seconds, the offset, clock changes (gap and repeated hour), quick buttons move the instant | todo | L | T7.2 | REQ-M5, BHV-ENTRY-R6b, BHV-ENTRY-23a, BHV-ENTRY-23b, BHV-ENTRY-23c, BHV-ENTRY-23d, BHV-ENTRY-24, BHV-ENTRY-25, BHV-ENTRY-26 |
 | T7.4  | Domain: goals of Binary and Duration (the validation moved from M5, the evaluation of Duration, the indicator); Presentation: the Duration texts of the bar (two units, rounding) | todo | M | T5.6, T7.1, T7.2 | REQ-M2, REQ-M3, REQ-SC3, BHV-GOALVAL-1a, BHV-GOALVAL-1b, BHV-GOALVAL-2, BHV-GOALVAL-3a, BHV-GOALVAL-3b, BHV-GOALVAL-3c, BHV-GOALVAL-3d, BHV-GOALVAL-7, BHV-IMPORT-2b, BHV-DAY-10a, BHV-DAY-10b, BHV-DAY-11, BHV-DAY-12a, BHV-DAY-12b, BHV-DAY-12c |
 | T7.5  | Domain: statistics figures for Binary (occurrences) and Duration (total time, average per day) | todo | M | T4.5, T7.1, T7.2 | REQ-M8a, REQ-M8b, BHV-STATS-15, BHV-STATS-16, BHV-STATS-23 |
-| T7.6  | UI: habit form with the type choice Binary / Duration; goal target in days and in h / min / s | todo | M | T6.5, T7.4 | REQ-M1, REQ-M3 |
+| T7.6  | UI: habit form with the type choice Binary / Duration; goal target in days and in h / min / s | todo | M | T6.5, T7.4 | REQ-M1, REQ-M3, BHV-HABIT-R1 |
 | T7.7  | UI: Day row: checkbox (build) and the chip "It happened" (quit), the manual Duration entry button (no timer), value texts, the Duration texts of the bar in the compact format, the timer icon buttons | todo | M | T5.9, T7.4 | REQ-M1, REQ-M2, REQ-M6 |
 | T7.8  | UI: Duration entry form (Start / End with date and time, quick buttons, length, the disabled OK of the time picker, validation); Binary and Duration entries in the sheet | todo | L | T2.12, T7.3 | REQ-M4, REQ-M5 |
 | T7.9  | UI: Statistics cards for Binary and Duration | todo | S | T6.7, T7.5 | REQ-M8a, REQ-M8b |

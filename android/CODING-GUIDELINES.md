@@ -199,8 +199,18 @@ catalog, checked in the official docs.
   again (user decision 2026-11-27); task branches of the loop stay local, because a
   rebased branch could only be pushed with a force push.
 - End of a milestone: the AI builds the APK and a checklist from "Manual test" of
-  `docs/PLAN.md`; fixes are further tasks. After the user's acceptance the user
-  merges the milestone branch into `main` with `--no-ff` and tags it (`m1`).
+  `docs/PLAN.md`; fixes are further tasks. The user records the results in the
+  dashboard, which writes `docs/manual_tests/M<N>.md` (in git); the AI proposes a
+  `Bugfix: ` task for each failure and the user approves them before they go into
+  the plan. After the user's acceptance the user merges the milestone branch into
+  `main` with `--no-ff` and tags it (`m1`).
+- **App version** (user decision 2026-12-01): `versionName` is `0.<N>.0` and
+  `versionCode` is `N`, where `N` is the milestone number (`android/app/build.gradle.kts`).
+  The AI raises both on the milestone branch right before it builds the APK of the
+  milestone (commit `build: M<N> - version 0.<N>.0`). Debug builds add
+  `-debug+<short commit hash>` (`.dirty` with uncommitted changes), visible in the
+  system's App info, so the user can tell which build is installed. The scheme is
+  revisited before a release to friends or Google Play (M9).
 - The AI may push `task/*` and `milestone/*` branches to `origin`; never `main`,
   never a force push.
 - `.claude/scripts/guard_main.py` (a PreToolUse hook in `.claude/settings.json`)
