@@ -118,12 +118,17 @@ and see a rejected invalid file leave the data unchanged.
 | T3.6 | UI: Export / Import menu on the Habits screen, system save and open dialogs, import summary, mode choice, the *Replace all* dialog with "Export and replace", the rejection dialog, messages | todo | L | T2.10, T3.5 | REQ-S1, BHV-IMPORT-R2, BHV-IMPORT-5c, BHV-IMPORT-10 |
 | T3.7 | Tests: round trip, sample files of format version 1 kept as fixtures, a file cut off after its header, a photo | todo | M | T3.4, T3.5 | REQ-SC1, BHV-EXPORT-1, BHV-EXPORT-2 |
 | T3.8 | Test data: a sample backup file for manual tests, extended in later milestones | todo | S | T3.6 | - |
+| T3.9 | Refactor: rename the composition root `AppDependencies` to `AppContainer` and `HabitFormPresenter.edit` to `updateInput` | todo | S | - | - |
 
 **T3.2:** tests the Duration part of G8 (an entry across midnight, `docs/DESIGN.md`
 section 8). **T3.4:** the goal validity part of BHV-IMPORT-R4 is added in M5 with the goal rules
 (user, 2026-11-24). **T3.5:** the notification sync and the one-time message after an
 import (BHV-NOTIF-2, 4) and the check that "Export and replace" fits the time of a
-receiver (`docs/DESIGN.md` section 7) are added in M8 (user, 2026-11-24).
+receiver (`docs/DESIGN.md` section 7) are added in M8 (user, 2026-11-24). **T3.9:** from
+a review of the M2 code by the user (2026-12-10): `AppDependencies` reads like the
+library dependencies of Gradle (`AppContainer` is the name of the Android guide to manual
+dependency injection), `edit` does not say what it changes; names only, no behavior
+change; update the KDoc and comments that name them.
 
 ## M4 - Breadth for the first habit
 **Goal:** Habit management (edit, archive, restore, delete, order), the Statistics
@@ -133,7 +138,7 @@ and a custom range, switch the language.
 
 | ID   | Task | Status | Effort | Depends on | Covers |
 |------|------|--------|--------|------------|--------|
-| T4.1 | Domain: edit a habit (name, unit, "+" step), the unit-change warning check against the habit as stored, *save habit* for an edit | todo | M | T2.3, T3.2 | REQ-M6, REQ-S2, BHV-HABIT-R2, BHV-HABIT-5, BHV-HABIT-13a, BHV-HABIT-13b, BHV-HABIT-19 |
+| T4.1 | Domain: edit a habit (name, unit, "+" step), the unit-change warning check against the habit as stored, *save habit* for an edit, *create habit* split from it (Decision 106) | todo | M | T2.3, T3.2 | REQ-M6, REQ-S2, BHV-HABIT-R2, BHV-HABIT-5, BHV-HABIT-13a, BHV-HABIT-13b, BHV-HABIT-19 |
 | T4.2 | Domain and Persistence: archive, restore, delete a habit (Data operations) for a habit without a goal and without a timer | todo | M | T3.2 | REQ-M6, BHV-HABIT-R3, BHV-HABIT-7c |
 | T4.3 | UI: edit form (locked fields with the explanation, UI-DIALOG-UNIT), the "⋮" menu with archive and delete (confirmation dialog) | todo | M | T2.10, T4.1, T4.2 | REQ-M6, BHV-HABIT-4, BHV-HABIT-9 |
 | T4.4 | UI: the "Archived" section of the Habits screen, the read-only view, "Restore" and "Delete" | todo | M | T4.3 | REQ-M6 |
@@ -142,7 +147,10 @@ and a custom range, switch the language.
 | T4.7 | Language: the dialog in the Habits menu, the per-app locale API, `generateLocaleConfig`, the effective language tag passed to Presentation and the re-sort of habits | todo | M | T2.10 | REQ-M9, REQ-C4, BHV-LANG-R1, BHV-LANG-R2, BHV-LANG-1, BHV-LANG-2, BHV-LANG-3, BHV-LANG-4, BHV-LANG-6, BHV-LANG-7, BHV-HABIT-16 |
 | T4.8 | Test data: extend the sample file (an archived habit, numeric entries over a year for the statistics) | todo | S | T3.8, T4.4, T4.6 | - |
 
-**T4.2:** the goal part of archive and restore (BHV-HABIT-R3, the three restore forms,
+**T4.1:** Decision 106: the Data operations port gets *create habit* (the M2
+`saveHabit` used by `createHabit`) and *save habit* for an edit only, which fails for a
+habit that is not stored; `RoomDataOperations` no longer looks up `added_order` to choose
+insert or update. **T4.2:** the goal part of archive and restore (BHV-HABIT-R3, the three restore forms,
 UI-DIALOG-RESTORE) is added in M6, the timer part (BHV-TIMER-R3) in M8 (user,
 2026-11-25). **T4.5, T4.6:** figures only for Numeric; Binary and Duration (with the
 split of a Duration entry across days, `docs/DESIGN.md` section 5.3) are added in M7.
@@ -162,7 +170,7 @@ colours and the statistics against a manual calculation.
 | T5.1  | Domain: periods (day to year, computed start, last day of a goal for N periods, week parameters from the Clock port) | todo | M | T3.1 | REQ-M3, BHV-PERIOD-R1, BHV-PERIOD-R2, BHV-GOAL-R1, BHV-GOAL-R2, BHV-PERIOD-1, BHV-PERIOD-2, BHV-PERIOD-3, BHV-PERIOD-5, BHV-PERIOD-7, BHV-PERIOD-8, BHV-PERIOD-9 |
 | T5.2  | Domain: goal validation (BHV-GOALVAL-R1) for Numeric, build and quit | todo | S | T3.1 | REQ-M3, BHV-GOALVAL-R1, BHV-GOALVAL-4, BHV-GOALVAL-5, BHV-GOALVAL-6, BHV-GOAL-22 |
 | T5.3  | Domain: counting periods of a goal (BHV-GOAL-R5, Decision 98) and the evaluation of a period (BHV-EVAL-R1 to R3) for Numeric and Binary, build and quit | todo | L | T5.1 | REQ-M2, REQ-M3, REQ-SC3, BHV-EVAL-R1, BHV-EVAL-R2, BHV-EVAL-R3, BHV-GOAL-R5, BHV-EVAL-1, BHV-EVAL-2, BHV-EVAL-3, BHV-EVAL-4a, BHV-EVAL-4b, BHV-EVAL-5a, BHV-EVAL-5b, BHV-EVAL-6, BHV-PERIOD-6, BHV-ENTRY-14 |
-| T5.4  | Domain: create a goal in *save habit* (new habit, or an existing habit without a goal, BHV-GOAL-10), the form preview (calendar period, "Last day") | todo | M | T4.1, T5.1, T5.2 | REQ-M3, BHV-GOAL-R3, BHV-GOAL-10 |
+| T5.4  | Domain: create a goal in *create habit* (new habit) and in *save habit* (an existing habit without a goal, BHV-GOAL-10), the form preview (calendar period, "Last day") | todo | M | T4.1, T5.1, T5.2 | REQ-M3, BHV-GOAL-R3, BHV-GOAL-10 |
 | T5.5  | Domain: goal validity in the import (the part of BHV-IMPORT-R4 moved from M3) | todo | S | T3.4, T5.2 | REQ-S1, BHV-IMPORT-6, BHV-IMPORT-8, BHV-IMPORT-17 |
 | T5.6  | Domain: the progress indicator of the Day screen (BHV-DAY-R2) | todo | M | T5.3 | REQ-M6, BHV-DAY-R2, BHV-DAY-4, BHV-DAY-5, BHV-DAY-9a, BHV-DAY-9b, BHV-DAY-9c, BHV-DAY-9d |
 | T5.7  | Domain: goal blocks of the statistics (BHV-STATS-R4 to R7) | todo | L | T4.5, T5.3 | REQ-M8c, REQ-SC2, BHV-STATS-R4, BHV-STATS-R5, BHV-STATS-R6, BHV-STATS-R7, BHV-STATS-1, BHV-STATS-2, BHV-STATS-3, BHV-STATS-4, BHV-STATS-5, BHV-STATS-6, BHV-STATS-7, BHV-STATS-13, BHV-STATS-21, BHV-STATS-22 |

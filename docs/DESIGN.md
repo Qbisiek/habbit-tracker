@@ -267,9 +267,11 @@ Rules for all storage ports:
   - import with *Replace all* (delete all data, write the content of the file with
     its identities) and import with *Add to existing* (write the content of the file
     as new habits with new identities, change nothing that exists; Decisions 78, 91),
-  - save habit (the habit and its goal changes from the form: create, edit, and the
+  - create habit (a new habit from the form with its first goal, if the form sets one;
+    Decision 106),
+  - save habit (an edit of a stored habit from the form with its goal changes: the
     archiving, replacement or creation of goals by BHV-GOAL-R4 and R4a, all in one
-    operation),
+    operation; a habit that is not stored is an error, never an insert; Decision 106),
   - read the export snapshot: habits, goals, entries and running timers in one
     consistent read (Decision 95).
 
@@ -406,7 +408,7 @@ stored (Decision 54). It has an identity and belongs to one habit for its whole 
 4. a habit has at most one goal that is neither archived nor ended (BHV-GOAL-R3), and
    an archived habit has none. In the stored data: at most one goal of a habit has no
    archiving day. Because a goal for N periods ends without a write, every Data
-   operation that writes goals of a habit (save habit, archive habit, import) also
+   operation that writes goals of a habit (create habit, save habit, archive habit, import) also
    gives an ended goal its own last day as the archiving day, which changes nothing it
    means. An import accepts such an ended goal without an archiving day
    (BHV-IMPORT-R4 counts only active goals) and stores it the same way.

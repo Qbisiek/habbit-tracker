@@ -26,9 +26,21 @@ Last updated: 2026-12-10.
   by the user: 2026-12-01 Decision 104, T2.15, `BHV-HABIT-R1` in T5.8 / T7.6, three
   ideas for later; 2026-12-03 Decision 105, UX section 3 (UI-DAY-ROW, UI-DAY-ACTION
   Numeric, UI-DAY-INDICATOR beside the value; content description example "Add 0.25 l
-  to Water", closes T2.15 R1-1), T2.16.
+  to Water", closes T2.15 R1-1), T2.16; 2026-12-10 (from the user's review of the M2
+  code) Decision 106 (separate Data operations *create habit* and *save habit*, amends
+  Decision 59) in `DESIGN.md` section 3, T3.9 (rename `AppDependencies` ->
+  `AppContainer`, `HabitFormPresenter.edit` -> `updateInput`), notes to T4.1 and T5.4.
 - Loop reports of M2 (`docs/reviews/code/M2/`) deleted 2026-12-10 after the merge.
-- Uncommitted: this file.
+- Uncommitted: this file, `docs/DESIGN-DECISIONS.md` (Decision 106), `docs/DESIGN.md`,
+  `docs/PLAN.md`.
+- Review of the M2 code by the user (2026-12-10), kept as is after discussion: the
+  validation of the habit draft (including the "+" step) stays in Domain (the step is
+  stored and used by `addPlusStep`, and import checks BHV-HABIT-R1 too); `createdAt` and
+  `archivedOn` stay in `Habit` (the user sees them as metadata, but accepts them: order
+  and archive rules use them); Presentation keeps observing the Room `Flow` through the
+  `Habits` port (no manual refresh by the writer).
+- Explainer page of the create-habit data flow (claude.ai artifact, private, for the
+  user): https://claude.ai/artifact/6NQAWiKochrRzok4GW4h7M.
 
 ## M2 decisions of the user
 
@@ -151,8 +163,8 @@ and REQ (variant B of the requirements tree, if grouping by section is not enoug
 
 ## Next steps (the user gates every step)
 
-1. Review and commit this file (on `main` the user commits; or carry it into the M3
-   branch).
+1. Review and commit `docs/STATUS.md`, `docs/DESIGN-DECISIONS.md`, `docs/DESIGN.md` and
+   `docs/PLAN.md`.
 2. Optionally: add the lessons of the loop runs to `/implement-milestone`.
 3. M3: the user starts it (`/implement-milestone M3`; the milestone branch is created
-   from `main`, `CODING-GUIDELINES.md` section 9).
+   from `main`, `CODING-GUIDELINES.md` section 9). T3.9 has no dependencies.
