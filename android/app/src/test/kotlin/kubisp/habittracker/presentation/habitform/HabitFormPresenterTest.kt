@@ -254,7 +254,7 @@ class HabitFormPresenterTest {
     @Test
     fun `leaving the form while the habit is saved still creates the habit`() = runTest {
         val writeMayFinish = CompletableDeferred<Unit>()
-        val slowWrite = object : DataOperations {
+        val slowWrite = object : DataOperations by storage {
             override suspend fun saveHabit(habit: Habit) {
                 writeMayFinish.await()
                 storage.saveHabit(habit)

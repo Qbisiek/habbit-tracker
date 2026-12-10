@@ -9,12 +9,19 @@ import java.util.UUID
 import kubisp.habittracker.domain.decimal.ExactDecimal
 import kubisp.habittracker.domain.entry.Entry
 import kubisp.habittracker.domain.entry.EntryId
+import kubisp.habittracker.domain.goal.Goal
+import kubisp.habittracker.domain.goal.GoalArchiving
+import kubisp.habittracker.domain.goal.GoalId
+import kubisp.habittracker.domain.goal.GoalMode
+import kubisp.habittracker.domain.goal.GoalTarget
+import kubisp.habittracker.domain.goal.PeriodLength
 import kubisp.habittracker.domain.habit.BuiltInUnit
 import kubisp.habittracker.domain.habit.Direction
 import kubisp.habittracker.domain.habit.Habit
 import kubisp.habittracker.domain.habit.HabitId
 import kubisp.habittracker.domain.habit.Measurement
 import kubisp.habittracker.domain.habit.NumericUnit
+import kubisp.habittracker.domain.timer.RunningTimer
 
 fun decimal(value: String): ExactDecimal = ExactDecimal.of(BigDecimal(value))
 
@@ -58,3 +65,26 @@ fun aDurationEntry(
     start: Instant = Instant.parse("2026-11-10T11:00:00Z"),
     length: Duration = Duration.ofMinutes(30)
 ): Entry.Duration = Entry.Duration(id = id, habitId = habitId, start = start, length = length)
+
+fun aGoal(
+    habitId: HabitId,
+    id: GoalId = GoalId(UUID.randomUUID()),
+    target: GoalTarget = GoalTarget.Numeric(decimal("2")),
+    periodLength: PeriodLength = PeriodLength.DAY,
+    firstDay: LocalDate = LocalDate.of(2026, 11, 1),
+    mode: GoalMode = GoalMode.Repeat,
+    archiving: GoalArchiving? = null,
+    createdOn: LocalDate = LocalDate.of(2026, 11, 1)
+): Goal = Goal(
+    id = id,
+    habitId = habitId,
+    target = target,
+    periodLength = periodLength,
+    firstDay = firstDay,
+    mode = mode,
+    archiving = archiving,
+    createdOn = createdOn
+)
+
+fun aRunningTimer(habitId: HabitId, start: Instant = Instant.parse("2026-11-10T18:00:00.123456789Z")): RunningTimer =
+    RunningTimer(habitId = habitId, start = start)

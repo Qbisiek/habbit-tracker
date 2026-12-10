@@ -3,16 +3,21 @@ package kubisp.habittracker.persistence
 import android.database.sqlite.SQLiteConstraintException
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import app.cash.turbine.test
+import java.time.Duration
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.ZoneId
+import java.time.ZonedDateTime
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import kubisp.habittracker.domain.entry.Entry
+import kubisp.habittracker.domain.fake.aBinaryEntry
+import kubisp.habittracker.domain.fake.aDurationEntry
 import kubisp.habittracker.domain.fake.aHabit
 import kubisp.habittracker.domain.fake.aNumericEntry
 import kubisp.habittracker.domain.fake.decimal
 import kubisp.habittracker.domain.habit.HabitId
+import kubisp.habittracker.domain.habit.Measurement
 import kubisp.habittracker.persistence.entry.RoomEntries
 import kubisp.habittracker.persistence.operation.RoomDataOperations
 import org.junit.After
@@ -29,6 +34,8 @@ class RoomEntriesTest {
     private val warsaw = ZoneId.of("Europe/Warsaw")
     private val water = aHabit(name = "Water")
     private val walk = aHabit(name = "Walk")
+    private val sweets = aHabit(name = "Sweets", measurement = Measurement.Binary)
+    private val reading = aHabit(name = "Reading", measurement = Measurement.Duration)
     private val tenth = LocalDate.of(2026, 11, 10)
 
     @Before
@@ -36,6 +43,8 @@ class RoomEntriesTest {
         val dataOperations = RoomDataOperations(database)
         dataOperations.saveHabit(water)
         dataOperations.saveHabit(walk)
+        dataOperations.saveHabit(sweets)
+        dataOperations.saveHabit(reading)
     }
 
     @After
@@ -200,6 +209,89 @@ class RoomEntriesTest {
             entries.delete(inRange.id)
             assertEquals(emptyList<Entry>(), awaitItem())
         }
+    }
+
+    @Test
+    fun `a Binary entry is read back unchanged on its date only`() = runTest {
+        val entry = aBinaryEntry(sweets.id, date = tenth)
+
+        entries.add(entry)
+
+        assertEquals(listOf(entry), entriesOn(sweets.id, tenth))
+        assertEquals(emptyList<Entry>(), entriesOn(sweets.id, tenth.minusDays(1)))
+        assertEquals(emptyList<Entry>(), entriesOn(sweets.id, tenth.plusDays(1)))
+    }
+
+    @Test
+    fun `G8 a Duration entry from 2330 on 10 Nov to 0020 on 11 Nov is read on 11 Nov in Europe Warsaw`() = runTest {
+        val acrossMidnight = aDurationEntry(
+            reading.id,
+            start = ZonedDateTime.of(2026, 11, 10, 23, 30, 0, 0, warsaw).toInstant(),
+            length = Duration.ofMinutes(50)
+        )
+        entries.add(acrossMidnight)
+
+        val onEleventh = entriesOn(reading.id, LocalDate.of(2026, 11, 11))
+
+        assertEquals(listOf(acrossMidnight), onEleventh)
+        assertEquals(listOf(acrossMidnight), entriesOn(reading.id, tenth))
+        assertEquals(emptyList<Entry>(), entriesOn(reading.id, LocalDate.of(2026, 11, 9)))
+        assertEquals(emptyList<Entry>(), entriesOn(reading.id, LocalDate.of(2026, 11, 12)))
+    }
+
+    @Test
+    fun `G8 an entry that ends at midnight is not read on the next day nor one that starts then on the day before`() =
+        runTest {
+            val endsAtMidnight = aDurationEntry(
+                reading.id,
+                start = ZonedDateTime.of(2026, 11, 10, 23, 0, 0, 0, warsaw).toInstant(),
+                length = Duration.ofHours(1)
+            )
+            val startsAtMidnight = aDurationEntry(
+                reading.id,
+                start = ZonedDateTime.of(2026, 11, 11, 0, 0, 0, 0, warsaw).toInstant(),
+                length = Duration.ofMinutes(30)
+            )
+            entries.add(endsAtMidnight)
+            entries.add(startsAtMidnight)
+
+            val onTenth = entriesOn(reading.id, tenth)
+            val onEleventh = entriesOn(reading.id, LocalDate.of(2026, 11, 11))
+
+            assertEquals(listOf(endsAtMidnight), onTenth)
+            assertEquals(listOf(startsAtMidnight), onEleventh)
+        }
+
+    @Test
+    fun `G8 the days of a Duration entry are the calendar days of the time zone passed with the read`() = runTest {
+        val acrossMidnightInWarsaw = aDurationEntry(
+            reading.id,
+            start = ZonedDateTime.of(2026, 11, 10, 23, 30, 0, 0, warsaw).toInstant(),
+            length = Duration.ofMinutes(50)
+        )
+        entries.add(acrossMidnightInWarsaw)
+        val london = ZoneId.of("Europe/London")
+        val eleventh = LocalDate.of(2026, 11, 11)
+
+        val onEleventhInLondon = entries.entriesOverlapping(reading.id, eleventh..eleventh, london).first()
+        val onTenthInLondon = entries.entriesOverlapping(reading.id, tenth..tenth, london).first()
+
+        assertEquals(emptyList<Entry>(), onEleventhInLondon)
+        assertEquals(listOf(acrossMidnightInWarsaw), onTenthInLondon)
+    }
+
+    @Test
+    fun `a Duration entry that starts before the range and ends after it is read`() = runTest {
+        val threeDays = aDurationEntry(
+            reading.id,
+            start = ZonedDateTime.of(2026, 11, 9, 12, 0, 0, 0, warsaw).toInstant(),
+            length = Duration.ofDays(3)
+        )
+        entries.add(threeDays)
+
+        val read = entriesOn(reading.id, tenth)
+
+        assertEquals(listOf(threeDays), read)
     }
 
     private suspend fun entriesOn(habitId: HabitId, day: LocalDate): List<Entry> =

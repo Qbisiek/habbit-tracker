@@ -16,23 +16,24 @@ import kubisp.habittracker.persistence.toStored
 // Stored codes are fixed strings, not enum names, so renaming a Kotlin constant does not change stored data.
 private const val BUILD = "build"
 private const val QUIT = "quit"
+private const val BINARY = "binary"
 private const val NUMERIC = "numeric"
+private const val DURATION = "duration"
 
-fun Habit.toRow(addedOrder: Long = NOT_YET_ADDED): HabitRow = when (val measurement = measurement) {
-    is Measurement.Numeric -> HabitRow(
+fun Habit.toRow(addedOrder: Long = NOT_YET_ADDED): HabitRow {
+    val numeric = measurement as? Measurement.Numeric
+    return HabitRow(
         addedOrder = addedOrder,
         id = id.value.toString(),
         name = name,
         direction = direction.toStored(),
-        measurementType = NUMERIC,
-        builtInUnit = (measurement.unit as? NumericUnit.BuiltIn)?.unit?.id,
-        customUnit = (measurement.unit as? NumericUnit.Custom)?.label,
-        plusStepSetByUser = measurement.plusStepSetByUser?.toStored(),
+        measurementType = measurement.typeToStored(),
+        builtInUnit = (numeric?.unit as? NumericUnit.BuiltIn)?.unit?.id,
+        customUnit = (numeric?.unit as? NumericUnit.Custom)?.label,
+        plusStepSetByUser = numeric?.plusStepSetByUser?.toStored(),
         createdAt = createdAt.toString(),
         archivedOn = archivedOn?.toString()
     )
-
-    Measurement.Binary, Measurement.Duration -> TODO("T3.2 - the Room schema of the full model")
 }
 
 fun HabitRow.toDomain(): Habit = Habit(
@@ -55,11 +56,21 @@ private fun directionFromStored(stored: String): Direction = when (stored) {
     else -> error("Unknown stored direction: $stored")
 }
 
+private fun Measurement.typeToStored(): String = when (this) {
+    Measurement.Binary -> BINARY
+    is Measurement.Numeric -> NUMERIC
+    Measurement.Duration -> DURATION
+}
+
 private fun HabitRow.measurement(): Measurement = when (measurementType) {
+    BINARY -> Measurement.Binary
+
     NUMERIC -> Measurement.Numeric(
         unit = numericUnit(),
         plusStepSetByUser = plusStepSetByUser?.let(::exactDecimalFromStored)
     )
+
+    DURATION -> Measurement.Duration
 
     else -> error("Unknown stored measurement type: $measurementType")
 }

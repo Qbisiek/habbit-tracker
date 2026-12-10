@@ -8,6 +8,8 @@ import java.time.ZoneId
 import java.time.ZonedDateTime
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
+import kubisp.habittracker.domain.backup.DataSnapshot
+import kubisp.habittracker.domain.goal.GoalArchiving
 import kubisp.habittracker.domain.habit.Measurement
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -179,6 +181,84 @@ class FakeStorageTest {
 
         assertTrue("$unknownHabit", unknownHabit is IllegalArgumentException)
         assertTrue("$storedIdentity", storedIdentity is IllegalArgumentException)
+    }
+
+    @Test
+    fun `the export snapshot of an empty storage is empty`() = runTest {
+        val snapshot = storage.readExportSnapshot()
+
+        assertEquals(DataSnapshot(emptyList(), emptyList(), emptyList(), emptyList()), snapshot)
+    }
+
+    @Test
+    fun `Replace all deletes the stored data and the snapshot then holds the content in its order`() = runTest {
+        val old = aHabit(name = "Old")
+        storage.saveHabit(old)
+        storage.add(aNumericEntry(old.id))
+        val content = aContent()
+
+        storage.importReplacingAll(content)
+
+        assertEquals(content, storage.readExportSnapshot())
+        assertEquals(content.habits, storage.habits().first())
+    }
+
+    @Test
+    fun `Add to existing adds the content after the stored data and keeps them`() = runTest {
+        val stored = aHabit(name = "Stored")
+        val storedEntry = aNumericEntry(stored.id)
+        storage.saveHabit(stored)
+        storage.add(storedEntry)
+        val content = aContent()
+
+        storage.importAddingToExisting(content)
+
+        val snapshot = storage.readExportSnapshot()
+        assertEquals(listOf(stored) + content.habits, snapshot.habits)
+        assertEquals(content.goals, snapshot.goals)
+        assertEquals(listOf(storedEntry) + content.entries, snapshot.entries)
+        assertEquals(content.runningTimers, snapshot.runningTimers)
+    }
+
+    @Test
+    fun `BHV-IMPORT-R3 an import with an identity that is already stored changes nothing`() = runTest {
+        val stored = aHabit(name = "Stored")
+        storage.saveHabit(stored)
+        val before = storage.readExportSnapshot()
+        val content = aContent().let { it.copy(habits = it.habits + stored) }
+
+        val failure = runCatching { storage.importAddingToExisting(content) }.exceptionOrNull()
+
+        assertTrue("$failure", failure is IllegalArgumentException)
+        assertEquals(before, storage.readExportSnapshot())
+    }
+
+    @Test
+    fun `BHV-IMPORT-R3 an import with an entry of an unknown habit changes nothing`() = runTest {
+        val stored = aHabit(name = "Stored")
+        storage.saveHabit(stored)
+        val before = storage.readExportSnapshot()
+        val content = aContent().let { it.copy(entries = it.entries + aNumericEntry(aHabit().id)) }
+
+        val failure = runCatching { storage.importReplacingAll(content) }.exceptionOrNull()
+
+        assertTrue("$failure", failure is IllegalArgumentException)
+        assertEquals(before, storage.readExportSnapshot())
+    }
+
+    private fun aContent(): DataSnapshot {
+        val water = aHabit(name = "Water")
+        val reading = aHabit(name = "Reading", measurement = Measurement.Duration)
+        val walk = aHabit(name = "Walk", measurement = Measurement.Binary)
+        return DataSnapshot(
+            habits = listOf(water, reading, walk),
+            goals = listOf(
+                aGoal(water.id, archiving = GoalArchiving(LocalDate.of(2026, 11, 5), isWithHabit = false)),
+                aGoal(water.id)
+            ),
+            entries = listOf(aBinaryEntry(walk.id), aNumericEntry(water.id), aDurationEntry(reading.id)),
+            runningTimers = listOf(aRunningTimer(reading.id))
+        )
     }
 
     private fun days(first: Int, last: Int) = LocalDate.of(2026, 11, first)..LocalDate.of(2026, 11, last)

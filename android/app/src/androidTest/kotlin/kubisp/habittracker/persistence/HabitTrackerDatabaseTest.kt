@@ -46,4 +46,19 @@ class HabitTrackerDatabaseTest {
         assertEquals(listOf(water), habits)
         assertEquals(listOf(entry), entries)
     }
+
+    @Test
+    fun `REQ-SC1 goals entries and running timers of every shape are kept after the database file is opened again`() =
+        runTest {
+            val content = aContentOfEveryShape()
+            val written = HabitTrackerDatabase.open(context, fileName)
+            RoomDataOperations(written).importReplacingAll(content)
+            written.close()
+
+            val reopened = HabitTrackerDatabase.open(context, fileName)
+            val snapshot = RoomDataOperations(reopened).readExportSnapshot()
+            reopened.close()
+
+            assertEquals(content, snapshot)
+        }
 }

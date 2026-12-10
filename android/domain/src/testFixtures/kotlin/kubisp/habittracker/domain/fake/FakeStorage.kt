@@ -8,13 +8,16 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
+import kubisp.habittracker.domain.backup.DataSnapshot
 import kubisp.habittracker.domain.entry.Entry
 import kubisp.habittracker.domain.entry.EntryId
+import kubisp.habittracker.domain.goal.Goal
 import kubisp.habittracker.domain.habit.Habit
 import kubisp.habittracker.domain.habit.HabitId
 import kubisp.habittracker.domain.port.DataOperations
 import kubisp.habittracker.domain.port.Entries
 import kubisp.habittracker.domain.port.Habits
+import kubisp.habittracker.domain.timer.RunningTimer
 
 /** One in-memory store behind all storage ports, like the one database of Persistence; lists keep the order of addition. */
 class FakeStorage :
@@ -23,6 +26,8 @@ class FakeStorage :
     DataOperations {
     private val storedHabits = MutableStateFlow<List<Habit>>(emptyList())
     private val storedEntries = MutableStateFlow<List<Entry>>(emptyList())
+    private val storedGoals = MutableStateFlow<List<Goal>>(emptyList())
+    private val storedRunningTimers = MutableStateFlow<List<RunningTimer>>(emptyList())
 
     override fun habits(): Flow<List<Habit>> = storedHabits
 
@@ -53,6 +58,54 @@ class FakeStorage :
 
     override suspend fun saveHabit(habit: Habit) {
         storedHabits.update { habits -> habits.withSaved(habit) }
+    }
+
+    override suspend fun readExportSnapshot(): DataSnapshot = DataSnapshot(
+        habits = storedHabits.value,
+        goals = storedGoals.value,
+        entries = storedEntries.value,
+        runningTimers = storedRunningTimers.value
+    )
+
+    override suspend fun importReplacingAll(content: DataSnapshot) {
+        store(content)
+    }
+
+    override suspend fun importAddingToExisting(content: DataSnapshot) {
+        val stored = readExportSnapshot()
+        store(
+            DataSnapshot(
+                habits = stored.habits + content.habits,
+                goals = stored.goals + content.goals,
+                entries = stored.entries + content.entries,
+                runningTimers = stored.runningTimers + content.runningTimers
+            )
+        )
+    }
+
+    // Checks the constraints of the database first, so a broken one fails the whole import and nothing is stored.
+    private fun store(data: DataSnapshot) {
+        requireDatabaseConstraints(data)
+        storedHabits.value = data.habits
+        storedGoals.value = data.goals
+        storedEntries.value = data.entries
+        storedRunningTimers.value = data.runningTimers
+    }
+
+    private fun requireDatabaseConstraints(data: DataSnapshot) {
+        val habitIds = data.habits.map { it.id }
+        requireUnique(habitIds, "habit")
+        requireUnique(data.goals.map { it.id }, "goal")
+        requireUnique(data.entries.map { it.id }, "entry")
+        requireUnique(data.runningTimers.map { it.habitId }, "running timer")
+        val referencedHabitIds = data.goals.map { it.habitId } +
+            data.entries.map { it.habitId } +
+            data.runningTimers.map { it.habitId }
+        require(habitIds.containsAll(referencedHabitIds)) { "A goal, an entry or a running timer of an unknown habit" }
+    }
+
+    private fun requireUnique(identities: List<Any>, kind: String) {
+        require(identities.toSet().size == identities.size) { "A $kind identity is not unique" }
     }
 
     private fun List<Habit>.withSaved(habit: Habit): List<Habit> =
