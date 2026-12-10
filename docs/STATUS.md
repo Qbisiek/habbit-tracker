@@ -4,53 +4,33 @@ Overwritten at the end of every session and when a session is interrupted (see
 CLAUDE.md). It holds only the current state. History is in git. Read it at the start
 of a session.
 
-Last updated: 2026-12-01.
+Last updated: 2026-12-03.
 
 ## Where we are
 
 - Phase: implementation. M1 finished, merged into `main` and tagged `m1` by the user.
-- M2 on `milestone/m2-first-habit` (pushed to `origin`, last commit `ba08e3d`):
-  T2.1-T2.15 `done`, each a squash commit reviewed by `code-reviewer`. T2.15 is the first
-  bugfix task, from the user's manual test (Decision 104: the Day row step button
-  "+ <step> <unit>", a "+" icon for the entry form), merged as `ba08e3d`.
-  No worktrees, no task branches. The user's emulator (`emulator-5554`) is running.
-- App version `0.2.0` (`versionCode` 2). Debug APK of M2 with T2.15:
+- M2 on `milestone/m2-first-habit` (pushed to `origin`, last commit `7386877`): all
+  tasks T2.1-T2.16 `done`, each a squash commit reviewed by `code-reviewer`. Bugfixes
+  from the user's tests: T2.15 (Decision 104) and T2.16 (Decision 105: Day row in three
+  lines - name; value of the day and later the indicator; controls - Binary in two
+  lines; Numeric controls "+" in a filled circle, then "+ <step> <unit>"), merged as
+  `7386877`. No worktrees, no task branches. The user's emulator (`emulator-5554`) is
+  running.
+- App version `0.2.0` (`versionCode` 2, already set, no bump commit needed). Debug APK:
   `android/app/build/outputs/apk/debug/app-debug.apk`, version name
-  `0.2.0-debug+ba08e3d` (built 2026-12-01; installed on `emulator-5554` with
-  `adb install -r`, data kept). The user tested T2.15 on it and wants more changes of
-  the Day row (see "Agreed, not yet in the documents"); results not recorded in
-  `docs/manual_tests/M2.md`.
-- Manual test of M2 recorded in `docs/manual_tests/M2.md` (committed by the user in
-  `82dc3ca`): 38 pass, 0 fail, 11 skip. Its "Other findings" are handled: icons ->
-  T2.15; "done" for partly delivered requirements -> the dashboard shows "partial";
-  day history across habits -> REQUIREMENTS "Ideas for later".
+  `0.2.0-debug+7386877` (built 2026-12-03, not yet installed on the emulator).
+- Manual test of M2 recorded in `docs/manual_tests/M2.md`: 38 pass, 0 fail, 11 skip;
+  its "Other findings" are handled. Checks of T2.15 / T2.16 not recorded yet.
 - Gates: REQUIREMENTS, UX, DESIGN approved 2026-11-24; PLAN approved 2026-11-25;
-  `android/CODING-GUIDELINES.md` approved 2026-11-26. Changes after the gates, approved
-  by the user 2026-12-01: Decision 104 and UX section 3 (UI-DAY-ACTION Numeric), T2.15,
-  `BHV-HABIT-R1` added to the Covers of T5.8 and T7.6, two ideas for later (version
-  shown in the app, day history), and a third idea for later the same day (layouts of
-  the Day row to choose from).
+  `android/CODING-GUIDELINES.md` approved 2026-11-26. Changes after the gates approved
+  by the user: 2026-12-01 Decision 104, T2.15, `BHV-HABIT-R1` in T5.8 / T7.6, three
+  ideas for later; 2026-12-03 Decision 105, UX section 3 (UI-DAY-ROW, UI-DAY-ACTION
+  Numeric, UI-DAY-INDICATOR beside the value; content description example "Add 0.25 l
+  to Water", closes T2.15 R1-1), T2.16.
 - Loop reports (not in git): `docs/reviews/code/M2/` - `loop.md`, `<task>-coder.md`,
   `<task>-review-r<N>.md`, screenshots. Deleted when the user has seen them and nothing
   in them is open.
-- Uncommitted: this file and `docs/REQUIREMENTS.md` (the idea of Day row layouts).
-
-## Agreed, not yet in the documents (user, 2026-12-01, test of T2.15)
-
-The user wants the Day row of a numeric habit changed again. Next session: write a
-Decision 105 (amends 104 and Decision 99), update `docs/UX.md` section 3 (UI-DAY-ROW,
-UI-DAY-ACTION Numeric), add a `Bugfix: ` task T2.16 to M2 in `docs/PLAN.md`; the user
-approves, then `/implement-milestone M2`.
-1. The line under the habit name holds only the accumulated value of the day, no
-   controls (later also the goal progress bar). The add controls go to the next line.
-2. The "+" icon of the entry form gets its filled circle back (as the old
-   `FilledTonalIconButton` "+" before T2.15), so it clearly reads as a button.
-3. Order from the left: first the "+" icon (entry form), then "+ <step> <unit>"
-   (the reverse of T2.15).
-To clarify with the user before writing: does point 1 apply to numeric rows only or
-also to binary and duration rows; where the small progress indicator goes (now beside
-the name); the wrapping at large font. Different row layouts for the user to choose
-are an idea for later (REQUIREMENTS section 8).
+- Uncommitted: this file.
 
 ## M2 decisions of the user
 
@@ -65,9 +45,9 @@ the Numeric date and time fields become hand-editable like Duration (T2.12 R1-3)
 first schema change and must increase the Room `version`. Left open: T2.12 R1-1 the
 entry form re-checks "not after now" only on actions (Domain checks again on Save);
 T2.14 R1-2 animal-sniffer 2.0.1 uses Gradle APIs removed in Gradle 10/11 (a Gradle 10
-upgrade needs a newer plugin or a replacement); T2.15 R1-1 `docs/UX.md` section 3 gives
-"Add 0.25 l" as the content description example, the app says "Add 0.25 l to Water"
-(user to decide whether to align UX). Suggested by the AI, not decided: a manual pass
+upgrade needs a newer plugin or a replacement); T2.16 R1-1 TalkBack reading of the step button
+checked only in the semantics tree (one Button node, full description), to be checked
+by the user. Suggested by the AI, not decided: a manual pass
 on an API 33 emulator before the Play release (M9).
 
 ## Implementation tooling (decided by the user)
@@ -144,10 +124,11 @@ on an API 33 emulator before the Play release (M9).
 
 ## Open
 
-- T2.15 R1-1 (see "M2 decisions"): align the content description example in UX.md or not.
-- T2.15 tested visually by the user; changes agreed (section above). Still to check
-  after T2.16: TalkBack reads the step button once and can activate it; the "+" icon at
-  font scale 2.0.
+- Check on the new APK (T2.16): TalkBack reads the step button once and double tap adds
+  the step; the Day row at font scale 2.0.
+- Found by the coder of T2.16, outside the task, not decided: at font scale 2.0 the
+  numeric entry form dialog is crowded and the "Godzina" label runs over the field
+  border. User to decide whether it becomes a `Bugfix: ` task.
 - Skipped items of the M2 manual test that can be checked in the emulator's Settings
   (manual date / time and time zone): BHV-DAY-R1, DAY-1, DAY-2 (midnight), BHV-ENTRY-R2,
   ENTRY-4, ENTRY-21a (time zone).
@@ -169,12 +150,11 @@ and REQ (variant B of the requirements tree, if grouping by section is not enoug
 
 ## Next steps (the user gates every step)
 
-1. Review and commit this file and `docs/REQUIREMENTS.md`.
-2. Next session: clarify the open points of "Agreed, not yet in the documents", write
-   Decision 105, the UX change and T2.16 (user approves), then `/implement-milestone M2`.
-3. Install the new APK, check T2.16 and the skipped items above; record the results
-   in the dashboard (`docs/manual_tests/M2.md`).
-4. The user merges `milestone/m2-first-habit` into `main` and tags `m2`; then the
+1. Review and commit this file.
+2. Install the APK (`adb install -r`, data kept), check T2.16 and the open items above;
+   record the results in the dashboard (`docs/manual_tests/M2.md`). Decide about the
+   entry form at font 2.0 (bugfix task in M2 or later).
+3. The user merges `milestone/m2-first-habit` into `main` and tags `m2`; then the
    reports in `docs/reviews/code/M2/` can be deleted.
-5. Optionally: add the lessons of the loop runs to `/implement-milestone`.
-6. Then M3 (the user starts it).
+4. Optionally: add the lessons of the loop runs to `/implement-milestone`.
+5. Then M3 (the user starts it).
