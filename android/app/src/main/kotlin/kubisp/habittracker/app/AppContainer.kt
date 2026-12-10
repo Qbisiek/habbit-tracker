@@ -24,7 +24,7 @@ import kubisp.habittracker.platform.clock.systemTimeChanges
  * and connects the port implementations to Domain. One instance lives as long as the process. All Domain operations
  * share one Domain lock and one undo offer (Decision 94).
  */
-class AppDependencies(applicationContext: Context) {
+class AppContainer(applicationContext: Context) {
     // The scope of the process: the expiry of the undo offer waits here, also while no screen is shown.
     private val applicationScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 

@@ -41,34 +41,34 @@ class HabitFormPresenter(private val habitOperations: HabitOperations, private v
     }
 
     private fun changeName(name: String) {
-        edit { copy(name = name).touching(FormField.NAME, name) }
+        updateInput { copy(name = name).touching(FormField.NAME, name) }
     }
 
     private fun chooseUnit(unit: UnitChoice) {
-        edit { copy(plusStep = plusStepSetByUser(), unit = unit) }
+        updateInput { copy(plusStep = plusStepSetByUser(), unit = unit) }
     }
 
     private fun changeCustomUnit(label: String) {
-        edit { copy(customUnitLabel = label).touching(FormField.CUSTOM_UNIT, label) }
+        updateInput { copy(customUnitLabel = label).touching(FormField.CUSTOM_UNIT, label) }
     }
 
     private fun changePlusStep(text: String) {
         if (!isAllowedDecimalInput(text)) return
-        edit { copy(plusStep = text, touched = touched + FormField.PLUS_STEP) }
+        updateInput { copy(plusStep = text, touched = touched + FormField.PLUS_STEP) }
     }
 
     private fun save() {
         if (!mutableState.value.isSaveEnabled) return
-        edit { copy(progress = SaveProgress.SAVING) }
+        updateInput { copy(progress = SaveProgress.SAVING) }
         val draft = draftOf(input)
         scope.launch {
             // The user may leave the form while the habit is written; the write is finished all the same.
             val result = withContext(NonCancellable) { habitOperations.createHabit(draft) }
-            edit { afterSave(result) }
+            updateInput { afterSave(result) }
         }
     }
 
-    private fun edit(change: FormInput.() -> FormInput) {
+    private fun updateInput(change: FormInput.() -> FormInput) {
         input = input.change()
         mutableState.value = stateOf(input)
     }

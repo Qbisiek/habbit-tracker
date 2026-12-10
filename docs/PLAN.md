@@ -118,7 +118,7 @@ and see a rejected invalid file leave the data unchanged.
 | T3.6 | UI: Export / Import menu on the Habits screen, system save and open dialogs, import summary, mode choice, the *Replace all* dialog with "Export and replace", the rejection dialog, messages | todo | L | T2.10, T3.5 | REQ-S1, BHV-IMPORT-R2, BHV-IMPORT-5c, BHV-IMPORT-10 |
 | T3.7 | Tests: round trip, sample files of format version 1 kept as fixtures, a file cut off after its header, a photo | todo | M | T3.4, T3.5 | REQ-SC1, BHV-EXPORT-1, BHV-EXPORT-2 |
 | T3.8 | Test data: a sample backup file for manual tests, extended in later milestones | todo | S | T3.6 | - |
-| T3.9 | Refactor: rename the composition root `AppDependencies` to `AppContainer` and `HabitFormPresenter.edit` to `updateInput` | in progress | S | - | - |
+| T3.9 | Refactor: rename the composition root `AppDependencies` to `AppContainer` and `HabitFormPresenter.edit` to `updateInput` | done | S | - | - |
 
 **T3.2:** tests the Duration part of G8 (an entry across midnight, `docs/DESIGN.md`
 section 8). **T3.4:** the goal validity part of BHV-IMPORT-R4 is added in M5 with the goal rules
