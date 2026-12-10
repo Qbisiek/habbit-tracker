@@ -8,15 +8,38 @@ Last updated: 2026-12-10.
 
 ## Where we are
 
-- Phase: implementation. M1 and M2 finished, merged into `main` (`--no-ff`) and tagged
-  `m1` / `m2` by the user; `main` and the tag `m2` (`3eb7156`) are pushed to `origin`.
-  Current branch `main`. M3 not started.
+- Phase: implementation. M1 and M2 finished, merged into `main` and tagged `m1` / `m2`
+  by the user. M3 in progress on `milestone/m3-export-import` (from `main` 7139b47,
+  pushed to `origin`, last commit 73433c6), checked out in the repo root.
+- M3 loop (`/implement-milestone M3`) PAUSED 2026-12-10 by the user (usage limit), no
+  agent running:
+  - `done` (squash commits): T3.9 `709dede`, T3.1 `0a8c529`, T3.2 `d3c9f2d`,
+    T3.3 `73433c6`.
+  - `in progress`: T3.4 - coder round 1 finished (branch `task/t3.4-format-rules`,
+    commits 89e48ba, d06d868, 1478167, build green, report `T3.4-coder.md`), worktree
+    `../habbit-tracker-worktrees/T3.4` kept. Next: review round 1 (new
+    `code-reviewer`), then rebase, build, squash-merge.
+  - Waiting: T3.5 (needs T3.4), T3.6, T3.7, T3.8.
+  - Loop log and reports: `docs/reviews/code/M3/` (`loop.md`, `<task>-coder.md`,
+    `<task>-review-r1.md`).
+  - Notes for T3.5 (from the reviews): a test that the format version the adapter
+    writes (`BackupFileV1.FORMAT_VERSION`) equals Domain's `CURRENT_FORMAT_VERSION`
+    (or the adapter writes the Domain constant); Domain must map a storage failure of
+    the import (thrown, rolled back) to "import failed" without naming Android
+    exceptions, rethrowing `CancellationException`; a format version below 1 maps to
+    "damaged"; wire the Backup file adapter in `AppContainer` and add a fake of its
+    port; a failure switch for `FakeStorage`.
+  - Manual-test notes for the end of M3: Binary and Duration habits of an imported
+    file are stored but not shown until M7 (if all non-archived habits are such, the
+    Day screen shows "all archived"); T3.8's sample file stays Numeric-only; export to
+    and import from a cloud provider (e.g. Drive).
+  - The Room schema is version 2: the M2 data on `emulator-5554` are gone (as planned).
 - M2: tasks T2.1-T2.16 `done`, each a squash commit reviewed by `code-reviewer`.
   Bugfixes from the user's tests: T2.15 (Decision 104) and T2.16 (Decision 105: Day row
   in three lines - name; value of the day and later the indicator; controls - Binary
   in two lines; Numeric controls "+" in a filled circle, then "+ <step> <unit>"). No
-  worktrees, no task branches. The user's emulator (`emulator-5554`) is running with
-  the APK `0.2.0-debug+7386877` (version `0.2.0`, `versionCode` 2).
+  The user's emulator (`emulator-5554`) is running; the instrumented tests of T3.2
+  installed debug builds of M3 on it.
 - Manual test of M2 in `docs/manual_tests/M2.md`: 44 pass, 0 fail, 5 skip. The time
   zone and midnight items were checked by the AI on the emulator 2026-12-10; T2.16
   (TalkBack, font scale 2.0) by the user. Remaining skips: REQ-C2, BHV-ENTRY-R3, R4, R5,
@@ -31,8 +54,7 @@ Last updated: 2026-12-10.
   Decision 59) in `DESIGN.md` section 3, T3.9 (rename `AppDependencies` ->
   `AppContainer`, `HabitFormPresenter.edit` -> `updateInput`), notes to T4.1 and T5.4.
 - Loop reports of M2 (`docs/reviews/code/M2/`) deleted 2026-12-10 after the merge.
-- Uncommitted: this file, `docs/DESIGN-DECISIONS.md` (Decision 106), `docs/DESIGN.md`,
-  `docs/PLAN.md`.
+- Uncommitted: this file (on `milestone/m3-export-import`).
 - Review of the M2 code by the user (2026-12-10), kept as is after discussion: the
   validation of the habit draft (including the "+" step) stays in Domain (the step is
   stored and used by `addPlusStep`, and import checks BHV-HABIT-R1 too); `createdAt` and
@@ -144,7 +166,13 @@ release (M9).
 
 ## Open
 
-- Nothing open for M2.
+Questions for the user from the M3 loop (to answer at the end of the loop):
+- T3.1 review R1-7: write the half-open midnight boundary into `docs/DESIGN.md`
+  (section 3 Entries port or the G8 note in section 8)? A Duration entry ending at
+  00:00 is not part of the next day; FakeStorage and the Room query of T3.2 already
+  follow it (tested).
+- T3.9 review R1-1: rename `NumericEntryFormPresenter.edit` (and maybe its `update`)
+  like `HabitFormPresenter.edit` -> `updateInput`, in a small follow-up task?
 
 ## Deferred (consciously, by the user)
 
@@ -163,8 +191,7 @@ and REQ (variant B of the requirements tree, if grouping by section is not enoug
 
 ## Next steps (the user gates every step)
 
-1. Review and commit `docs/STATUS.md`, `docs/DESIGN-DECISIONS.md`, `docs/DESIGN.md` and
-   `docs/PLAN.md`.
-2. Optionally: add the lessons of the loop runs to `/implement-milestone`.
-3. M3: the user starts it (`/implement-milestone M3`; the milestone branch is created
-   from `main`, `CODING-GUIDELINES.md` section 9). T3.9 has no dependencies.
+1. Review and commit this file (on `milestone/m3-export-import`).
+2. Resume the loop: `/implement-milestone M3` (it resumes the T3.4 worktree; T3.4
+   needs review round 1).
+3. Answer the questions in "Open" when the loop reports.
