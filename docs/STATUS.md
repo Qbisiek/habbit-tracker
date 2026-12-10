@@ -8,35 +8,27 @@ Last updated: 2026-12-10.
 
 ## Where we are
 
-- Phase: implementation. M1 finished, merged into `main` and tagged `m1` by the user.
-- M2 on `milestone/m2-first-habit` (pushed to `origin`, last commit `7386877`): all
-  tasks T2.1-T2.16 `done`, each a squash commit reviewed by `code-reviewer`. Bugfixes
-  from the user's tests: T2.15 (Decision 104) and T2.16 (Decision 105: Day row in three
-  lines - name; value of the day and later the indicator; controls - Binary in two
-  lines; Numeric controls "+" in a filled circle, then "+ <step> <unit>"), merged as
-  `7386877`. No worktrees, no task branches. The user's emulator (`emulator-5554`) is
-  running.
-- App version `0.2.0` (`versionCode` 2, already set, no bump commit needed). Debug APK:
-  `android/app/build/outputs/apk/debug/app-debug.apk`, version name
-  `0.2.0-debug+7386877` (built 2026-12-03, installed on `emulator-5554` 2026-12-10 with
-  `adb install -r`, data kept).
-- Manual test of M2 in `docs/manual_tests/M2.md` (uncommitted): 44 pass, 0 fail, 5 skip.
-  2026-12-10: the AI checked the time zone and midnight items on the emulator
-  (BHV-ENTRY-R2, BHV-ENTRY-4, BHV-ENTRY-21a, BHV-DAY-1, BHV-DAY-2, BHV-DAY-R1: pass;
-  the parts with duration habits and timers cannot be tested in M2). The user checked
-  T2.16: TalkBack reads the step button once and double tap adds the step; the Day row
-  of a numeric habit at font scale 2.0 is fine. Recorded under "Other findings".
-  Remaining skips: REQ-C2, BHV-ENTRY-R3, R4, R5, BHV-HABIT-R1 (not testable in M2).
+- Phase: implementation. M1 and M2 finished, merged into `main` (`--no-ff`) and tagged
+  `m1` / `m2` by the user; `main` and the tag `m2` (`3eb7156`) are pushed to `origin`.
+  Current branch `main`. M3 not started.
+- M2: tasks T2.1-T2.16 `done`, each a squash commit reviewed by `code-reviewer`.
+  Bugfixes from the user's tests: T2.15 (Decision 104) and T2.16 (Decision 105: Day row
+  in three lines - name; value of the day and later the indicator; controls - Binary
+  in two lines; Numeric controls "+" in a filled circle, then "+ <step> <unit>"). No
+  worktrees, no task branches. The user's emulator (`emulator-5554`) is running with
+  the APK `0.2.0-debug+7386877` (version `0.2.0`, `versionCode` 2).
+- Manual test of M2 in `docs/manual_tests/M2.md`: 44 pass, 0 fail, 5 skip. The time
+  zone and midnight items were checked by the AI on the emulator 2026-12-10; T2.16
+  (TalkBack, font scale 2.0) by the user. Remaining skips: REQ-C2, BHV-ENTRY-R3, R4, R5,
+  BHV-HABIT-R1 (not testable in M2).
 - Gates: REQUIREMENTS, UX, DESIGN approved 2026-11-24; PLAN approved 2026-11-25;
   `android/CODING-GUIDELINES.md` approved 2026-11-26. Changes after the gates approved
   by the user: 2026-12-01 Decision 104, T2.15, `BHV-HABIT-R1` in T5.8 / T7.6, three
   ideas for later; 2026-12-03 Decision 105, UX section 3 (UI-DAY-ROW, UI-DAY-ACTION
   Numeric, UI-DAY-INDICATOR beside the value; content description example "Add 0.25 l
   to Water", closes T2.15 R1-1), T2.16.
-- Loop reports (not in git): `docs/reviews/code/M2/` - `loop.md`, `<task>-coder.md`,
-  `<task>-review-r<N>.md`, screenshots. Deleted when the user has seen them and nothing
-  in them is open.
-- Uncommitted: this file and `docs/manual_tests/M2.md`.
+- Loop reports of M2 (`docs/reviews/code/M2/`) deleted 2026-12-10 after the merge.
+- Uncommitted: this file.
 
 ## M2 decisions of the user
 
@@ -159,8 +151,8 @@ and REQ (variant B of the requirements tree, if grouping by section is not enoug
 
 ## Next steps (the user gates every step)
 
-1. Review and commit this file and `docs/manual_tests/M2.md`.
-2. The user merges `milestone/m2-first-habit` into `main` and tags `m2`; then the
-   reports in `docs/reviews/code/M2/` can be deleted.
-3. Optionally: add the lessons of the loop runs to `/implement-milestone`.
-4. Then M3 (the user starts it).
+1. Review and commit this file (on `main` the user commits; or carry it into the M3
+   branch).
+2. Optionally: add the lessons of the loop runs to `/implement-milestone`.
+3. M3: the user starts it (`/implement-milestone M3`; the milestone branch is created
+   from `main`, `CODING-GUIDELINES.md` section 9).
