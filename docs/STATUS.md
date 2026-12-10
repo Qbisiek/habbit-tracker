@@ -4,7 +4,7 @@ Overwritten at the end of every session and when a session is interrupted (see
 CLAUDE.md). It holds only the current state. History is in git. Read it at the start
 of a session.
 
-Last updated: 2026-12-03.
+Last updated: 2026-12-10.
 
 ## Where we are
 
@@ -18,9 +18,15 @@ Last updated: 2026-12-03.
   running.
 - App version `0.2.0` (`versionCode` 2, already set, no bump commit needed). Debug APK:
   `android/app/build/outputs/apk/debug/app-debug.apk`, version name
-  `0.2.0-debug+7386877` (built 2026-12-03, not yet installed on the emulator).
-- Manual test of M2 recorded in `docs/manual_tests/M2.md`: 38 pass, 0 fail, 11 skip;
-  its "Other findings" are handled. Checks of T2.15 / T2.16 not recorded yet.
+  `0.2.0-debug+7386877` (built 2026-12-03, installed on `emulator-5554` 2026-12-10 with
+  `adb install -r`, data kept).
+- Manual test of M2 in `docs/manual_tests/M2.md` (uncommitted): 44 pass, 0 fail, 5 skip.
+  2026-12-10: the AI checked the time zone and midnight items on the emulator
+  (BHV-ENTRY-R2, BHV-ENTRY-4, BHV-ENTRY-21a, BHV-DAY-1, BHV-DAY-2, BHV-DAY-R1: pass;
+  the parts with duration habits and timers cannot be tested in M2). The user checked
+  T2.16: TalkBack reads the step button once and double tap adds the step; the Day row
+  of a numeric habit at font scale 2.0 is fine. Recorded under "Other findings".
+  Remaining skips: REQ-C2, BHV-ENTRY-R3, R4, R5, BHV-HABIT-R1 (not testable in M2).
 - Gates: REQUIREMENTS, UX, DESIGN approved 2026-11-24; PLAN approved 2026-11-25;
   `android/CODING-GUIDELINES.md` approved 2026-11-26. Changes after the gates approved
   by the user: 2026-12-01 Decision 104, T2.15, `BHV-HABIT-R1` in T5.8 / T7.6, three
@@ -30,7 +36,7 @@ Last updated: 2026-12-03.
 - Loop reports (not in git): `docs/reviews/code/M2/` - `loop.md`, `<task>-coder.md`,
   `<task>-review-r<N>.md`, screenshots. Deleted when the user has seen them and nothing
   in them is open.
-- Uncommitted: this file.
+- Uncommitted: this file and `docs/manual_tests/M2.md`.
 
 ## M2 decisions of the user
 
@@ -45,10 +51,12 @@ the Numeric date and time fields become hand-editable like Duration (T2.12 R1-3)
 first schema change and must increase the Room `version`. Left open: T2.12 R1-1 the
 entry form re-checks "not after now" only on actions (Domain checks again on Save);
 T2.14 R1-2 animal-sniffer 2.0.1 uses Gradle APIs removed in Gradle 10/11 (a Gradle 10
-upgrade needs a newer plugin or a replacement); T2.16 R1-1 TalkBack reading of the step button
-checked only in the semantics tree (one Button node, full description), to be checked
-by the user. Suggested by the AI, not decided: a manual pass
-on an API 33 emulator before the Play release (M9).
+upgrade needs a newer plugin or a replacement). T2.16 R1-1 closed (user checked
+TalkBack, 2026-12-10). 2026-12-10: at font scale 2.0 the end of the date in the numeric
+entry form runs over the field border - accepted for v1, no bugfix task. The Day row of
+a binary habit at font scale 2.0 is to be checked once binary habits can be created.
+Suggested by the AI, not decided: a manual pass on an API 33 emulator before the Play
+release (M9).
 
 ## Implementation tooling (decided by the user)
 
@@ -99,6 +107,14 @@ on an API 33 emulator before the Play release (M9).
   boots in about 30 s; `wm dismiss-keyguard`, `screencap` and `uiautomator dump`
   work headless; `adb emu kill` stops it. A new worktree needs
   `android/local.properties` copied (not in git).
+- Time and time zone on the emulator (2026-12-10): `adb shell cmd time_zone_detector
+  set_time_zone_state_for_tests --zone_id <Olson ID> --user_should_confirm_id false`
+  changes the zone (`suggest_manual_time_zone` / `suggest_manual_time` are refused to
+  the shell). The clock is set by hand in Settings > Date & time (auto time off with
+  `cmd time_detector set_auto_detection_enabled false`; with `settings put system
+  time_12_24 24` the text input of the time picker needs no AM/PM). Afterwards: auto
+  time and zone back on, `settings delete system time_12_24`. The app database was
+  backed up and restored with run-as (identical checksums).
 
 ## Environment (2026-11-26)
 
@@ -124,14 +140,7 @@ on an API 33 emulator before the Play release (M9).
 
 ## Open
 
-- Check on the new APK (T2.16): TalkBack reads the step button once and double tap adds
-  the step; the Day row at font scale 2.0.
-- Found by the coder of T2.16, outside the task, not decided: at font scale 2.0 the
-  numeric entry form dialog is crowded and the "Godzina" label runs over the field
-  border. User to decide whether it becomes a `Bugfix: ` task.
-- Skipped items of the M2 manual test that can be checked in the emulator's Settings
-  (manual date / time and time zone): BHV-DAY-R1, DAY-1, DAY-2 (midnight), BHV-ENTRY-R2,
-  ENTRY-4, ENTRY-21a (time zone).
+- Nothing open for M2.
 
 ## Deferred (consciously, by the user)
 
@@ -150,11 +159,8 @@ and REQ (variant B of the requirements tree, if grouping by section is not enoug
 
 ## Next steps (the user gates every step)
 
-1. Review and commit this file.
-2. Install the APK (`adb install -r`, data kept), check T2.16 and the open items above;
-   record the results in the dashboard (`docs/manual_tests/M2.md`). Decide about the
-   entry form at font 2.0 (bugfix task in M2 or later).
-3. The user merges `milestone/m2-first-habit` into `main` and tags `m2`; then the
+1. Review and commit this file and `docs/manual_tests/M2.md`.
+2. The user merges `milestone/m2-first-habit` into `main` and tags `m2`; then the
    reports in `docs/reviews/code/M2/` can be deleted.
-4. Optionally: add the lessons of the loop runs to `/implement-milestone`.
-5. Then M3 (the user starts it).
+3. Optionally: add the lessons of the loop runs to `/implement-milestone`.
+4. Then M3 (the user starts it).
