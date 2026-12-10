@@ -24,6 +24,7 @@ import kubisp.habittracker.domain.fake.aNumericMeasurement
 import kubisp.habittracker.domain.fake.decimal
 import kubisp.habittracker.domain.habit.BuiltInUnit
 import kubisp.habittracker.domain.habit.Habit
+import kubisp.habittracker.domain.habit.Measurement
 import kubisp.habittracker.domain.habit.NumericUnit
 import kubisp.habittracker.domain.operation.DomainLock
 import kubisp.habittracker.domain.undo.CurrentUndoOffer
@@ -93,6 +94,20 @@ class DayPresenterTest {
         collect(presenter)
 
         assertEquals(listOf("Lody", "Łyżwy"), rows(presenter).map { it.name })
+    }
+
+    @Test
+    fun `Binary and Duration habits get no row until M7 adds their rows`() = runTest {
+        listOf(
+            aHabit(name = "Water"),
+            aHabit(name = "Walk", measurement = Measurement.Binary),
+            aHabit(name = "Reading", measurement = Measurement.Duration)
+        ).forEach { storage.saveHabit(it) }
+        val presenter = givenPresenter()
+
+        collect(presenter)
+
+        assertEquals(listOf("Water"), rows(presenter).map { it.name })
     }
 
     @Test

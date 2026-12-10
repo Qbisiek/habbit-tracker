@@ -37,6 +37,7 @@ private fun newHabit(draft: HabitDraft, measurement: Measurement, createdAt: Loc
 )
 
 private fun Measurement.withTrimmedLabels(): Measurement = when (this) {
+    Measurement.Binary, Measurement.Duration -> this
     is Measurement.Numeric -> copy(unit = unit.withTrimmedLabel())
 }
 

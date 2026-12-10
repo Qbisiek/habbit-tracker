@@ -120,8 +120,10 @@ private data class ShownSheet(val sheet: OpenSheet, val entries: List<Entry.Nume
     )
 }
 
+// The sheet is opened only from the row of a Numeric habit, so its entries are Numeric.
 private fun Entry.asNumeric(): Entry.Numeric = when (this) {
     is Entry.Numeric -> this
+    is Entry.Binary, is Entry.Duration -> TODO("T7.8 - Binary and Duration entries in the sheet")
 }
 
 private fun Entry.Numeric.toItem(): EntryItem = EntryItem(

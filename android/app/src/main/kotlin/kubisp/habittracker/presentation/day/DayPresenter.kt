@@ -113,15 +113,15 @@ class DayPresenter(
         .distinctUntilChanged()
 
     private fun stateOf(query: DayQuery): Flow<DayState> {
-        val shownHabits = habitsOnDayScreen(query.habits, languageTag)
+        val shownHabits = habitsOnDayScreen(query.habits, languageTag).mapNotNull { it.asNumericHabit() }
         if (shownHabits.isEmpty()) return flowOf(DayState.Shown(query.date, emptyHabitsOf(query.habits)))
         val rows = shownHabits.map { habit -> rowOf(habit, query) }
         return combine(rows) { DayState.Shown(query.date, DayHabits.Rows(it.toList())) }
     }
 
-    private fun rowOf(habit: Habit, query: DayQuery): Flow<DayRow> = entries
-        .entriesOverlapping(habit.id, query.date..query.date, query.day.timeZone)
-        .map { habitEntries -> habit.toRow(habitEntries, query) }
+    private fun rowOf(shown: NumericHabit, query: DayQuery): Flow<DayRow> = entries
+        .entriesOverlapping(shown.habit.id, query.date..query.date, query.day.timeZone)
+        .map { habitEntries -> shown.toRow(habitEntries, query) }
 
     private companion object {
         // Long enough to keep the state over a rotation, so only leaving the screen stops the upstream.
@@ -147,13 +147,20 @@ private data class DayQuery(val habits: List<Habit>, val date: LocalDate, val da
 private fun emptyHabitsOf(habits: List<Habit>): DayHabits =
     if (habits.isEmpty()) DayHabits.NoHabits else DayHabits.AllArchived
 
-private fun Habit.toRow(entries: List<Entry>, query: DayQuery): DayRow = when (val measurement = measurement) {
-    is Measurement.Numeric -> DayRow(
-        habitId = id.value,
-        name = name,
-        value = numericValueOfDay(entries, query.date).toBigDecimal(),
-        unit = measurement.unit.toUnitLabel(),
-        plusStep = measurement.plusStep.toBigDecimal(),
-        canAddEntries = canAddEntriesOn(query.date, query.day.today)
-    )
+private data class NumericHabit(val habit: Habit, val measurement: Measurement.Numeric)
+
+private fun Habit.asNumericHabit(): NumericHabit? = when (val measurement = measurement) {
+    // TODO(T7.7): rows of Binary and Duration habits.
+    Measurement.Binary, Measurement.Duration -> null
+
+    is Measurement.Numeric -> NumericHabit(this, measurement)
 }
+
+private fun NumericHabit.toRow(entries: List<Entry>, query: DayQuery): DayRow = DayRow(
+    habitId = habit.id.value,
+    name = habit.name,
+    value = numericValueOfDay(entries, query.date).toBigDecimal(),
+    unit = measurement.unit.toUnitLabel(),
+    plusStep = measurement.plusStep.toBigDecimal(),
+    canAddEntries = canAddEntriesOn(query.date, query.day.today)
+)

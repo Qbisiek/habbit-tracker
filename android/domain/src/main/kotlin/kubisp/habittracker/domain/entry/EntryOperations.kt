@@ -75,6 +75,7 @@ class EntryOperations(
         val habit = checkNotNull(habits.habit(habitId).first()) { "No habit $habitId" }
         return when (val measurement = habit.measurement) {
             is Measurement.Numeric -> measurement
+            Measurement.Binary, Measurement.Duration -> error("Habit $habitId is not numeric")
         }
     }
 

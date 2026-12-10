@@ -31,6 +31,8 @@ fun Habit.toRow(addedOrder: Long = NOT_YET_ADDED): HabitRow = when (val measurem
         createdAt = createdAt.toString(),
         archivedOn = archivedOn?.toString()
     )
+
+    Measurement.Binary, Measurement.Duration -> TODO("T3.2 - the Room schema of the full model")
 }
 
 fun HabitRow.toDomain(): Habit = Habit(

@@ -1,6 +1,8 @@
 package kubisp.habittracker.domain.fake
 
 import java.math.BigDecimal
+import java.time.Duration
+import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.util.UUID
@@ -43,3 +45,16 @@ fun aNumericEntry(
     value: ExactDecimal = decimal("1"),
     dateTime: LocalDateTime = LocalDateTime.of(2026, 11, 10, 12, 0)
 ): Entry.Numeric = Entry.Numeric(id = id, habitId = habitId, value = value, dateTime = dateTime)
+
+fun aBinaryEntry(
+    habitId: HabitId,
+    id: EntryId = EntryId(UUID.randomUUID()),
+    date: LocalDate = LocalDate.of(2026, 11, 10)
+): Entry.Binary = Entry.Binary(id = id, habitId = habitId, date = date)
+
+fun aDurationEntry(
+    habitId: HabitId,
+    id: EntryId = EntryId(UUID.randomUUID()),
+    start: Instant = Instant.parse("2026-11-10T11:00:00Z"),
+    length: Duration = Duration.ofMinutes(30)
+): Entry.Duration = Entry.Duration(id = id, habitId = habitId, start = start, length = length)

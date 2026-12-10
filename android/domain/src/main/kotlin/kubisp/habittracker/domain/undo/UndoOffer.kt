@@ -13,5 +13,7 @@ sealed interface UndoOffer {
 }
 
 private fun Entry.day(): LocalDate = when (this) {
+    is Entry.Binary -> date
     is Entry.Numeric -> dateTime.toLocalDate()
+    is Entry.Duration -> TODO("T7.2 - the days a Duration entry covers depend on the time zone (BHV-ENTRY-R6a)")
 }

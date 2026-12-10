@@ -20,6 +20,8 @@ fun Entry.toRow(addedOrder: Long = NOT_YET_ADDED): EntryRow = when (this) {
         date = dateTime.toLocalDate().toString(),
         time = dateTime.toLocalTime().toString()
     )
+
+    is Entry.Binary, is Entry.Duration -> TODO("T3.2 - the Room schema of the full model")
 }
 
 fun EntryRow.toDomain(): Entry = Entry.Numeric(

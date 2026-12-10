@@ -9,6 +9,7 @@ import kubisp.habittracker.domain.fake.FakeStorage
 import kubisp.habittracker.domain.fake.aHabit
 import kubisp.habittracker.domain.fake.aNumericMeasurement
 import kubisp.habittracker.domain.habit.BuiltInUnit
+import kubisp.habittracker.domain.habit.Measurement
 import kubisp.habittracker.domain.habit.NumericUnit
 import kubisp.habittracker.presentation.unit.UnitLabel
 import org.junit.Assert.assertEquals
@@ -63,6 +64,19 @@ class HabitsPresenterTest {
             HabitListRow(water.id.value, "Water", UnitLabel.BuiltIn("l"))
         )
         assertEquals(HabitsState.Shown(expected), presenter.state.value)
+    }
+
+    @Test
+    fun `Binary and Duration habits are not listed until M7 adds their rows`() = runTest {
+        val water = aHabit(name = "Water")
+        val walk = aHabit(name = "Walk", measurement = Measurement.Binary)
+        val reading = aHabit(name = "Reading", measurement = Measurement.Duration)
+        listOf(water, walk, reading).forEach { storage.saveHabit(it) }
+        val presenter = givenPresenter()
+
+        runCurrent()
+
+        assertEquals(listOf("Water"), shownNames(presenter))
     }
 
     @Test

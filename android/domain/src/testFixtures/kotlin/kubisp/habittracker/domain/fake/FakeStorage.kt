@@ -1,5 +1,6 @@
 package kubisp.habittracker.domain.fake
 
+import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
 import kotlinx.coroutines.flow.Flow
@@ -33,7 +34,7 @@ class FakeStorage :
         days: ClosedRange<LocalDate>,
         timeZone: ZoneId
     ): Flow<List<Entry>> = storedEntries
-        .map { entries -> entries.filter { it.habitId == habitId && it.overlaps(days) } }
+        .map { entries -> entries.filter { it.habitId == habitId && it.overlaps(days, timeZone) } }
         .distinctUntilChanged()
 
     override suspend fun add(entry: Entry) {
@@ -57,8 +58,17 @@ class FakeStorage :
     private fun List<Habit>.withSaved(habit: Habit): List<Habit> =
         if (any { it.id == habit.id }) map { if (it.id == habit.id) habit else it } else this + habit
 
-    // The day of a Numeric entry is its wall-clock date, in every time zone (BHV-ENTRY-R2).
-    private fun Entry.overlaps(days: ClosedRange<LocalDate>): Boolean = when (this) {
+    // The day of a Binary or a Numeric entry is its date, in every time zone (BHV-ENTRY-R2).
+    private fun Entry.overlaps(days: ClosedRange<LocalDate>, timeZone: ZoneId): Boolean = when (this) {
+        is Entry.Binary -> date in days
         is Entry.Numeric -> dateTime.toLocalDate() in days
+        is Entry.Duration -> spanOverlaps(start, start + length, days, timeZone)
+    }
+
+    // The span ends before its end instant, so an entry that ends at midnight is not on the next day.
+    private fun spanOverlaps(start: Instant, end: Instant, days: ClosedRange<LocalDate>, timeZone: ZoneId): Boolean {
+        val rangeStart = days.start.atStartOfDay(timeZone).toInstant()
+        val rangeEnd = days.endInclusive.plusDays(1).atStartOfDay(timeZone).toInstant()
+        return start < rangeEnd && end > rangeStart
     }
 }

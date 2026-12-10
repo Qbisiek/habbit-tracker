@@ -1,11 +1,14 @@
 package kubisp.habittracker.domain.fake
 
 import app.cash.turbine.test
+import java.time.Duration
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.ZoneId
+import java.time.ZonedDateTime
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
+import kubisp.habittracker.domain.habit.Measurement
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -14,6 +17,7 @@ import org.junit.Test
 class FakeStorageTest {
     private val storage = FakeStorage()
     private val warsaw = ZoneId.of("Europe/Warsaw")
+    private val london = ZoneId.of("Europe/London")
 
     @Test
     fun `habits come in the order of addition, archived ones too`() = runTest {
@@ -66,6 +70,57 @@ class FakeStorageTest {
         val entries = storage.entriesOverlapping(water.id, days(10, 11), warsaw).first()
 
         assertEquals(listOf(firstDay, lastDay), entries)
+    }
+
+    @Test
+    fun `a Binary entry is read on its date`() = runTest {
+        val walk = aHabit(measurement = Measurement.Binary)
+        storage.saveHabit(walk)
+        val before = aBinaryEntry(walk.id, date = LocalDate.of(2026, 11, 9))
+        val inRange = aBinaryEntry(walk.id, date = LocalDate.of(2026, 11, 10))
+        listOf(before, inRange).forEach { storage.add(it) }
+
+        val entries = storage.entriesOverlapping(walk.id, days(10, 11), warsaw).first()
+
+        assertEquals(listOf(inRange), entries)
+    }
+
+    @Test
+    fun `a Duration entry across midnight is read on both days of the given time zone`() = runTest {
+        val reading = aHabit(measurement = Measurement.Duration)
+        storage.saveHabit(reading)
+        val acrossMidnight = aDurationEntry(
+            reading.id,
+            start = ZonedDateTime.of(2026, 11, 10, 23, 30, 0, 0, warsaw).toInstant(),
+            length = Duration.ofMinutes(50)
+        )
+        storage.add(acrossMidnight)
+
+        val onFirstDay = storage.entriesOverlapping(reading.id, days(10, 10), warsaw).first()
+        val onSecondDay = storage.entriesOverlapping(reading.id, days(11, 11), warsaw).first()
+        val onDayBefore = storage.entriesOverlapping(reading.id, days(9, 9), warsaw).first()
+        val onSecondDayInLondon = storage.entriesOverlapping(reading.id, days(11, 11), london).first()
+
+        assertEquals(listOf(acrossMidnight), onFirstDay)
+        assertEquals(listOf(acrossMidnight), onSecondDay)
+        assertEquals(emptyList<Any>(), onDayBefore)
+        assertEquals(emptyList<Any>(), onSecondDayInLondon)
+    }
+
+    @Test
+    fun `a Duration entry that ends at midnight is not read on the next day`() = runTest {
+        val reading = aHabit(measurement = Measurement.Duration)
+        storage.saveHabit(reading)
+        val endsAtMidnight = aDurationEntry(
+            reading.id,
+            start = ZonedDateTime.of(2026, 11, 10, 23, 0, 0, 0, warsaw).toInstant(),
+            length = Duration.ofHours(1)
+        )
+        storage.add(endsAtMidnight)
+
+        val entries = storage.entriesOverlapping(reading.id, days(11, 11), warsaw).first()
+
+        assertEquals(emptyList<Any>(), entries)
     }
 
     @Test

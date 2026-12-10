@@ -110,7 +110,7 @@ and see a rejected invalid file leave the data unchanged.
 
 | ID   | Task | Status | Effort | Depends on | Covers |
 |------|------|--------|--------|------------|--------|
-| T3.1 | Domain: full data model (all measurement types as a sealed hierarchy, goals as data, running timers, UUIDs and the order of addition) | in progress | L | T2.4 | REQ-M1 |
+| T3.1 | Domain: full data model (all measurement types as a sealed hierarchy, goals as data, running timers, UUIDs and the order of addition) | done | L | T2.4 | REQ-M1 |
 | T3.2 | Persistence: Room schema of the full model; Data operations: export snapshot, *Replace all*, *Add to existing* | todo | L | T2.7, T3.1 | REQ-S1, BHV-IMPORT-R3 |
 | T3.3 | Platform services: Backup file adapter (file-model classes with kotlinx.serialization, two-step read with a streaming header, a write that reports success only for the whole file) | todo | L | T3.1 | REQ-S1, BHV-EXPORT-3, BHV-IMPORT-9, BHV-IMPORT-9a, BHV-IMPORT-9b |
 | T3.4 | Domain: format rules (version check, BHV-IMPORT-R4 without goal validity, unique identities, the import summary) | todo | M | T3.1 | REQ-S1, BHV-IMPORT-R1, BHV-IMPORT-R4, BHV-IMPORT-1, BHV-IMPORT-2a, BHV-IMPORT-3a, BHV-IMPORT-3b, BHV-IMPORT-4a, BHV-IMPORT-4b, BHV-IMPORT-7, BHV-IMPORT-13, BHV-IMPORT-15, BHV-IMPORT-16, BHV-IMPORT-18 |

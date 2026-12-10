@@ -22,12 +22,11 @@ class HabitsPresenter(habits: Habits, languageTag: String, scope: CoroutineScope
 }
 
 private fun listRowsOf(habits: List<Habit>, languageTag: String): List<HabitListRow> =
-    habitsOnHabitsScreen(habits, languageTag).map { it.toListRow() }
+    habitsOnHabitsScreen(habits, languageTag).mapNotNull { it.toListRow() }
 
-private fun Habit.toListRow(): HabitListRow = HabitListRow(
-    id = id.value,
-    name = name,
-    unit = when (val measurement = measurement) {
-        is Measurement.Numeric -> measurement.unit.toUnitLabel()
-    }
-)
+private fun Habit.toListRow(): HabitListRow? = when (val measurement = measurement) {
+    // TODO(T7.6): rows of Binary and Duration habits.
+    Measurement.Binary, Measurement.Duration -> null
+
+    is Measurement.Numeric -> HabitListRow(id = id.value, name = name, unit = measurement.unit.toUnitLabel())
+}
