@@ -166,13 +166,10 @@ release (M9).
 
 ## Open
 
-Questions for the user from the M3 loop (to answer at the end of the loop):
-- T3.1 review R1-7: write the half-open midnight boundary into `docs/DESIGN.md`
-  (section 3 Entries port or the G8 note in section 8)? A Duration entry ending at
-  00:00 is not part of the next day; FakeStorage and the Room query of T3.2 already
-  follow it (tested).
-- T3.9 review R1-1: rename `NumericEntryFormPresenter.edit` (and maybe its `update`)
-  like `HabitFormPresenter.edit` -> `updateInput`, in a small follow-up task?
+No open questions. Answered by the user 2026-12-21: T3.1 R1-7 - the half-open
+midnight boundary is written into the G8 note of `docs/DESIGN.md` section 8; T3.9 R1-1
+- new task T3.10 (rename `NumericEntryFormPresenter.edit` -> `updateInput`, `update`
+-> `replaceInput`) in `docs/PLAN.md`.
 
 ## Deferred (consciously, by the user)
 

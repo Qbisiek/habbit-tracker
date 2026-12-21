@@ -913,7 +913,10 @@ belong to the plan.
   Data operations, the order of addition.
   - **G8 (Entries port):** an entry from 23:30 on 10 Nov to 00:20 on 11 Nov; the port
     reads the range 11 Nov - 11 Nov in Europe/Warsaw. The entry is returned (its span
-    overlaps the range), so the 20 minutes fall on 11 Nov.
+    overlaps the range), so the 20 minutes fall on 11 Nov. The span is half-open: an
+    entry from 23:30 on 10 Nov to 00:00 on 11 Nov is not returned for 11 Nov (0 s on
+    that day, BHV-ENTRY-R2). Persistence, the fake storage of the tests and the split
+    per day in Domain use the same boundary.
 - **Export / import:** a round-trip test (export, import, same data; BHV-EXPORT-1),
   including an entry after today and an ended goal for N periods; sample files from
   older format versions (BHV-EXPORT-2); a rejected invalid file leaves data unchanged

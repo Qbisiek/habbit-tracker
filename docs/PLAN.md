@@ -119,6 +119,7 @@ and see a rejected invalid file leave the data unchanged.
 | T3.7 | Tests: round trip, sample files of format version 1 kept as fixtures, a file cut off after its header, a photo | todo | M | T3.4, T3.5 | REQ-SC1, BHV-EXPORT-1, BHV-EXPORT-2 |
 | T3.8 | Test data: a sample backup file for manual tests, extended in later milestones | todo | S | T3.6 | - |
 | T3.9 | Refactor: rename the composition root `AppDependencies` to `AppContainer` and `HabitFormPresenter.edit` to `updateInput` | done | S | - | - |
+| T3.10 | Refactor: rename `NumericEntryFormPresenter.edit` to `updateInput` and its `update` to `replaceInput` | todo | S | - | - |
 
 **T3.2:** tests the Duration part of G8 (an entry across midnight, `docs/DESIGN.md`
 section 8). **T3.4:** the goal validity part of BHV-IMPORT-R4 is added in M5 with the goal rules
@@ -128,7 +129,10 @@ receiver (`docs/DESIGN.md` section 7) are added in M8 (user, 2026-11-24). **T3.9
 a review of the M2 code by the user (2026-12-10): `AppDependencies` reads like the
 library dependencies of Gradle (`AppContainer` is the name of the Android guide to manual
 dependency injection), `edit` does not say what it changes; names only, no behavior
-change; update the KDoc and comments that name them.
+change; update the KDoc and comments that name them. **T3.10:** from the review of
+T3.9 (R1-1, user decision 2026-12-21): the two form presenters use one name for the
+same operation; `update` is renamed too, so it does not sit next to `updateInput`
+with an unclear difference; names only, no behavior change.
 
 ## M4 - Breadth for the first habit
 **Goal:** Habit management (edit, archive, restore, delete, order), the Statistics
