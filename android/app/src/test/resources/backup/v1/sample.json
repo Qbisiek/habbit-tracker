@@ -1,0 +1,268 @@
+{
+  "app": "kubisp.habittracker.backup",
+  "formatVersion": 1,
+  "exportedAt": "2026-11-11T20:00:00Z",
+  "habits": [
+    {
+      "id": "11111111-0000-4000-8000-000000000001",
+      "name": "Water",
+      "direction": "build",
+      "measurement": {
+        "type": "numeric",
+        "unit": {
+          "type": "builtIn",
+          "id": "l"
+        },
+        "plusStepSetByUser": "0.500"
+      },
+      "createdAt": "2026-10-01T07:30:15",
+      "archivedOn": null
+    },
+    {
+      "id": "11111111-0000-4000-8000-000000000002",
+      "name": "Czytanie książek",
+      "direction": "build",
+      "measurement": {
+        "type": "numeric",
+        "unit": {
+          "type": "custom",
+          "label": "stron"
+        },
+        "plusStepSetByUser": null
+      },
+      "createdAt": "2026-10-05T20:00",
+      "archivedOn": null
+    },
+    {
+      "id": "11111111-0000-4000-8000-000000000003",
+      "name": "Walk",
+      "direction": "build",
+      "measurement": {
+        "type": "duration"
+      },
+      "createdAt": "2026-10-01T08:00",
+      "archivedOn": null
+    },
+    {
+      "id": "11111111-0000-4000-8000-000000000004",
+      "name": "No smoking",
+      "direction": "quit",
+      "measurement": {
+        "type": "binary"
+      },
+      "createdAt": "2026-10-10T09:00",
+      "archivedOn": null
+    },
+    {
+      "id": "11111111-0000-4000-8000-000000000005",
+      "name": "Guitar",
+      "direction": "build",
+      "measurement": {
+        "type": "duration"
+      },
+      "createdAt": "2026-09-01T18:00",
+      "archivedOn": "2026-11-09"
+    },
+    {
+      "id": "11111111-0000-4000-8000-000000000006",
+      "name": "Steps",
+      "direction": "build",
+      "measurement": {
+        "type": "numeric",
+        "unit": {
+          "type": "builtIn",
+          "id": "steps"
+        },
+        "plusStepSetByUser": null
+      },
+      "createdAt": "2026-10-15T06:45",
+      "archivedOn": null
+    }
+  ],
+  "goals": [
+    {
+      "id": "22222222-0000-4000-8000-000000000001",
+      "habitId": "11111111-0000-4000-8000-000000000001",
+      "target": {
+        "type": "numeric",
+        "value": "2.000"
+      },
+      "periodLength": "day",
+      "firstDay": "2026-10-01",
+      "mode": {
+        "type": "repeat"
+      },
+      "archiving": {
+        "day": "2026-10-31",
+        "isWithHabit": false
+      },
+      "createdOn": "2026-10-01"
+    },
+    {
+      "id": "22222222-0000-4000-8000-000000000002",
+      "habitId": "11111111-0000-4000-8000-000000000001",
+      "target": {
+        "type": "numeric",
+        "value": "2.500"
+      },
+      "periodLength": "day",
+      "firstDay": "2026-11-01",
+      "mode": {
+        "type": "repeat"
+      },
+      "archiving": null,
+      "createdOn": "2026-11-01"
+    },
+    {
+      "id": "22222222-0000-4000-8000-000000000003",
+      "habitId": "11111111-0000-4000-8000-000000000002",
+      "target": {
+        "type": "numeric",
+        "value": "50.000"
+      },
+      "periodLength": "week",
+      "firstDay": "2026-10-12",
+      "mode": {
+        "type": "forPeriods",
+        "count": 2
+      },
+      "archiving": null,
+      "createdOn": "2026-10-12"
+    },
+    {
+      "id": "22222222-0000-4000-8000-000000000004",
+      "habitId": "11111111-0000-4000-8000-000000000002",
+      "target": {
+        "type": "numeric",
+        "value": "200.000"
+      },
+      "periodLength": "month",
+      "firstDay": "2026-11-01",
+      "mode": {
+        "type": "forPeriods",
+        "count": 3
+      },
+      "archiving": null,
+      "createdOn": "2026-10-30"
+    },
+    {
+      "id": "22222222-0000-4000-8000-000000000005",
+      "habitId": "11111111-0000-4000-8000-000000000003",
+      "target": {
+        "type": "duration",
+        "lengthSeconds": 18000
+      },
+      "periodLength": "month",
+      "firstDay": "2026-10-01",
+      "mode": {
+        "type": "repeat"
+      },
+      "archiving": null,
+      "createdOn": "2026-10-01"
+    },
+    {
+      "id": "22222222-0000-4000-8000-000000000006",
+      "habitId": "11111111-0000-4000-8000-000000000004",
+      "target": {
+        "type": "binary",
+        "days": 3
+      },
+      "periodLength": "week",
+      "firstDay": "2026-11-02",
+      "mode": {
+        "type": "repeat"
+      },
+      "archiving": null,
+      "createdOn": "2026-11-02"
+    },
+    {
+      "id": "22222222-0000-4000-8000-000000000007",
+      "habitId": "11111111-0000-4000-8000-000000000005",
+      "target": {
+        "type": "duration",
+        "lengthSeconds": 5400
+      },
+      "periodLength": "quarter",
+      "firstDay": "2026-10-01",
+      "mode": {
+        "type": "repeat"
+      },
+      "archiving": {
+        "day": "2026-11-09",
+        "isWithHabit": true
+      },
+      "createdOn": "2026-09-01"
+    },
+    {
+      "id": "22222222-0000-4000-8000-000000000008",
+      "habitId": "11111111-0000-4000-8000-000000000006",
+      "target": {
+        "type": "numeric",
+        "value": "3000000.000"
+      },
+      "periodLength": "year",
+      "firstDay": "2026-01-01",
+      "mode": {
+        "type": "repeat"
+      },
+      "archiving": null,
+      "createdOn": "2026-10-15"
+    }
+  ],
+  "entries": [
+    {
+      "type": "numeric",
+      "id": "33333333-0000-4000-8000-000000000001",
+      "habitId": "11111111-0000-4000-8000-000000000001",
+      "value": "0.250",
+      "dateTime": "2026-11-10T08:05"
+    },
+    {
+      "type": "numeric",
+      "id": "33333333-0000-4000-8000-000000000002",
+      "habitId": "11111111-0000-4000-8000-000000000002",
+      "value": "12.000",
+      "dateTime": "2026-11-10T21:30"
+    },
+    {
+      "type": "duration",
+      "id": "33333333-0000-4000-8000-000000000003",
+      "habitId": "11111111-0000-4000-8000-000000000003",
+      "start": "2026-11-09T22:40:00Z",
+      "lengthSeconds": 3000
+    },
+    {
+      "type": "binary",
+      "id": "33333333-0000-4000-8000-000000000004",
+      "habitId": "11111111-0000-4000-8000-000000000004",
+      "date": "2026-11-10"
+    },
+    {
+      "type": "duration",
+      "id": "33333333-0000-4000-8000-000000000005",
+      "habitId": "11111111-0000-4000-8000-000000000005",
+      "start": "2026-11-08T17:00:00Z",
+      "lengthSeconds": 1800
+    },
+    {
+      "type": "numeric",
+      "id": "33333333-0000-4000-8000-000000000006",
+      "habitId": "11111111-0000-4000-8000-000000000001",
+      "value": "1.500",
+      "dateTime": "2026-11-13T09:00"
+    },
+    {
+      "type": "numeric",
+      "id": "33333333-0000-4000-8000-000000000007",
+      "habitId": "11111111-0000-4000-8000-000000000006",
+      "value": "8250.000",
+      "dateTime": "2026-11-11T20:15"
+    }
+  ],
+  "runningTimers": [
+    {
+      "habitId": "11111111-0000-4000-8000-000000000003",
+      "start": "2026-11-11T19:45:12.345678901Z"
+    }
+  ]
+}
