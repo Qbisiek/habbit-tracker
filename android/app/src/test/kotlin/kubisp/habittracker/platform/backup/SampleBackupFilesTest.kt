@@ -25,7 +25,7 @@ class SampleBackupFilesTest {
     @Test
     fun `BHV-EXPORT-2 the sample file of format version 1 is imported with the data as in the file`() = runTest {
         val app = BackupTestApp(this)
-        app.files[file] = resource(sampleFileOf(formatVersion = 1))
+        app.files[file] = testResource(sampleFileOf(formatVersion = 1))
 
         val result = app.importReplacingAll(file)
 
@@ -41,7 +41,7 @@ class SampleBackupFilesTest {
         app.backup.export(file)
 
         assertEquals(
-            jsonOf(resource(sampleFileOf(CURRENT_FORMAT_VERSION))),
+            jsonOf(testResource(sampleFileOf(CURRENT_FORMAT_VERSION))),
             jsonOf(checkNotNull(app.files[file]))
         )
     }
@@ -51,7 +51,7 @@ class SampleBackupFilesTest {
         runTest {
             val app = BackupTestApp(this)
             app.givenStoredData(existingData)
-            val text = resource(sampleFileOf(formatVersion = 1)).decodeToString()
+            val text = testResource(sampleFileOf(formatVersion = 1)).decodeToString()
             app.files[file] = text.substring(0, endOfHeader(text)).encodeToByteArray()
 
             val result = app.backup.readImportFile(file)
@@ -64,7 +64,7 @@ class SampleBackupFilesTest {
     fun `BHV-IMPORT-9a the sample file cut off at the end of any line of its content is rejected as damaged`() =
         runTest {
             val app = BackupTestApp(this)
-            val text = resource(sampleFileOf(formatVersion = 1)).decodeToString()
+            val text = testResource(sampleFileOf(formatVersion = 1)).decodeToString()
             val content = endOfHeader(text) until text.lastIndexOf('}')
             val cuts = content.filter { text[it] == '\n' }
 
@@ -80,7 +80,7 @@ class SampleBackupFilesTest {
     fun `BHV-IMPORT-9b a photo is rejected as not a backup of this app and the data are unchanged`() = runTest {
         val app = BackupTestApp(this)
         app.givenStoredData(existingData)
-        app.files[file] = resource("/backup/photo.jpg")
+        app.files[file] = testResource("/backup/photo.jpg")
 
         val result = app.backup.readImportFile(file)
 
@@ -93,9 +93,6 @@ class SampleBackupFilesTest {
     }
 
     private fun sampleFileOf(formatVersion: Int) = "/backup/v$formatVersion/sample.json"
-
-    private fun resource(path: String): ByteArray =
-        checkNotNull(javaClass.getResourceAsStream(path)) { "No test resource $path" }.use { it.readBytes() }
 
     // Whitespace between the fields is not part of the format: the sample is indented to be readable.
     private fun jsonOf(bytes: ByteArray) = Json.parseToJsonElement(bytes.decodeToString())

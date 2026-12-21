@@ -1,0 +1,25 @@
+{
+  "app": "kubisp.habittracker.backup",
+  "formatVersion": 99,
+  "exportedAt": "2026-12-20T19:30:00Z",
+  "habits": [
+    {
+      "id": "cccccccc-0000-4000-8000-000000000002",
+      "name": "Newer file: Tea",
+      "direction": "build",
+      "measurement": {
+        "type": "numeric",
+        "unit": {
+          "type": "builtIn",
+          "id": "glasses"
+        },
+        "plusStepSetByUser": null
+      },
+      "createdAt": "2026-12-01T08:00",
+      "archivedOn": null
+    }
+  ],
+  "goals": [],
+  "entries": [],
+  "runningTimers": []
+}

@@ -1,0 +1,40 @@
+{
+  "app": "kubisp.habittracker.backup",
+  "formatVersion": 1,
+  "exportedAt": "2026-12-20T19:30:00Z",
+  "habits": [
+    {
+      "id": "cccccccc-0000-4000-8000-000000000001",
+      "name": "Invalid file: Tea",
+      "direction": "build",
+      "measurement": {
+        "type": "numeric",
+        "unit": {
+          "type": "builtIn",
+          "id": "glasses"
+        },
+        "plusStepSetByUser": null
+      },
+      "createdAt": "2026-12-01T08:00",
+      "archivedOn": null
+    }
+  ],
+  "goals": [],
+  "entries": [
+    {
+      "type": "numeric",
+      "id": "dddddddd-0000-4000-8000-000000000001",
+      "habitId": "cccccccc-0000-4000-8000-000000000001",
+      "value": "1.000",
+      "dateTime": "2026-12-19T09:15"
+    },
+    {
+      "type": "numeric",
+      "id": "dddddddd-0000-4000-8000-000000000002",
+      "habitId": "cccccccc-0000-4000-8000-000000000001",
+      "value": "0.000",
+      "dateTime": "2026-12-20T16:40"
+    }
+  ],
+  "runningTimers": []
+}

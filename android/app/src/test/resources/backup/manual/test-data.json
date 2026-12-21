@@ -1,0 +1,1627 @@
+{
+  "app": "kubisp.habittracker.backup",
+  "formatVersion": 1,
+  "exportedAt": "2026-12-20T19:30:00Z",
+  "habits": [
+    {
+      "id": "aaaaaaaa-0000-4000-8000-000000000001",
+      "name": "Water",
+      "direction": "build",
+      "measurement": {
+        "type": "numeric",
+        "unit": {
+          "type": "builtIn",
+          "id": "l"
+        },
+        "plusStepSetByUser": null
+      },
+      "createdAt": "2026-11-16T07:42:10",
+      "archivedOn": null
+    },
+    {
+      "id": "aaaaaaaa-0000-4000-8000-000000000002",
+      "name": "Steps",
+      "direction": "build",
+      "measurement": {
+        "type": "numeric",
+        "unit": {
+          "type": "builtIn",
+          "id": "steps"
+        },
+        "plusStepSetByUser": null
+      },
+      "createdAt": "2026-11-16T21:05",
+      "archivedOn": null
+    },
+    {
+      "id": "aaaaaaaa-0000-4000-8000-000000000003",
+      "name": "Fruit",
+      "direction": "build",
+      "measurement": {
+        "type": "numeric",
+        "unit": {
+          "type": "custom",
+          "label": "portions"
+        },
+        "plusStepSetByUser": null
+      },
+      "createdAt": "2026-11-16T08:01",
+      "archivedOn": null
+    },
+    {
+      "id": "aaaaaaaa-0000-4000-8000-000000000004",
+      "name": "Reading",
+      "direction": "build",
+      "measurement": {
+        "type": "numeric",
+        "unit": {
+          "type": "builtIn",
+          "id": "pages"
+        },
+        "plusStepSetByUser": "10.000"
+      },
+      "createdAt": "2026-11-20T22:15",
+      "archivedOn": null
+    },
+    {
+      "id": "aaaaaaaa-0000-4000-8000-000000000005",
+      "name": "Running",
+      "direction": "build",
+      "measurement": {
+        "type": "numeric",
+        "unit": {
+          "type": "builtIn",
+          "id": "km"
+        },
+        "plusStepSetByUser": "0.500"
+      },
+      "createdAt": "2026-11-30T18:00",
+      "archivedOn": null
+    },
+    {
+      "id": "aaaaaaaa-0000-4000-8000-000000000006",
+      "name": "Push-ups",
+      "direction": "build",
+      "measurement": {
+        "type": "numeric",
+        "unit": {
+          "type": "builtIn",
+          "id": "repetitions"
+        },
+        "plusStepSetByUser": "10.000"
+      },
+      "createdAt": "2026-12-18T07:20",
+      "archivedOn": null
+    }
+  ],
+  "goals": [],
+  "entries": [
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000001",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.250",
+      "dateTime": "2026-11-17T08:23"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000002",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.500",
+      "dateTime": "2026-11-17T11:45"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000003",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.330",
+      "dateTime": "2026-11-17T12:02"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000004",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000003",
+      "value": "1.000",
+      "dateTime": "2026-11-17T16:06"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000005",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.250",
+      "dateTime": "2026-11-17T16:22"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000006",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.500",
+      "dateTime": "2026-11-17T16:46"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000007",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000002",
+      "value": "11780.000",
+      "dateTime": "2026-11-17T21:01"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000008",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000003",
+      "value": "1.000",
+      "dateTime": "2026-11-18T07:14"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000009",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.250",
+      "dateTime": "2026-11-18T07:24"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000010",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000003",
+      "value": "1.000",
+      "dateTime": "2026-11-18T11:55"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000011",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.250",
+      "dateTime": "2026-11-18T13:33"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000012",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.250",
+      "dateTime": "2026-11-18T15:31"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000013",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.500",
+      "dateTime": "2026-11-18T18:34"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000014",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000002",
+      "value": "6030.000",
+      "dateTime": "2026-11-18T21:02"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000015",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.250",
+      "dateTime": "2026-11-18T21:39"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000016",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.500",
+      "dateTime": "2026-11-19T08:47"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000017",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.250",
+      "dateTime": "2026-11-19T14:06"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000018",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000003",
+      "value": "1.000",
+      "dateTime": "2026-11-19T14:24"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000019",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000003",
+      "value": "1.000",
+      "dateTime": "2026-11-20T08:23"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000020",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.250",
+      "dateTime": "2026-11-20T08:49"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000021",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.500",
+      "dateTime": "2026-11-20T09:27"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000022",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.330",
+      "dateTime": "2026-11-20T11:43"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000023",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.250",
+      "dateTime": "2026-11-20T12:29"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000024",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.330",
+      "dateTime": "2026-11-20T14:18"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000025",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000002",
+      "value": "3650.000",
+      "dateTime": "2026-11-20T21:10"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000026",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000003",
+      "value": "1.000",
+      "dateTime": "2026-11-21T07:42"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000027",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000003",
+      "value": "1.000",
+      "dateTime": "2026-11-21T07:52"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000028",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.500",
+      "dateTime": "2026-11-21T08:15"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000029",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.250",
+      "dateTime": "2026-11-21T09:54"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000030",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.250",
+      "dateTime": "2026-11-21T11:47"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000031",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000003",
+      "value": "1.000",
+      "dateTime": "2026-11-21T16:55"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000032",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000002",
+      "value": "9840.000",
+      "dateTime": "2026-11-21T21:15"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000033",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000004",
+      "value": "32.000",
+      "dateTime": "2026-11-21T22:42"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000034",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000003",
+      "value": "1.000",
+      "dateTime": "2026-11-22T07:37"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000035",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000003",
+      "value": "1.000",
+      "dateTime": "2026-11-22T08:58"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000036",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.500",
+      "dateTime": "2026-11-22T20:04"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000037",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.500",
+      "dateTime": "2026-11-22T20:57"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000038",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000002",
+      "value": "6740.000",
+      "dateTime": "2026-11-22T21:28"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000039",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.250",
+      "dateTime": "2026-11-22T21:47"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000040",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000004",
+      "value": "17.000",
+      "dateTime": "2026-11-22T23:38"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000041",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000004",
+      "value": "31.000",
+      "dateTime": "2026-11-23T07:46"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000042",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.250",
+      "dateTime": "2026-11-23T13:09"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000043",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000002",
+      "value": "8340.000",
+      "dateTime": "2026-11-23T21:06"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000044",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.330",
+      "dateTime": "2026-11-23T21:42"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000045",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000002",
+      "value": "8520.000",
+      "dateTime": "2026-11-24T21:48"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000046",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000004",
+      "value": "16.000",
+      "dateTime": "2026-11-24T23:55"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000047",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000003",
+      "value": "1.000",
+      "dateTime": "2026-11-25T07:48"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000048",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.250",
+      "dateTime": "2026-11-25T13:08"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000049",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000003",
+      "value": "1.000",
+      "dateTime": "2026-11-25T14:29"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000050",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.330",
+      "dateTime": "2026-11-25T19:00"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000051",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000002",
+      "value": "5860.000",
+      "dateTime": "2026-11-25T21:42"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000052",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.250",
+      "dateTime": "2026-11-26T07:21"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000053",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.500",
+      "dateTime": "2026-11-26T17:46"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000054",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.330",
+      "dateTime": "2026-11-26T18:34"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000055",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.250",
+      "dateTime": "2026-11-26T19:05"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000056",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000002",
+      "value": "9300.000",
+      "dateTime": "2026-11-26T21:39"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000057",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.330",
+      "dateTime": "2026-11-27T09:01"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000058",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.500",
+      "dateTime": "2026-11-27T11:08"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000059",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000003",
+      "value": "1.000",
+      "dateTime": "2026-11-27T14:23"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000060",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.500",
+      "dateTime": "2026-11-27T18:15"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000061",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000002",
+      "value": "10760.000",
+      "dateTime": "2026-11-27T21:05"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000062",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000004",
+      "value": "37.000",
+      "dateTime": "2026-11-27T23:55"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000063",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000004",
+      "value": "11.000",
+      "dateTime": "2026-11-28T07:55"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000064",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000003",
+      "value": "1.000",
+      "dateTime": "2026-11-28T14:11"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000065",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000003",
+      "value": "1.000",
+      "dateTime": "2026-11-28T14:58"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000066",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.250",
+      "dateTime": "2026-11-28T15:44"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000067",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000003",
+      "value": "1.000",
+      "dateTime": "2026-11-28T16:08"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000068",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.330",
+      "dateTime": "2026-11-28T16:24"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000069",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000002",
+      "value": "8740.000",
+      "dateTime": "2026-11-28T21:14"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000070",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.330",
+      "dateTime": "2026-11-29T11:26"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000071",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.330",
+      "dateTime": "2026-11-29T14:20"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000072",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000003",
+      "value": "1.000",
+      "dateTime": "2026-11-29T16:25"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000073",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000003",
+      "value": "1.000",
+      "dateTime": "2026-11-29T16:33"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000074",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000003",
+      "value": "1.000",
+      "dateTime": "2026-11-29T16:34"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000075",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000002",
+      "value": "7690.000",
+      "dateTime": "2026-11-29T21:32"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000076",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000003",
+      "value": "1.000",
+      "dateTime": "2026-11-30T07:23"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000077",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.250",
+      "dateTime": "2026-11-30T07:42"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000078",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000004",
+      "value": "18.000",
+      "dateTime": "2026-11-30T07:49"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000079",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.500",
+      "dateTime": "2026-11-30T08:11"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000080",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.250",
+      "dateTime": "2026-11-30T10:39"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000081",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000003",
+      "value": "1.000",
+      "dateTime": "2026-11-30T14:11"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000082",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.500",
+      "dateTime": "2026-11-30T16:17"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000083",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000003",
+      "value": "1.000",
+      "dateTime": "2026-11-30T16:23"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000084",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.250",
+      "dateTime": "2026-11-30T16:45"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000085",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000005",
+      "value": "5.800",
+      "dateTime": "2026-12-01T06:51"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000086",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000003",
+      "value": "1.000",
+      "dateTime": "2026-12-01T07:24"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000087",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.500",
+      "dateTime": "2026-12-01T07:27"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000088",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000003",
+      "value": "1.000",
+      "dateTime": "2026-12-01T07:27"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000089",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.330",
+      "dateTime": "2026-12-01T07:32"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000090",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000004",
+      "value": "39.000",
+      "dateTime": "2026-12-01T07:58"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000091",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000003",
+      "value": "1.000",
+      "dateTime": "2026-12-01T08:29"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000092",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000002",
+      "value": "9190.000",
+      "dateTime": "2026-12-01T21:21"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000093",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.250",
+      "dateTime": "2026-12-02T10:37"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000094",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.500",
+      "dateTime": "2026-12-02T11:06"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000095",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000003",
+      "value": "1.000",
+      "dateTime": "2026-12-02T11:35"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000096",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000003",
+      "value": "1.000",
+      "dateTime": "2026-12-02T14:25"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000097",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.250",
+      "dateTime": "2026-12-02T20:35"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000098",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000002",
+      "value": "6160.000",
+      "dateTime": "2026-12-02T21:28"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000099",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000005",
+      "value": "7.450",
+      "dateTime": "2026-12-03T06:55"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000100",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.250",
+      "dateTime": "2026-12-03T07:58"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000101",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.330",
+      "dateTime": "2026-12-03T12:16"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000102",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.250",
+      "dateTime": "2026-12-03T17:57"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000103",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.500",
+      "dateTime": "2026-12-03T20:49"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000104",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000002",
+      "value": "4520.000",
+      "dateTime": "2026-12-03T21:08"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000105",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000004",
+      "value": "44.000",
+      "dateTime": "2026-12-03T22:12"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000106",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000003",
+      "value": "1.000",
+      "dateTime": "2026-12-04T07:07"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000107",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.330",
+      "dateTime": "2026-12-04T08:26"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000108",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.330",
+      "dateTime": "2026-12-04T10:11"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000109",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000003",
+      "value": "1.000",
+      "dateTime": "2026-12-04T14:10"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000110",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.330",
+      "dateTime": "2026-12-04T14:43"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000111",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.500",
+      "dateTime": "2026-12-04T15:54"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000112",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000002",
+      "value": "7810.000",
+      "dateTime": "2026-12-04T21:45"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000113",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000004",
+      "value": "35.000",
+      "dateTime": "2026-12-04T23:23"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000114",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000005",
+      "value": "3.200",
+      "dateTime": "2026-12-05T06:59"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000115",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.500",
+      "dateTime": "2026-12-05T11:17"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000116",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.250",
+      "dateTime": "2026-12-05T13:45"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000117",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.500",
+      "dateTime": "2026-12-05T20:31"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000118",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.250",
+      "dateTime": "2026-12-05T21:04"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000119",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.500",
+      "dateTime": "2026-12-05T21:17"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000120",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000002",
+      "value": "7240.000",
+      "dateTime": "2026-12-05T21:23"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000121",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000004",
+      "value": "10.000",
+      "dateTime": "2026-12-05T23:25"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000122",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.250",
+      "dateTime": "2026-12-06T07:00"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000123",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000003",
+      "value": "1.000",
+      "dateTime": "2026-12-06T08:24"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000124",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.250",
+      "dateTime": "2026-12-06T09:31"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000125",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000003",
+      "value": "1.000",
+      "dateTime": "2026-12-06T11:53"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000126",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000003",
+      "value": "1.000",
+      "dateTime": "2026-12-06T11:55"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000127",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.250",
+      "dateTime": "2026-12-06T15:21"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000128",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.500",
+      "dateTime": "2026-12-06T19:45"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000129",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000003",
+      "value": "1.000",
+      "dateTime": "2026-12-07T14:40"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000130",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000002",
+      "value": "6540.000",
+      "dateTime": "2026-12-07T21:42"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000131",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000004",
+      "value": "32.000",
+      "dateTime": "2026-12-08T07:55"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000132",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000003",
+      "value": "1.000",
+      "dateTime": "2026-12-08T11:59"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000133",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000003",
+      "value": "1.000",
+      "dateTime": "2026-12-08T14:50"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000134",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000005",
+      "value": "6.450",
+      "dateTime": "2026-12-08T18:00"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000135",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.250",
+      "dateTime": "2026-12-08T19:57"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000136",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000002",
+      "value": "10900.000",
+      "dateTime": "2026-12-08T21:34"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000137",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.330",
+      "dateTime": "2026-12-08T21:57"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000138",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.330",
+      "dateTime": "2026-12-09T07:11"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000139",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.250",
+      "dateTime": "2026-12-09T09:23"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000140",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000003",
+      "value": "1.000",
+      "dateTime": "2026-12-09T14:15"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000141",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.330",
+      "dateTime": "2026-12-09T16:13"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000142",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000003",
+      "value": "1.000",
+      "dateTime": "2026-12-09T16:32"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000143",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000002",
+      "value": "7660.000",
+      "dateTime": "2026-12-09T21:38"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000144",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000004",
+      "value": "16.000",
+      "dateTime": "2026-12-09T23:23"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000145",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000005",
+      "value": "5.350",
+      "dateTime": "2026-12-10T06:35"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000146",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.330",
+      "dateTime": "2026-12-10T07:40"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000147",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000003",
+      "value": "1.000",
+      "dateTime": "2026-12-10T08:59"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000148",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000003",
+      "value": "1.000",
+      "dateTime": "2026-12-10T11:52"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000149",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000003",
+      "value": "1.000",
+      "dateTime": "2026-12-10T16:02"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000150",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.330",
+      "dateTime": "2026-12-10T18:32"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000151",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.500",
+      "dateTime": "2026-12-10T19:54"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000152",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000003",
+      "value": "1.000",
+      "dateTime": "2026-12-11T16:49"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000153",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000002",
+      "value": "11030.000",
+      "dateTime": "2026-12-11T21:49"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000154",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000005",
+      "value": "5.150",
+      "dateTime": "2026-12-12T06:28"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000155",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.250",
+      "dateTime": "2026-12-12T07:17"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000156",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.330",
+      "dateTime": "2026-12-12T07:53"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000157",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000003",
+      "value": "1.000",
+      "dateTime": "2026-12-12T11:10"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000158",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.250",
+      "dateTime": "2026-12-12T11:16"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000159",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.250",
+      "dateTime": "2026-12-12T16:41"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000160",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000002",
+      "value": "3520.000",
+      "dateTime": "2026-12-12T21:42"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000161",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.250",
+      "dateTime": "2026-12-13T08:48"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000162",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.250",
+      "dateTime": "2026-12-13T12:49"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000163",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000003",
+      "value": "1.000",
+      "dateTime": "2026-12-13T14:35"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000164",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000002",
+      "value": "8390.000",
+      "dateTime": "2026-12-13T21:04"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000165",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000004",
+      "value": "19.000",
+      "dateTime": "2026-12-13T22:46"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000166",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000004",
+      "value": "13.000",
+      "dateTime": "2026-12-14T07:12"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000167",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.330",
+      "dateTime": "2026-12-14T08:49"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000168",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.330",
+      "dateTime": "2026-12-14T09:39"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000169",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.500",
+      "dateTime": "2026-12-14T10:12"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000170",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.250",
+      "dateTime": "2026-12-14T13:37"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000171",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000003",
+      "value": "1.000",
+      "dateTime": "2026-12-14T16:05"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000172",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.250",
+      "dateTime": "2026-12-14T16:18"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000173",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000002",
+      "value": "6900.000",
+      "dateTime": "2026-12-14T21:10"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000174",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000004",
+      "value": "11.000",
+      "dateTime": "2026-12-15T07:25"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000175",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.250",
+      "dateTime": "2026-12-15T08:54"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000176",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000003",
+      "value": "1.000",
+      "dateTime": "2026-12-15T11:33"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000177",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.500",
+      "dateTime": "2026-12-15T12:24"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000178",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000003",
+      "value": "1.000",
+      "dateTime": "2026-12-15T14:30"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000179",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000005",
+      "value": "5.450",
+      "dateTime": "2026-12-15T18:24"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000180",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000002",
+      "value": "8770.000",
+      "dateTime": "2026-12-15T21:37"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000181",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000003",
+      "value": "1.000",
+      "dateTime": "2026-12-16T08:16"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000182",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000003",
+      "value": "1.000",
+      "dateTime": "2026-12-16T08:31"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000183",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000003",
+      "value": "1.000",
+      "dateTime": "2026-12-16T11:41"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000184",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.500",
+      "dateTime": "2026-12-16T11:58"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000185",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.250",
+      "dateTime": "2026-12-16T12:51"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000186",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.250",
+      "dateTime": "2026-12-16T17:18"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000187",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000002",
+      "value": "7650.000",
+      "dateTime": "2026-12-16T21:14"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000188",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000004",
+      "value": "28.000",
+      "dateTime": "2026-12-16T22:48"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000189",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000004",
+      "value": "23.000",
+      "dateTime": "2026-12-17T07:42"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000190",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.250",
+      "dateTime": "2026-12-17T08:01"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000191",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000003",
+      "value": "1.000",
+      "dateTime": "2026-12-17T08:51"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000192",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.500",
+      "dateTime": "2026-12-17T09:09"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000193",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.250",
+      "dateTime": "2026-12-17T12:59"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000194",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000005",
+      "value": "3.850",
+      "dateTime": "2026-12-17T18:45"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000195",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.500",
+      "dateTime": "2026-12-17T19:15"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000196",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000002",
+      "value": "7270.000",
+      "dateTime": "2026-12-17T21:40"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000197",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000003",
+      "value": "1.000",
+      "dateTime": "2026-12-18T07:29"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000198",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000006",
+      "value": "15.000",
+      "dateTime": "2026-12-18T08:16"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000199",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.250",
+      "dateTime": "2026-12-18T16:56"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000200",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.250",
+      "dateTime": "2026-12-18T17:13"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000201",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000002",
+      "value": "10020.000",
+      "dateTime": "2026-12-18T21:30"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000202",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000005",
+      "value": "4.150",
+      "dateTime": "2026-12-19T06:53"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000203",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.500",
+      "dateTime": "2026-12-19T07:00"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000204",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000003",
+      "value": "1.000",
+      "dateTime": "2026-12-19T08:56"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000205",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000006",
+      "value": "20.000",
+      "dateTime": "2026-12-19T09:40"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000206",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000006",
+      "value": "15.000",
+      "dateTime": "2026-12-19T10:31"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000207",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.250",
+      "dateTime": "2026-12-19T13:32"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000208",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000003",
+      "value": "1.000",
+      "dateTime": "2026-12-19T14:33"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000209",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.250",
+      "dateTime": "2026-12-19T14:54"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000210",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000002",
+      "value": "9500.000",
+      "dateTime": "2026-12-19T21:08"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000211",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000004",
+      "value": "28.000",
+      "dateTime": "2026-12-19T23:25"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000212",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.250",
+      "dateTime": "2026-12-20T09:42"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000213",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.250",
+      "dateTime": "2026-12-20T10:31"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000214",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.250",
+      "dateTime": "2026-12-20T13:24"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000215",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.500",
+      "dateTime": "2026-12-20T14:10"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000216",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "value": "0.250",
+      "dateTime": "2026-12-20T14:49"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000217",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000006",
+      "value": "15.000",
+      "dateTime": "2026-12-20T16:03"
+    },
+    {
+      "type": "numeric",
+      "id": "bbbbbbbb-0000-4000-8000-000000000218",
+      "habitId": "aaaaaaaa-0000-4000-8000-000000000002",
+      "value": "8890.000",
+      "dateTime": "2026-12-20T20:10"
+    }
+  ],
+  "runningTimers": []
+}
