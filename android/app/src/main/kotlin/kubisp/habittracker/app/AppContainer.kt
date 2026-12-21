@@ -4,6 +4,7 @@ import android.content.Context
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kubisp.habittracker.domain.backup.BackupOperations
 import kubisp.habittracker.domain.entry.EntryOperations
 import kubisp.habittracker.domain.habit.HabitOperations
 import kubisp.habittracker.domain.operation.DomainLock
@@ -16,6 +17,8 @@ import kubisp.habittracker.persistence.HabitTrackerDatabase
 import kubisp.habittracker.persistence.entry.RoomEntries
 import kubisp.habittracker.persistence.habit.RoomHabits
 import kubisp.habittracker.persistence.operation.RoomDataOperations
+import kubisp.habittracker.platform.backup.DocumentStreams
+import kubisp.habittracker.platform.backup.JsonBackupFile
 import kubisp.habittracker.platform.clock.DeviceClock
 import kubisp.habittracker.platform.clock.systemTimeChanges
 
@@ -35,6 +38,7 @@ class AppContainer(applicationContext: Context) {
 
     // Each collector of the day or time zone changes registers its own receiver; only the screens on show collect it.
     val clock: Clock = DeviceClock(systemTimeChanges(applicationContext))
+    private val backupFile = JsonBackupFile(DocumentStreams(applicationContext.contentResolver), Dispatchers.IO)
 
     private val lock = DomainLock()
     private val currentUndoOffer = CurrentUndoOffer(lock, clock, applicationScope)
@@ -42,4 +46,5 @@ class AppContainer(applicationContext: Context) {
     val habitOperations = HabitOperations(lock, dataOperations, clock)
     val entryOperations = EntryOperations(lock, habits, entries, clock, currentUndoOffer)
     val undoOperations = UndoOperations(lock, entries, currentUndoOffer)
+    val backupOperations = BackupOperations(lock, habits, dataOperations, backupFile, clock, currentUndoOffer)
 }

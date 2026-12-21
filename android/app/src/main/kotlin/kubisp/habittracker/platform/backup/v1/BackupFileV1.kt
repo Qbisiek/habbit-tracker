@@ -18,6 +18,7 @@ internal data class BackupFileV1(
     val runningTimers: List<FileRunningTimer>
 ) {
     companion object {
+        /** Selects this model for reading; the version written is Domain's current one (Decision 49). */
         const val FORMAT_VERSION = 1
     }
 }

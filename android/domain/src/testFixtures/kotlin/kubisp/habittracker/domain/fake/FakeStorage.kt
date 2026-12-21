@@ -19,7 +19,11 @@ import kubisp.habittracker.domain.port.Entries
 import kubisp.habittracker.domain.port.Habits
 import kubisp.habittracker.domain.timer.RunningTimer
 
-/** One in-memory store behind all storage ports, like the one database of Persistence; lists keep the order of addition. */
+/**
+ * One in-memory store behind all storage ports, like the one database of Persistence; lists keep the order of addition.
+ * A test can make the storage fail: a failing [DataOperations] method throws and changes nothing, like a rolled back
+ * transaction (BHV-IMPORT-R3).
+ */
 class FakeStorage :
     Habits,
     Entries,
@@ -28,6 +32,12 @@ class FakeStorage :
     private val storedEntries = MutableStateFlow<List<Entry>>(emptyList())
     private val storedGoals = MutableStateFlow<List<Goal>>(emptyList())
     private val storedRunningTimers = MutableStateFlow<List<RunningTimer>>(emptyList())
+
+    /** The composite writes of [DataOperations] fail. */
+    var failsWriting = false
+
+    /** The read of the export snapshot fails. */
+    var failsReadingSnapshot = false
 
     override fun habits(): Flow<List<Habit>> = storedHabits
 
@@ -57,22 +67,23 @@ class FakeStorage :
     }
 
     override suspend fun saveHabit(habit: Habit) {
+        failIfWritingFails()
         storedHabits.update { habits -> habits.withSaved(habit) }
     }
 
-    override suspend fun readExportSnapshot(): DataSnapshot = DataSnapshot(
-        habits = storedHabits.value,
-        goals = storedGoals.value,
-        entries = storedEntries.value,
-        runningTimers = storedRunningTimers.value
-    )
+    override suspend fun readExportSnapshot(): DataSnapshot {
+        if (failsReadingSnapshot) throw StorageFailure()
+        return storedSnapshot()
+    }
 
     override suspend fun importReplacingAll(content: DataSnapshot) {
+        failIfWritingFails()
         store(content)
     }
 
     override suspend fun importAddingToExisting(content: DataSnapshot) {
-        val stored = readExportSnapshot()
+        failIfWritingFails()
+        val stored = storedSnapshot()
         store(
             DataSnapshot(
                 habits = stored.habits + content.habits,
@@ -81,6 +92,17 @@ class FakeStorage :
                 runningTimers = stored.runningTimers + content.runningTimers
             )
         )
+    }
+
+    private fun storedSnapshot() = DataSnapshot(
+        habits = storedHabits.value,
+        goals = storedGoals.value,
+        entries = storedEntries.value,
+        runningTimers = storedRunningTimers.value
+    )
+
+    private fun failIfWritingFails() {
+        if (failsWriting) throw StorageFailure()
     }
 
     // Checks the constraints of the database first, so a broken one fails the whole import and nothing is stored.

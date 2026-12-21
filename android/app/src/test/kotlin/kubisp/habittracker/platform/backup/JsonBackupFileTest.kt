@@ -13,6 +13,7 @@ import kubisp.habittracker.domain.backup.BackupContentResult
 import kubisp.habittracker.domain.backup.BackupFileId
 import kubisp.habittracker.domain.backup.BackupHeaderResult
 import kubisp.habittracker.domain.backup.BackupWriteResult
+import kubisp.habittracker.domain.backup.CURRENT_FORMAT_VERSION
 import kubisp.habittracker.domain.backup.DataSnapshot
 import kubisp.habittracker.domain.fake.aBinaryEntry
 import kubisp.habittracker.domain.fake.aDurationEntry
@@ -31,6 +32,7 @@ import kubisp.habittracker.domain.habit.HabitId
 import kubisp.habittracker.domain.habit.Measurement
 import kubisp.habittracker.domain.habit.NumericUnit
 import kubisp.habittracker.domain.timer.RunningTimer
+import kubisp.habittracker.platform.backup.v1.BackupFileV1
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -81,6 +83,11 @@ class JsonBackupFileTest {
         val result = backupFile.readHeader(file)
 
         assertEquals(BackupHeaderResult.Header(formatVersion = 1), result)
+    }
+
+    @Test
+    fun `the backup files are written in the file model of the current format version of Domain`() {
+        assertEquals(CURRENT_FORMAT_VERSION, BackupFileV1.FORMAT_VERSION)
     }
 
     @Test

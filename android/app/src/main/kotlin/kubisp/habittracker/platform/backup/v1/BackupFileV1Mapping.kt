@@ -4,6 +4,7 @@ import java.math.BigDecimal
 import java.time.Instant
 import java.util.UUID
 import kubisp.habittracker.domain.backup.BackupContent
+import kubisp.habittracker.domain.backup.CURRENT_FORMAT_VERSION
 import kubisp.habittracker.domain.backup.DataSnapshot
 import kubisp.habittracker.domain.decimal.ExactDecimal
 import kubisp.habittracker.domain.habit.HabitId
@@ -13,9 +14,10 @@ import kubisp.habittracker.platform.backup.APP_MARKER
 // File to domain: text that cannot be parsed and values the domain entities refuse throw IllegalArgumentException or
 // DateTimeException; the adapter reports both as a damaged file (BHV-IMPORT-9a).
 
+// Domain owns the format version that is written (Decision 49); this model is the one of that version.
 internal fun BackupContent.toFile(): BackupFileV1 = BackupFileV1(
     app = APP_MARKER,
-    formatVersion = BackupFileV1.FORMAT_VERSION,
+    formatVersion = CURRENT_FORMAT_VERSION,
     exportedAt = exportedAt.toString(),
     habits = data.habits.map { it.toFile() },
     goals = data.goals.map { it.toFile() },
