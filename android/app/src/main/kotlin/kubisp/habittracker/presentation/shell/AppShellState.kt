@@ -2,9 +2,14 @@ package kubisp.habittracker.presentation.shell
 
 /**
  * [snackbar]: the snackbar the App shell shows, or null when none is shown. [snackbarPlace]: the host it is shown on,
- * never both (Decision 101).
+ * never both (Decision 101). [message]: a message handed over by a screen through [ShellMessages], shown on the same
+ * host after the snackbar.
  */
-data class AppShellState(val snackbar: ShellSnackbar?, val snackbarPlace: SnackbarPlace = SnackbarPlace.SCREEN)
+data class AppShellState(
+    val snackbar: ShellSnackbar?,
+    val snackbarPlace: SnackbarPlace = SnackbarPlace.SCREEN,
+    val message: ShellMessage? = null
+)
 
 /** The snackbars of the App shell; the GUI resolves their texts (`docs/UX.md` section 7). */
 sealed interface ShellSnackbar {

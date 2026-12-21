@@ -12,4 +12,7 @@ sealed interface AppShellAction {
 
     /** The snackbar host inside the entries sheet is gone. */
     data object EntriesSheetHidden : AppShellAction
+
+    /** A message handed over by a screen ([ShellMessages]) has been shown. */
+    data class MessageShown(val message: ShellMessage) : AppShellAction
 }

@@ -44,6 +44,50 @@
     <string name="ui_habits_add">New habit</string>
     <string name="ui_habits_empty">No habits yet.</string>
 
+    <string name="ui_habits_menu">More options</string>
+    <string name="ui_habits_menu_export">Export</string>
+    <string name="ui_habits_menu_import">Import</string>
+
+    <string name="ui_msg_export_done">Exported to %1$s</string>
+    <string name="ui_msg_export_failed">Export failed. Your data are unchanged.</string>
+
+    <string name="ui_dialog_import_rejected">This file cannot be imported: %1$s.</string>
+    <string name="ui_dialog_import_rejected_not_a_backup">it is not a backup of this app</string>
+    <string name="ui_dialog_import_rejected_damaged">it is damaged</string>
+    <string name="ui_dialog_import_rejected_newer_version">it is from a newer version of the app</string>
+    <string name="ui_dialog_import_rejected_ok">OK</string>
+
+    <string name="ui_import_summary_title">Import</string>
+    <string name="ui_import_summary_exported_on">Exported on %1$s</string>
+    <string name="ui_import_summary_habits">Habits: %1$d</string>
+    <string name="ui_import_summary_entries">Entries: %1$d</string>
+    <plurals name="ui_import_summary_same_name">
+        <item quantity="one">%d habit has the same name as an existing one</item>
+        <item quantity="other">%d habits have the same name as existing ones</item>
+    </plurals>
+    <string name="ui_import_summary_replace_all">Replace all</string>
+    <string name="ui_import_summary_add_to_existing">Add to existing</string>
+    <string name="ui_import_summary_cancel">Cancel</string>
+
+    <string name="ui_dialog_import_replace">All habits, goals and entries in the app will be deleted and replaced by the file.</string>
+    <string name="ui_dialog_import_replace_export_and_replace">Export and replace</string>
+    <string name="ui_dialog_import_replace_replace">Replace</string>
+    <string name="ui_dialog_import_replace_cancel">Cancel</string>
+
+    <string name="ui_msg_import_not_replaced">Not exported, so nothing was replaced.</string>
+    <!-- UI-MSG-IMPORT-DONE: %1$s is ui_msg_import_done_habits, %2$s is ui_msg_import_done_entries. -->
+    <string name="ui_msg_import_done">Imported %1$s and %2$s</string>
+    <plurals name="ui_msg_import_done_habits">
+        <item quantity="one">%d habit</item>
+        <item quantity="other">%d habits</item>
+    </plurals>
+    <plurals name="ui_msg_import_done_entries">
+        <item quantity="one">%d entry</item>
+        <item quantity="other">%d entries</item>
+    </plurals>
+    <string name="ui_msg_import_failed">Import failed. Your data are unchanged.</string>
+    <string name="ui_msg_import_failed_backup_saved">Import failed. Your data are unchanged; the backup was saved.</string>
+
     <string name="ui_habitform_title_new">New habit</string>
     <string name="ui_habitform_back">Back</string>
     <string name="ui_habitform_name">Name</string>

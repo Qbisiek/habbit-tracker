@@ -21,6 +21,7 @@ import kubisp.habittracker.platform.backup.DocumentStreams
 import kubisp.habittracker.platform.backup.JsonBackupFile
 import kubisp.habittracker.platform.clock.DeviceClock
 import kubisp.habittracker.platform.clock.systemTimeChanges
+import kubisp.habittracker.presentation.shell.ShellMessages
 
 /**
  * The composition root (`docs/DESIGN.md` section 3, Decision 36): the only place that creates the concrete classes
@@ -47,4 +48,7 @@ class AppContainer(applicationContext: Context) {
     val entryOperations = EntryOperations(lock, habits, entries, clock, currentUndoOffer)
     val undoOperations = UndoOperations(lock, entries, currentUndoOffer)
     val backupOperations = BackupOperations(lock, habits, dataOperations, backupFile, clock, currentUndoOffer)
+
+    // The channel from the screens to the App shell lives as long as the process, so a message outlives its screen.
+    val shellMessages = ShellMessages()
 }

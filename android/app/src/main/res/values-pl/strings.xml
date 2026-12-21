@@ -44,6 +44,55 @@
     <string name="ui_habits_add">Nowy nawyk</string>
     <string name="ui_habits_empty">Nie masz jeszcze nawyków.</string>
 
+    <string name="ui_habits_menu">Więcej opcji</string>
+    <string name="ui_habits_menu_export">Eksportuj</string>
+    <string name="ui_habits_menu_import">Importuj</string>
+
+    <string name="ui_msg_export_done">Wyeksportowano do %1$s</string>
+    <string name="ui_msg_export_failed">Eksport nie powiódł się. Twoje dane są bez zmian.</string>
+
+    <string name="ui_dialog_import_rejected">Nie można zaimportować tego pliku: %1$s.</string>
+    <string name="ui_dialog_import_rejected_not_a_backup">to nie jest kopia zapasowa tej aplikacji</string>
+    <string name="ui_dialog_import_rejected_damaged">jest uszkodzony</string>
+    <string name="ui_dialog_import_rejected_newer_version">pochodzi z nowszej wersji aplikacji</string>
+    <string name="ui_dialog_import_rejected_ok">OK</string>
+
+    <string name="ui_import_summary_title">Import</string>
+    <string name="ui_import_summary_exported_on">Data eksportu: %1$s</string>
+    <string name="ui_import_summary_habits">Nawyki: %1$d</string>
+    <string name="ui_import_summary_entries">Wpisy: %1$d</string>
+    <plurals name="ui_import_summary_same_name">
+        <item quantity="one">%d nawyk ma taką samą nazwę jak istniejący</item>
+        <item quantity="few">%d nawyki mają taką samą nazwę jak istniejące</item>
+        <item quantity="many">%d nawyków ma taką samą nazwę jak istniejące</item>
+        <item quantity="other">%d nawyku ma taką samą nazwę jak istniejące</item>
+    </plurals>
+    <string name="ui_import_summary_replace_all">Zastąp wszystko</string>
+    <string name="ui_import_summary_add_to_existing">Dodaj do istniejących</string>
+    <string name="ui_import_summary_cancel">Anuluj</string>
+
+    <string name="ui_dialog_import_replace">Wszystkie nawyki, cele i wpisy w aplikacji zostaną usunięte i zastąpione zawartością pliku.</string>
+    <string name="ui_dialog_import_replace_export_and_replace">Eksportuj i zastąp</string>
+    <string name="ui_dialog_import_replace_replace">Zastąp</string>
+    <string name="ui_dialog_import_replace_cancel">Anuluj</string>
+
+    <string name="ui_msg_import_not_replaced">Nie wyeksportowano, więc niczego nie zastąpiono.</string>
+    <string name="ui_msg_import_done">Zaimportowano %1$s i %2$s</string>
+    <plurals name="ui_msg_import_done_habits">
+        <item quantity="one">%d nawyk</item>
+        <item quantity="few">%d nawyki</item>
+        <item quantity="many">%d nawyków</item>
+        <item quantity="other">%d nawyku</item>
+    </plurals>
+    <plurals name="ui_msg_import_done_entries">
+        <item quantity="one">%d wpis</item>
+        <item quantity="few">%d wpisy</item>
+        <item quantity="many">%d wpisów</item>
+        <item quantity="other">%d wpisu</item>
+    </plurals>
+    <string name="ui_msg_import_failed">Import nie powiódł się. Twoje dane są bez zmian.</string>
+    <string name="ui_msg_import_failed_backup_saved">Import nie powiódł się. Twoje dane są bez zmian; kopia zapasowa została zapisana.</string>
+
     <string name="ui_habitform_title_new">Nowy nawyk</string>
     <string name="ui_habitform_back">Wstecz</string>
     <string name="ui_habitform_name">Nazwa</string>

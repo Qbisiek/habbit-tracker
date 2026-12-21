@@ -14,9 +14,14 @@ import kubisp.habittracker.domain.undo.UndoOperations
 /**
  * The app-level Presentation object (`docs/DESIGN.md` section 3, App shell; Decision 94). It alone follows the undo
  * offer of Domain, so its snackbar is shown once, whichever screens are open, and it alone chooses the host of the
- * snackbar (Decision 101). [scope] is the scope of its holder.
+ * snackbar (Decision 101). It also shows the messages the screens hand over through [shellMessages]. [scope] is the
+ * scope of its holder.
  */
-class AppShellPresenter(private val undoOperations: UndoOperations, private val scope: CoroutineScope) {
+class AppShellPresenter(
+    private val undoOperations: UndoOperations,
+    private val shellMessages: ShellMessages,
+    private val scope: CoroutineScope
+) {
     private var shownOffer: UndoOffer? = null
     private var offersShown = 0L
 
@@ -24,9 +29,13 @@ class AppShellPresenter(private val undoOperations: UndoOperations, private val 
     private val sheetHostsShown = MutableStateFlow(0)
 
     // The snackbar follows the offer stream exactly, with no timeout of its own (`docs/DESIGN.md` section 5.7).
-    val state: StateFlow<AppShellState> = combine(undoOperations.offer, sheetHostsShown) { offer, sheetHosts ->
-        AppShellState(snackbar = snackbarOf(offer), snackbarPlace = placeOf(sheetHosts))
-    }.stateIn(scope, SharingStarted.Eagerly, AppShellState(snackbar = snackbarOf(undoOperations.offer.value)))
+    val state: StateFlow<AppShellState> = combine(
+        undoOperations.offer,
+        sheetHostsShown,
+        shellMessages.message
+    ) { offer, sheetHosts, message ->
+        AppShellState(snackbar = snackbarOf(offer), snackbarPlace = placeOf(sheetHosts), message = message)
+    }.stateIn(scope, SharingStarted.Eagerly, initialState())
 
     fun onAction(action: AppShellAction) {
         when (action) {
@@ -34,8 +43,12 @@ class AppShellPresenter(private val undoOperations: UndoOperations, private val 
             AppShellAction.DismissSnackbar -> scope.launch { undoOperations.dropOffer() }
             AppShellAction.EntriesSheetShown -> sheetHostsShown.update { it + 1 }
             AppShellAction.EntriesSheetHidden -> sheetHostsShown.update { (it - 1).coerceAtLeast(0) }
+            is AppShellAction.MessageShown -> shellMessages.shown(action.message)
         }
     }
+
+    private fun initialState() =
+        AppShellState(snackbar = snackbarOf(undoOperations.offer.value), message = shellMessages.message.value)
 
     // Numbers each new offer; the same offer seen again (the first value of the stream, a change of the host) keeps
     // its number.

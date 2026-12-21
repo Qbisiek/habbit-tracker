@@ -183,6 +183,56 @@ class AppShellPresenterTest {
         assertEquals(SnackbarPlace.ENTRIES_SHEET, shell.presenter.state.value.snackbarPlace)
     }
 
+    @Test
+    fun `UI-MSG-IMPORT-DONE handed over by the import summary is shown by the App shell`() = runTest {
+        val shell = givenShell()
+
+        shell.messages.show(ShellMessage.ImportDone(habitCount = 2, entryCount = 5))
+        runCurrent()
+
+        assertEquals(ShellMessage.ImportDone(habitCount = 2, entryCount = 5), shell.presenter.state.value.message)
+    }
+
+    @Test
+    fun `a message handed over before the App shell exists is shown`() = runTest {
+        storage.saveHabit(water)
+        val messages = ShellMessages()
+        messages.show(ShellMessage.ImportDone(habitCount = 1, entryCount = 0))
+        val undo = UndoOperations(lock, storage, CurrentUndoOffer(lock, clock, backgroundScope))
+
+        val presenter = AppShellPresenter(undo, messages, backgroundScope)
+
+        assertEquals(ShellMessage.ImportDone(habitCount = 1, entryCount = 0), presenter.state.value.message)
+    }
+
+    @Test
+    fun `a shown message is not shown again`() = runTest {
+        val shell = givenShell()
+        val message = ShellMessage.ImportDone(habitCount = 2, entryCount = 5)
+        shell.messages.show(message)
+        runCurrent()
+
+        shell.presenter.onAction(AppShellAction.MessageShown(message))
+        runCurrent()
+
+        assertNull(shell.presenter.state.value.message)
+    }
+
+    @Test
+    fun `a newer message handed over while the older one is shown stays`() = runTest {
+        val shell = givenShell()
+        val older = ShellMessage.ImportDone(habitCount = 2, entryCount = 5)
+        val newer = ShellMessage.ImportDone(habitCount = 1, entryCount = 3)
+        shell.messages.show(older)
+        runCurrent()
+
+        shell.messages.show(newer)
+        shell.presenter.onAction(AppShellAction.MessageShown(older))
+        runCurrent()
+
+        assertEquals(newer, shell.presenter.state.value.message)
+    }
+
     private suspend fun TestScope.givenShell(): Shell {
         storage.saveHabit(water)
         return Shell(backgroundScope)
@@ -192,7 +242,8 @@ class AppShellPresenterTest {
         private val currentUndoOffer = CurrentUndoOffer(lock, clock, scope)
         val entries = EntryOperations(lock, storage, storage, clock, currentUndoOffer)
         val undo = UndoOperations(lock, storage, currentUndoOffer)
-        val presenter = AppShellPresenter(undo, scope)
+        val messages = ShellMessages()
+        val presenter = AppShellPresenter(undo, messages, scope)
     }
 
     private suspend fun storedEntry(): Entry.Numeric =

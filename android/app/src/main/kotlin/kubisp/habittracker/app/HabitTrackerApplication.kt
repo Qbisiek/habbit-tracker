@@ -3,6 +3,8 @@ package kubisp.habittracker.app
 import android.app.Application
 import kotlinx.coroutines.CoroutineScope
 import kubisp.habittracker.gui.PresenterFactories
+import kubisp.habittracker.presentation.backup.ExportPresenter
+import kubisp.habittracker.presentation.backup.ImportPresenter
 import kubisp.habittracker.presentation.day.DayPresenter
 import kubisp.habittracker.presentation.entries.EntriesSheetPresenter
 import kubisp.habittracker.presentation.entryform.NumericEntryFormPresenter
@@ -17,10 +19,16 @@ class HabitTrackerApplication :
     private val container by lazy { AppContainer(this) }
 
     override fun appShellPresenter(scope: CoroutineScope): AppShellPresenter =
-        AppShellPresenter(container.undoOperations, scope)
+        AppShellPresenter(container.undoOperations, container.shellMessages, scope)
 
     override fun habitsPresenter(scope: CoroutineScope, languageTag: String): HabitsPresenter =
         HabitsPresenter(container.habits, languageTag, scope)
+
+    override fun exportPresenter(scope: CoroutineScope): ExportPresenter =
+        ExportPresenter(container.backupOperations, container.clock, scope)
+
+    override fun importPresenter(scope: CoroutineScope): ImportPresenter =
+        ImportPresenter(container.backupOperations, container.clock, container.shellMessages, scope)
 
     override fun habitFormPresenter(scope: CoroutineScope): HabitFormPresenter =
         HabitFormPresenter(container.habitOperations, scope)

@@ -1,6 +1,8 @@
 package kubisp.habittracker.gui
 
 import kotlinx.coroutines.CoroutineScope
+import kubisp.habittracker.presentation.backup.ExportPresenter
+import kubisp.habittracker.presentation.backup.ImportPresenter
 import kubisp.habittracker.presentation.day.DayPresenter
 import kubisp.habittracker.presentation.habitform.HabitFormPresenter
 import kubisp.habittracker.presentation.habits.HabitsPresenter
@@ -15,6 +17,10 @@ interface PresenterFactories {
 
     /** [languageTag]: the effective app language, read by the GUI from the current resource configuration. */
     fun habitsPresenter(scope: CoroutineScope, languageTag: String): HabitsPresenter
+
+    fun exportPresenter(scope: CoroutineScope): ExportPresenter
+
+    fun importPresenter(scope: CoroutineScope): ImportPresenter
 
     fun habitFormPresenter(scope: CoroutineScope): HabitFormPresenter
 

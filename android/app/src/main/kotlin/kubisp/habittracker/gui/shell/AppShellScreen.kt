@@ -13,6 +13,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -26,6 +27,7 @@ import kubisp.habittracker.gui.navigation.AppTab
 import kubisp.habittracker.gui.navigation.openTab
 import kubisp.habittracker.presentation.shell.AppShellAction
 import kubisp.habittracker.presentation.shell.AppShellState
+import kubisp.habittracker.presentation.shell.ShellMessage
 import kubisp.habittracker.presentation.shell.ShellSnackbar
 import kubisp.habittracker.presentation.shell.SnackbarPlace
 
@@ -63,6 +65,7 @@ fun AppShellContent(
         SnackbarPlace.ENTRIES_SHEET -> sheetHostState
     }
     ShellSnackbarEffect(state.snackbar, shownOn, onAction)
+    ShellMessageEffect(state.message, shownOn, onAction)
     Scaffold(
         bottomBar = { AppNavigationBar(selectedTab, onTabSelected) },
         snackbarHost = { SnackbarHost(screenHostState) }
@@ -88,6 +91,33 @@ private fun ShellSnackbarEffect(
             SnackbarResult.Dismissed -> currentOnAction(AppShellAction.DismissSnackbar)
         }
     }
+}
+
+// A message of a screen (UI-MSG-IMPORT-DONE) is a plain snackbar of the default length. On a host that shows the undo
+// snackbar it waits until that one is gone. It counts as shown only when its time is over, so a recreation shows it
+// again.
+@Composable
+private fun ShellMessageEffect(
+    message: ShellMessage?,
+    hostState: SnackbarHostState,
+    onAction: (AppShellAction) -> Unit
+) {
+    val text = message?.let { shellMessageText(it) }
+    val currentOnAction by rememberUpdatedState(onAction)
+    LaunchedEffect(message, hostState) {
+        if (message == null || text == null) return@LaunchedEffect
+        hostState.showSnackbar(text)
+        currentOnAction(AppShellAction.MessageShown(message))
+    }
+}
+
+@Composable
+private fun shellMessageText(message: ShellMessage): String = when (message) {
+    is ShellMessage.ImportDone -> stringResource(
+        R.string.ui_msg_import_done,
+        pluralStringResource(R.plurals.ui_msg_import_done_habits, message.habitCount, message.habitCount),
+        pluralStringResource(R.plurals.ui_msg_import_done_entries, message.entryCount, message.entryCount)
+    )
 }
 
 @Composable
