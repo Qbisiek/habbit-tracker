@@ -46,7 +46,7 @@ class NumericEntryFormPresenter(
     /** Opens an empty form of a new entry of the habit on [date]. */
     fun openNew(habitId: HabitId, habitName: String, unit: UnitLabel, date: LocalDate) {
         val moment = defaultMomentOfNewEntry(date, clock.now(), clock.timeZone())
-        update(
+        replaceInput(
             FormInput(habitId, habitName, unit, stored = null, openedAt = moment, value = NumericValueField.Typed(""))
         )
     }
@@ -54,42 +54,46 @@ class NumericEntryFormPresenter(
     /** Opens the form filled with the values of [entry] (BHV-ENTRY-R6). */
     fun openEdit(entry: Entry.Numeric, habitName: String, unit: UnitLabel) {
         val value = NumericValueField.Stored(entry.value.toBigDecimal())
-        update(FormInput(entry.habitId, habitName, unit, stored = entry, openedAt = entry.dateTime, value = value))
+        replaceInput(
+            FormInput(entry.habitId, habitName, unit, stored = entry, openedAt = entry.dateTime, value = value)
+        )
     }
 
     fun onAction(action: NumericEntryFormAction) {
         when (action) {
             is NumericEntryFormAction.ValueChanged -> changeValue(action.text)
-            is NumericEntryFormAction.DateChanged -> edit { copy(date = action.date).touchingMoment() }
-            NumericEntryFormAction.OpenTimePicker -> edit { copy(timePickerTime = time) }
+            is NumericEntryFormAction.DateChanged -> updateInput { copy(date = action.date).touchingMoment() }
+            NumericEntryFormAction.OpenTimePicker -> updateInput { copy(timePickerTime = time) }
             is NumericEntryFormAction.TimePickerChanged -> changeTimePickerTime(action.time)
             NumericEntryFormAction.ConfirmTimePicker -> confirmTimePicker()
-            NumericEntryFormAction.CloseTimePicker -> edit { copy(timePickerTime = null) }
+            NumericEntryFormAction.CloseTimePicker -> updateInput { copy(timePickerTime = null) }
             NumericEntryFormAction.Save -> save()
-            NumericEntryFormAction.Close -> update(null)
+            NumericEntryFormAction.Close -> replaceInput(null)
         }
     }
 
     private fun changeValue(text: String) {
         if (!isAllowedDecimalInput(text)) return
-        edit { copy(value = NumericValueField.Typed(text), isValueTouched = isValueTouched || !hasOpeningValue(text)) }
+        updateInput {
+            copy(value = NumericValueField.Typed(text), isValueTouched = isValueTouched || !hasOpeningValue(text))
+        }
     }
 
     private fun changeTimePickerTime(time: LocalTime) {
-        edit { if (timePickerTime == null) this else copy(timePickerTime = time) }
+        updateInput { if (timePickerTime == null) this else copy(timePickerTime = time) }
     }
 
     private fun confirmTimePicker() {
         val current = input ?: return
         val chosen = current.timePickerTime ?: return
         if (!isTimeAllowed(current, chosen)) return
-        edit { copy(time = chosen, timePickerTime = null).touchingMoment() }
+        updateInput { copy(time = chosen, timePickerTime = null).touchingMoment() }
     }
 
     private fun save() {
         val current = input ?: return
         if (mutableState.value?.isSaveEnabled != true) return
-        edit { copy(isSaving = true) }
+        updateInput { copy(isSaving = true) }
         val draft = draftOf(current)
         scope.launch {
             // The user may leave the screen while the entry is written; the write is finished all the same.
@@ -107,20 +111,20 @@ class NumericEntryFormPresenter(
     // messages shown at once.
     private fun afterSave(result: NumericEntryResult) {
         when (result) {
-            is NumericEntryResult.Saved -> update(null)
+            is NumericEntryResult.Saved -> replaceInput(null)
 
-            is NumericEntryResult.Rejected -> edit {
+            is NumericEntryResult.Rejected -> updateInput {
                 copy(isSaving = false, isValueTouched = true, isMomentTouched = true)
             }
         }
     }
 
-    private fun edit(change: FormInput.() -> FormInput) {
+    private fun updateInput(change: FormInput.() -> FormInput) {
         val current = input ?: return
-        update(current.change())
+        replaceInput(current.change())
     }
 
-    private fun update(newInput: FormInput?) {
+    private fun replaceInput(newInput: FormInput?) {
         input = newInput
         mutableState.value = newInput?.let { stateOf(it) }
     }
